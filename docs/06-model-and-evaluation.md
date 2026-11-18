@@ -154,9 +154,76 @@ Top one per cent is the honest figure; first place was partly Black Sabbath's la
 - **Direct or inherited.** If B resembles A, and also resembles C who came between them and who itself resembles A,
   the A-to-B link is marked as inherited through C. Black Sabbath to a 1990s doom band through Candlemass is the
   typical case. 211 of the proposed links are inherited.
-- **Hand check.** A sample of thirty proposed links (the fourteen strongest and sixteen at random) is being checked
-  against interviews, reviews and reference works; the share that holds up will be reported here with the examples
-  that do not.
-
 A proposed link is a hypothesis: two bands that sound alike in the way documented influences do. It is shown as a
 proposal everywhere, never as a fact.
+
+## Hand check of thirty proposed links
+
+Thirty proposals (the fourteen with the highest scores and sixteen drawn at random) were checked against public
+sources: interviews, official biographies, reviews and reference works, three or four searches per pair. The check
+was done by a separate research pass that was asked to measure, not to confirm.
+
+| Verdict | Meaning | Strongest 14 | Random 16 | All 30 |
+|---|---|---:|---:|---:|
+| Stated | A source states the influence, or the later band covered the earlier one | 3 | 2 | 5 |
+| Compared | Reviewers describe the later band with reference to the earlier one | 1 | 1 | 2 |
+| Plausible | Same style and scene, timing fits, nothing written | 5 | 7 | 12 |
+| Unlikely | Style, scene or dates do not fit, or a source contradicts it | 5 | 5 | 10 |
+| Unclear | The band could not be identified | 0 | 1 | 1 |
+
+So about one proposal in four has written support, four in ten are believable but unverified, and one in three is
+probably wrong. The model's score did not separate the good from the bad in this sample: the strongest fourteen did
+no better than the random sixteen.
+
+What held up, and what did not:
+
+- **Held up:** a well-known forerunner and a later band in the same lineage. Riot recorded Deep Purple's "Burn" and
+  their guitarist named Ritchie Blackmore; Thanatos name Venom among their main early influences; a Dark Angel
+  guitarist names Venom among the bands that shaped him.
+- **Did not hold up: contemporaries of one scene.** Deep Purple and Black Sabbath, Witchfynde and Blitzkrieg,
+  Necrophobic and General Surgery, Lethal and Mystic-Force do sound alike, but the sources describe peers, or a
+  shared third influence, and in several cases the dates undercut the direction (General Surgery formed before
+  Necrophobic released anything).
+- **Did not hold up: an obscure earlier band from another country.** No support at all for six such pairs. An
+  influence has to have been heard, and the model does not know how far a record travelled.
+- **Contradicted outright:** The Beatles as an influence on High Tide; a reissue review says the band "evinced little
+  influence of The Beatles or of pop in general".
+
+| Proposed link (earlier to later) | Verdict | Note |
+|---|---|---|
+| Deep Purple to Riot | Stated | Riot covered "Burn" (1993); Blackmore among Mark Reale's influences |
+| The Beatles to Led Zeppelin | Stated | Jimmy Page on "The Rain Song" quoting "Something"; one song, not the band's sound |
+| The Beatles to Van der Graaf Generator | Stated | Peter Hammill: "We were all into the Beatles and Hendrix"; a general remark |
+| Venom to Thanatos | Stated | Stephan Gebédi names Venom among the main early influences |
+| Venom to Dark Angel | Stated | Eric Meyer names Venom among bands that "had a big impact" on him; one member |
+| Deep Purple to Black Sabbath | Compared | Named together as peers; no Sabbath member cites Purple |
+| Lethal to Mystic-Force | Compared | A reviewer: "in the vein of Queensrÿche, Fates Warning and Lethal"; near-exact contemporaries |
+| Black Sabbath to Mystery Blue | Plausible | Only the general Sabbath lineage |
+| Witchfynde to Blitzkrieg | Plausible | Same scene; Blitzkrieg name Blackmore, Zeppelin, Priest |
+| Scorpions to Pagan Altar | Plausible | Sources say "Sabbath-school" only |
+| Stray to Pagan Altar | Plausible | Both London bands; nothing written |
+| Traffic to Black Sabbath | Plausible | Same region; Sabbath cite Cream, Mayall, Jethro Tull |
+| Saint Vitus to Hands of Orlac | Plausible | Reviews name Black Sabbath, Mercyful Fate, Uriah Heep |
+| Iron Maiden to Witchfinder General | Plausible | Same scene; Phil Cope names only Black Sabbath |
+| Anthrax to Patriarch | Plausible | No source names influences |
+| Iron Angel to Ranger | Plausible | Ranger praise "Teutonic thrash" but do not name Iron Angel |
+| Merciless to Carbonized | Plausible | Same early Swedish scene |
+| Exciter to Skelator | Plausible | Members name Manowar, Judas Priest, Iron Maiden |
+| Kreator to Desecrator | Plausible | Reviews compare Desecrator to Autopsy, Death, Morgoth |
+| The Beatles to High Tide | Unlikely | Contradicted by a reissue review |
+| Pÿlon to High Priest of Saturn | Unlikely | The singer names Acid King and Om |
+| Lucifer's Friend to Bang | Unlikely | The earlier album was not released in the US until 1973 |
+| Necrophobic to General Surgery | Unlikely | General Surgery formed first; a Carcass-inspired project |
+| Axxis to Alianza | Unlikely | Different continents; Alianza's models are Dio and Gillan |
+| Tvangeste to Dethklok | Unlikely | Dethklok's creator names Metallica, King Diamond, Exodus |
+| Jex Thoth to Iron Griffin | Unlikely | Different styles; Iron Griffin cite Judas Priest and 1970s progressive rock |
+| Anathema to Rivendell | Unlikely | A one-man epic black and folk metal project |
+| DBC to Pariah | Unlikely | Pariah are the renamed Satan, active since 1979 |
+| Axe Witch to Turbo | Unlikely | Turbo's founders were inspired by Iron Maiden before Axe Witch formed |
+| Battleaxe to Randy | Unclear | The later band could not be identified with confidence |
+
+The practical reading: the proposals are a list of places to listen, and the documented links on the map are the
+ones to rely on. Two rules would have removed seven of the ten misses in this sample, at the price of three
+supported links (leave out pairs whose first releases are within two years of each other, and require that the
+earlier band had some reach). Tuning the rules on thirty pairs and then quoting the same thirty would be circular,
+so they are left for the next run with a fresh sample.

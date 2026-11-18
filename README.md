@@ -10,8 +10,8 @@ metal data set, and whether it can then point at influences that nobody has writ
 Project page with the lineage map, a page for every band, and the results:
 **https://omaressam.web.app/metal-lineage/**
 
-> Status: the main run is finished (18 November 2026). The hand check of the proposed links and the tracing of each
-> style to its first recordings are still open. The stage tracker is in [`status/stages.json`](status/stages.json).
+> Status: the main run is finished (18 November 2026). The tracing of each style to its first recordings is still
+> open. The stage tracker is in [`status/stages.json`](status/stages.json).
 
 ## Results in short
 
@@ -29,6 +29,8 @@ about 500 earlier candidates each):
 - The sound carries the family tree, fame explains the written record even better, and the two together do best.
 - With fame taken out of the test, the audio still works (0.75). Of the separated instruments, guitars carry the
   most signal (0.68), then drums (0.64), vocals (0.62) and bass (0.61); together 0.69, short of the full recording.
+- The proposed links are weaker than the ranking numbers suggest: of thirty checked by hand against interviews and
+  reviews, seven had written support, twelve were plausible but unverified, and ten were probably wrong.
 - Three flaws that flattered the model were found and removed on the way (a fame proxy in the context features, a
   track-match number that grew with catalogue size, and missing instrument values that gave away who is widely
   cited). They are written up in [`docs/06-model-and-evaluation.md`](docs/06-model-and-evaluation.md), with the full table.

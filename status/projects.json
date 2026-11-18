@@ -113,8 +113,8 @@
       "id": "influence-model",
       "title": "The influence model and the links it proposes",
       "subtitle": "Learning what an influence sounds like, then looking for undocumented ones",
-      "summary": "A model scores ordered pairs, earlier band to later band, from the audio measurements. It is trained on the documented influences, tested on bands it has never seen against simple baselines (same genre and era, or fame alone), and only then used to rank the pairs no source documents. Direct candidates are separated from inherited ones, where a link runs through an intermediate band. The results and the proposed links are published; a sample of the proposals is being checked by hand against interviews and reviews.",
-      "status": "in_progress",
+      "summary": "A model scores ordered pairs, earlier band to later band, from the audio measurements. It is trained on the documented influences, tested on bands it has never seen against simple baselines (same genre and era, or fame alone), and only then used to rank the pairs no source documents. Direct candidates are separated from inherited ones, where a link runs through an intermediate band. In a hand check of thirty proposed links against interviews and reviews, seven had written support, twelve were believable but unverified and ten were probably wrong.",
+      "status": "done",
       "stages": [
         "model",
         "discover",

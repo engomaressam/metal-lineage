@@ -107,10 +107,10 @@
     {
       "id": "discover",
       "title": "Propose new links",
-      "status": "in_progress",
+      "status": "done",
       "started": "2026-11-18",
-      "finished": null,
-      "summary": "The tested model ranks the pairs no source documents. A link is proposed only when it scores like the stronger documented ones and the two bands are also close by plain similarity of sound; direct candidates are separated from inherited ones, where the link runs through a band in between. A sample of the proposals is being checked by hand against interviews and reviews.",
+      "finished": "2026-11-18",
+      "summary": "The tested model ranks the pairs no source documents. A link is proposed only when it scores like the stronger documented ones and the two bands are also close by plain similarity of sound; direct candidates are separated from inherited ones, where the link runs through a band in between. Thirty proposals were then checked by hand against interviews and reviews: seven had written support, twelve were believable but unverified, ten were probably wrong and one could not be judged. The proposals are places to listen, not findings.",
       "figures": [
         {
           "value": "1,650",
@@ -119,6 +119,10 @@
         {
           "value": "761",
           "label": "bands with at least one proposal"
+        },
+        {
+          "value": "7 of 30",
+          "label": "proposals with written support in the hand check"
         }
       ]
     },

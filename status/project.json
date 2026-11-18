@@ -41,6 +41,6 @@
       "url": "https://omaressam.web.app/metal-lineage/"
     }
   ],
-  "caveats": "The main run is finished. For a band the model has never seen, it places a documented influence above an undocumented earlier band 82 times in 100; guessing by fame alone scores 86, and the two together 89. With fame taken out of the test, the audio still scores 75. Similar sound is evidence of influence, not proof, and public sources document only part of the real influences, so every proposed link is shown as a proposal, with the tested accuracy next to it.",
+  "caveats": "The main run is finished. For a band the model has never seen, it places a documented influence above an undocumented earlier band 82 times in 100; guessing by fame alone scores 86, and the two together 89. With fame taken out of the test, the audio still scores 75. The proposed links are weaker: of thirty checked by hand, seven had written support and ten were probably wrong. Similar sound is evidence of influence, not proof, so every proposed link is shown as a proposal.",
   "generated": "2026-11-18T20:00:00+02:00"
 }
