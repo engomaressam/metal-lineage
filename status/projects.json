@@ -1,24 +1,24 @@
 {
-  "generated": "2026-11-18T10:00:00+02:00",
+  "generated": "2026-11-18T20:00:00+02:00",
   "projects": [
     {
       "id": "sound-fingerprints",
       "title": "The sound of a band, in numbers",
-      "subtitle": "Audio fingerprints for 1,248 bands across six decades",
+      "subtitle": "Audio fingerprints for 1,222 bands across six decades",
       "summary": "Every band in the data set gets a measured profile of its sound: a pretrained music embedding plus about 130 named descriptors per recording, such as tempo and pulse, how the riff roots move (tritones, semitone steps, minor thirds), register and tuning, brightness and dynamics. Two 30-second windows of each track are measured, one where the first riff and verse usually sit and one where the solo usually sits. The profiles are kept per band and per era, so a band's 1984 sound can be compared with everything recorded before 1984.",
-      "status": "in_progress",
+      "status": "done",
       "stages": [
         "survey",
         "audio"
       ],
       "figures": [
         {
-          "value": "1,248",
-          "label": "bands in the data set"
+          "value": "1,222",
+          "label": "bands analysed"
         },
         {
-          "value": "4,642",
-          "label": "releases in the data set"
+          "value": "42,154",
+          "label": "tracks analysed"
         },
         {
           "value": "about 130",
@@ -38,11 +38,20 @@
       "title": "Guitars, bass, drums and vocals, one at a time",
       "subtitle": "Separating the instruments to measure how each one is played",
       "summary": "A sample of tracks from every release is separated into drums, bass, guitars and vocals with a source-separation network, and each instrument is measured on its own: kick-drum density and double-bass runs, bass register, riff movement and picking rate, lead-guitar activity in the solo window, vocal register and how pitched or harsh the voice is. This is what lets the project say not only that two bands sound alike, but whether it is the riffs, the drumming or the singing that they share.",
-      "status": "in_progress",
+      "status": "done",
       "stages": [
         "stems"
       ],
-      "figures": [],
+      "figures": [
+        {
+          "value": "13,038",
+          "label": "tracks separated into instruments"
+        },
+        {
+          "value": "4",
+          "label": "instruments measured separately"
+        }
+      ],
       "stack": [
         "PyTorch",
         "Demucs",
@@ -54,8 +63,8 @@
       "id": "documented-influences",
       "title": "Who says they were influenced by whom",
       "subtitle": "A cited graph of documented influences between metal bands",
-      "summary": "A data set in its own right: each band is matched to its public identity on MusicBrainz, Wikidata and Wikipedia, and every statement of influence between two bands of the data set is collected with its source, from Wikidata, from the bands' Wikipedia articles and from the cover versions they recorded. These pairs are the labelled examples the influence model learns from, and the yardstick it is tested against.",
-      "status": "in_progress",
+      "summary": "A data set in its own right: each band is matched to its public identity on MusicBrainz, Wikidata and Wikipedia, and every statement of influence between two bands of the data set is collected with its source, from Wikidata, from the Wikipedia articles of the bands and of their albums and songs, and from the cover versions they recorded. These pairs are the labelled examples the influence model learns from, and the yardstick it is tested against.",
+      "status": "done",
       "stages": [
         "labels"
       ],
@@ -65,11 +74,11 @@
           "label": "bands identified"
         },
         {
-          "value": "1,497",
+          "value": "2,654",
           "label": "cited statements"
         },
         {
-          "value": "1,097",
+          "value": "1,507",
           "label": "documented pairs"
         }
       ],
@@ -104,14 +113,27 @@
       "id": "influence-model",
       "title": "The influence model and the links it proposes",
       "subtitle": "Learning what an influence sounds like, then looking for undocumented ones",
-      "summary": "A model scores ordered pairs, earlier band to later band, from the audio measurements. It is trained on the documented influences, tested on bands it has never seen against simple baselines (same genre and era, or fame alone), and only then used to rank the pairs no source documents. Direct candidates are separated from inherited ones, where a link runs through an intermediate band, and a sample of the top proposals is checked by hand against interviews and reviews.",
-      "status": "planned",
+      "summary": "A model scores ordered pairs, earlier band to later band, from the audio measurements. It is trained on the documented influences, tested on bands it has never seen against simple baselines (same genre and era, or fame alone), and only then used to rank the pairs no source documents. Direct candidates are separated from inherited ones, where a link runs through an intermediate band. The results and the proposed links are published; a sample of the proposals is being checked by hand against interviews and reviews.",
+      "status": "in_progress",
       "stages": [
         "model",
         "discover",
         "publish"
       ],
-      "figures": [],
+      "figures": [
+        {
+          "value": "0.82",
+          "label": "AUC on bands never seen"
+        },
+        {
+          "value": "0.75",
+          "label": "audio, with fame taken out"
+        },
+        {
+          "value": "1,650",
+          "label": "proposed links"
+        }
+      ],
       "stack": [
         "Python",
         "LightGBM",

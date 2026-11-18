@@ -6,16 +6,16 @@
   "summary": "Audio analysis and machine learning on a data set of about 1,250 metal bands and 4,600 releases, from the 1960s to the 2020s, drawn from my own collection. Riffs, rhythm, solos, guitars, bass, drums and vocals are measured for every band; a model is trained on influences that are documented in public sources, tested on bands it has never seen, and then used to propose links that nobody has written down. The starting example: Black Sabbath set down the sound of traditional doom around 1970, so a 1984 band with the same sound counts as influenced by them.",
   "figures": [
     {
-      "value": "1,248",
-      "label": "bands in the data set"
+      "value": "1,222",
+      "label": "bands analysed"
     },
     {
-      "value": "4,642",
-      "label": "releases in the data set"
+      "value": "42,154",
+      "label": "tracks analysed"
     },
     {
-      "value": "1960s-2020s",
-      "label": "years covered"
+      "value": "1,507",
+      "label": "documented influences"
     }
   ],
   "stack": [
@@ -41,6 +41,6 @@
       "url": "https://omaressam.web.app/metal-lineage/"
     }
   ],
-  "caveats": "Work in progress: the data set is built, the audio analysis and the collection of documented influences are running, and there are no results yet. Similar sound is evidence of influence, not proof, and public sources document only part of the real influences; the write-up will report held-out accuracy against simple baselines, and a hand check of the proposed links, rather than the best cases.",
-  "generated": "2026-11-18T09:30:00+02:00"
+  "caveats": "The main run is finished. For a band the model has never seen, it places a documented influence above an undocumented earlier band 82 times in 100; guessing by fame alone scores 86, and the two together 89. With fame taken out of the test, the audio still scores 75. Similar sound is evidence of influence, not proof, and public sources document only part of the real influences, so every proposed link is shown as a proposal, with the tested accuracy next to it.",
+  "generated": "2026-11-18T20:00:00+02:00"
 }

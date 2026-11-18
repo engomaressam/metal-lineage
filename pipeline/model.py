@@ -29,6 +29,7 @@ import pandas as pd
 ROOT = Path(os.environ.get("LINEAGE_ROOT", str(Path.home() / "metal-lineage")))
 THREADS = int(os.environ.get("MODEL_THREADS", "4"))     # few threads: on a busy machine more threads only fight each other
 EARLY_YEARS = 4          # B's "formative" period: first release year .. +4
+MATCH_SUBSET = int(os.environ.get("MATCH_SUBSET", "5"))    # track matching: best of this many of A's tracks (size-invariant)
 STEMS = ["drums", "bass", "other", "vocals"]
 
 HC_GROUPS = {   # named descriptors of the full mix, by what they describe
@@ -228,6 +229,21 @@ def families(ds):
     return fam
 
 
+_SUBSET_W = {}
+
+
+def subset_max_weights(n, m=None):
+    """Weights w[i] such that sum(w * sorted_descending_values) is the expected maximum of m of the n values drawn
+    at random without replacement: w[i] = C(n-1-i, m-1) / C(n, m). With n <= m it is the plain maximum."""
+    m = min(m or MATCH_SUBSET, n)
+    key = (n, m)
+    if key not in _SUBSET_W:
+        i = np.arange(1, n - m + 1, dtype=np.float64)                 # steps from one rank to the next
+        w = (m / n) * np.concatenate([[1.0], np.cumprod((n - i - m + 1) / (n - i))])
+        _SUBSET_W[key] = w.astype(np.float32)
+    return _SUBSET_W[key]
+
+
 def cmd_pairs(args):
     ds = ROOT / "dataset"
     t = pd.read_parquet(ds / "tracks.parquet")
@@ -282,11 +298,20 @@ def cmd_pairs(args):
             prof = prof / (np.linalg.norm(prof, axis=1, keepdims=True) + 1e-9)
             prof_cos[a] = (prof * Bprof_n).sum(axis=1)
             proxy[a] = px
-            # track-level matching: for each early track of B, its best earlier track of A
-            S = Vn[rows] @ E.T                            # (nA, M)
-            lim = np.where(px, k0, k)[e_band]             # per early track: how many of A's rows are allowed
-            S[np.arange(len(rows))[:, None] >= lim[None, :]] = -2
-            best = S.max(axis=0)
+            # track-level matching: for each early track of B, how well the earlier tracks of A match it.
+            # The plain maximum grows with the number of tracks A has, so a large catalogue would look like an
+            # influence on everybody (a hidden measure of fame). Instead: the expected best match among
+            # MATCH_SUBSET tracks of A drawn at random, computed exactly from the sorted similarities.
+            St = np.ascontiguousarray((Vn[rows] @ E.T).T)    # (M, nA): one row per early track of any band
+            lim = np.where(px, k0, k)[e_band]                # per early track: how many of A's rows are allowed
+            St[np.arange(len(rows))[None, :] >= lim[:, None]] = -2
+            St.sort(axis=1)
+            St = St[:, ::-1]                                 # best first; the rows not allowed sink to the end
+            W = np.zeros(St.shape, np.float32)
+            for n in np.unique(lim):
+                wn = subset_max_weights(int(n))
+                W[lim == n, :len(wn)] = wn
+            best = (St * W).sum(axis=1)
             tot = np.bincount(e_band, weights=best, minlength=nb)
             match[a] = tot / np.maximum(Bcnt, 1)
         prof_cos[:, Bcnt == 0] = np.nan
@@ -411,6 +436,7 @@ def cmd_eval(args):
     res["fame of the source only"] = []
     res["style similarity, no training"] = []
     res["fame + audio + context"] = []
+    res["fame and audio, stacked"] = []
     preds = []
     gkf = GroupKFold(n_splits=5)
     for fold, (tr_i, te_i) in enumerate(gkf.split(D, D["y"], groups=D["b"])):
@@ -428,7 +454,23 @@ def cmd_eval(args):
             m = lgb.LGBMClassifier(n_estimators=300, learning_rate=0.05, num_leaves=31, min_child_samples=20,
                                    subsample=0.8, subsample_freq=1, colsample_bytree=0.8, verbose=-1, random_state=0, n_jobs=THREADS)
             m.fit(trs[cols], trs["y"])
-            res[name].append(te.assign(s=m.predict_proba(te[cols])[:, 1]))
+            pred = m.predict_proba(te[cols])[:, 1]
+            res[name].append(te.assign(s=pred))
+            if name == "audio + context":
+                audio_te = pred
+        # stacked: two numbers per pair, fame and the audio model's score, joined by a logistic regression. The audio
+        # scores of the training rows come from inner folds, so the regression never sees a score fitted on its own row.
+        from sklearn.linear_model import LogisticRegression
+        cols_a = sets["audio + context"]
+        inner = np.zeros(len(trs))
+        for itr, ite in GroupKFold(n_splits=3).split(trs, trs["y"], groups=trs["b"]):
+            mi = lgb.LGBMClassifier(n_estimators=300, learning_rate=0.05, num_leaves=31, min_child_samples=20,
+                                    subsample=0.8, subsample_freq=1, colsample_bytree=0.8, verbose=-1, random_state=0, n_jobs=THREADS)
+            mi.fit(trs.iloc[itr][cols_a], trs.iloc[itr]["y"])
+            inner[ite] = mi.predict_proba(trs.iloc[ite][cols_a])[:, 1]
+        lg = lambda v: np.log(np.clip(v, 1e-5, 1 - 1e-5) / (1 - np.clip(v, 1e-5, 1 - 1e-5)))
+        lr = LogisticRegression(C=1.0, max_iter=500).fit(np.c_[np.log1p(np.clip(trs["fame"].values, 0, None)), lg(inner)], trs["y"])
+        res["fame and audio, stacked"].append(te.assign(s=lr.predict_proba(np.c_[np.log1p(te["fame"].values), lg(audio_te)])[:, 1]))
         print(f"fold {fold} done", flush=True)
     out = {"n_documented_pairs": int(P["y"].sum()), "n_target_bands": int(len(targets)), "folds": 5,
            "n_candidate_pairs": int(len(D)), "candidates_per_band": round(len(D) / max(len(targets), 1), 1),

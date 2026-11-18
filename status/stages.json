@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-18T10:00:00+02:00",
+  "generated": "2026-11-18T20:00:00+02:00",
   "commit": "ad2ceaf",
   "stages": [
     {
@@ -27,21 +27,21 @@
     {
       "id": "labels",
       "title": "Collect documented influences",
-      "status": "in_progress",
+      "status": "done",
       "started": "2026-11-17",
-      "finished": null,
-      "summary": "Each band is matched to its public identity on MusicBrainz, and the match is checked against the release titles in the data set, which corrected 61 namesakes. Statements of influence are collected from Wikidata, from the bands' Wikipedia articles and from the cover versions the bands recorded, each with its source. The first pass is complete; a second pass over the articles of every album and song, and over lists of similar artists, is running. The genres' own written histories (who pioneered what, and when) are collected alongside.",
+      "finished": "2026-11-18",
+      "summary": "Each band is matched to its public identity on MusicBrainz, and the match is checked against the release titles in the data set, which corrected 61 namesakes. Statements of influence are collected from Wikidata, from the Wikipedia articles of the bands and of their albums and songs (12,717 articles), and from the cover versions the bands recorded, each with its source. A hand check of random samples found about nine in ten statements right. Lists of similar artists, line-ups and the genres' own written histories are collected alongside, as checks rather than as labels.",
       "figures": [
         {
           "value": "1,207",
           "label": "bands identified"
         },
         {
-          "value": "1,497",
+          "value": "2,654",
           "label": "cited statements"
         },
         {
-          "value": "1,097",
+          "value": "1,507",
           "label": "documented pairs with strong evidence"
         }
       ]
@@ -49,47 +49,96 @@
     {
       "id": "audio",
       "title": "Analyse the full recordings",
-      "status": "in_progress",
+      "status": "done",
       "started": "2026-11-17",
-      "finished": null,
-      "summary": "Two 30-second windows of every track are analysed: one where the first riff and verse usually sit, one where the solo usually sits. Each gets a pretrained music embedding and about 130 named descriptors: tempo and pulse, how the riff roots move (tritones, semitone steps, minor thirds), register and tuning, brightness and dynamics. Every recording has been read; the measurements are being computed.",
-      "figures": []
+      "finished": "2026-11-18",
+      "summary": "Two 30-second windows of every track are analysed: one where the first riff and verse usually sit, one where the solo usually sits. Each gets a pretrained music embedding and about 130 named descriptors: tempo and pulse, how the riff roots move (tritones, semitone steps, minor thirds), register and tuning, brightness and dynamics.",
+      "figures": [
+        {
+          "value": "42,154",
+          "label": "tracks measured"
+        },
+        {
+          "value": "1,222",
+          "label": "bands with measured audio"
+        }
+      ]
     },
     {
       "id": "stems",
       "title": "Separate the instruments",
-      "status": "in_progress",
+      "status": "done",
       "started": "2026-11-17",
-      "finished": null,
+      "finished": "2026-11-18",
       "summary": "For up to three tracks of every release, the recording is separated into drums, bass, guitars and vocals. Each instrument then gets its own measurements: kick-drum density and double-bass runs, bass register, riff movement and picking rate, lead-guitar activity in the solo window, vocal register and how pitched or harsh the voice is.",
-      "figures": []
+      "figures": [
+        {
+          "value": "13,038",
+          "label": "tracks separated into instruments"
+        }
+      ]
     },
     {
       "id": "model",
       "title": "Train and test against documented influences",
-      "status": "planned",
-      "started": null,
-      "finished": null,
-      "summary": "A model scores ordered pairs, earlier band to later band, from the audio measurements. It is trained on the documented influences and tested on bands it has never seen, against simple baselines such as same genre and era, or fame alone.",
-      "figures": []
+      "status": "done",
+      "started": "2026-11-18",
+      "finished": "2026-11-18",
+      "summary": "A model scores ordered pairs, earlier band to later band, from the audio measurements. It is trained on the documented influences and tested on bands it has never seen, against simple baselines. Result: it places a documented influence above an undocumented earlier band 82 times in 100. Fame alone (the most-cited earlier bands) scores 86, and fame with audio 89, so the audio adds to what fame already says. With fame taken out of the test, the audio scores 75; guitars carry the most signal, then drums, vocals and bass.",
+      "figures": [
+        {
+          "value": "0.82",
+          "label": "AUC on bands never seen"
+        },
+        {
+          "value": "0.86",
+          "label": "fame alone"
+        },
+        {
+          "value": "0.89",
+          "label": "fame and audio together"
+        },
+        {
+          "value": "0.75",
+          "label": "audio, with fame taken out"
+        }
+      ]
     },
     {
       "id": "discover",
       "title": "Propose new links",
-      "status": "planned",
-      "started": null,
+      "status": "in_progress",
+      "started": "2026-11-18",
       "finished": null,
-      "summary": "The tested model ranks the pairs no source documents. Direct candidates are separated from inherited ones (a link that runs through an intermediate band), and a sample of the top proposals is checked by hand against interviews and reviews.",
-      "figures": []
+      "summary": "The tested model ranks the pairs no source documents. A link is proposed only when it scores like the stronger documented ones and the two bands are also close by plain similarity of sound; direct candidates are separated from inherited ones, where the link runs through a band in between. A sample of the proposals is being checked by hand against interviews and reviews.",
+      "figures": [
+        {
+          "value": "1,650",
+          "label": "proposed links"
+        },
+        {
+          "value": "761",
+          "label": "bands with at least one proposal"
+        }
+      ]
     },
     {
       "id": "publish",
       "title": "Publish the map",
-      "status": "planned",
-      "started": null,
-      "finished": null,
-      "summary": "The influence graph, the per-band profiles, the evaluation numbers and the code are published. Only derived numbers are published; no audio.",
-      "figures": []
+      "status": "done",
+      "started": "2026-11-18",
+      "finished": "2026-11-18",
+      "summary": "The lineage map, a page for every band, the test results and the code are published. Only derived numbers are published; no audio.",
+      "figures": [
+        {
+          "value": "1,117",
+          "label": "bands on the map"
+        },
+        {
+          "value": "1,411",
+          "label": "documented links shown"
+        }
+      ]
     }
   ]
 }

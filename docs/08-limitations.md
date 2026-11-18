@@ -33,8 +33,26 @@ So a proposed link is a hypothesis with evidence attached, not a finding about w
   would justify. The evaluation therefore reports a fame-only baseline and a measure that fame cannot help.
 - **English only.** Statements in other languages, which matter for the German, Italian, Brazilian and Russian
   scenes, are not read yet.
-- **Rule-based extraction.** About nine in ten strong statements in a hand-checked sample were right. Namesakes were
-  the main source of error and are now checked against discographies.
+- **Rule-based extraction.** About nine in ten strong statements in hand-checked samples were right, for band
+  articles and for album and song articles alike. Namesakes were the main source of error and are now checked
+  against discographies; what remains is mostly a sentence about a third party, or contemporaries whose direction
+  the wording decides wrongly (the labels have Exodus as an influence on Mercyful Fate, which is backwards).
+- **Years.** A band's first year is its earliest known release, demos included, so a band can count as earlier
+  than its first album suggests. For about a dozen bands the year is wrong, through a namesake or a misdated
+  compilation.
+
+## The model
+
+- **Fame explains the labels better than sound does.** On the documented influences, a count of how often an earlier
+  band is cited beats the audio model. The audio adds to it, and works when fame is taken out, but nobody should read
+  the model as having rediscovered the canon by ear.
+- **A proposal is a resemblance.** The proposed links are pairs that sound alike in the way documented pairs do, among
+  bands that came in the right order. Contemporaries from one scene are proposed for each other, in whichever
+  direction the first-release years happen to point.
+- **Shared members are not removed.** Two bands with the same guitarist sound alike without either having influenced
+  the other. The line-ups are collected (see [5. Documented influences](05-documented-influences.md)) but not yet used.
+- **Precision in the first ten is modest.** Three in ten documented influences are found in the first ten guesses.
+  The map is a way to look for candidates, not a ranking to quote.
 
 ## The measurements
 
@@ -49,5 +67,5 @@ So a proposed link is a hypothesis with evidence attached, not a finding about w
 
 ## What is not published
 
-Only derived numbers are published: features aggregated per band, scores and figures. No audio, no excerpts, and no
-per-track listing of the collection.
+Only derived numbers are published: features aggregated per band, scores and figures. No audio, and no per-track
+listing of the collection.

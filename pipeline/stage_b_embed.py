@@ -101,6 +101,7 @@ def main():
         return [t for t in tids if t not in done and int(t[:8], 16) % sn == si]
 
     done = done_tids()
+    failed = set()
     n_new = 0
     t0 = time.time()
     while True:
@@ -183,9 +184,13 @@ def main():
                 rate = n_new / (time.time() - t0)
                 print(f"{time.strftime('%H:%M:%S')} shard {si}/{sn} {kind}: +{len(rec['tids'])} total new {n_new:,} "
                       f"({rate * 3600:,.0f}/h) remaining now {len(todo) - b - len(chunk):,}", flush=True)
+            # a track that could not be read is offered once per run: left pending, the outer loop would never end
+            failed |= set(chunk) - set(rec["tids"])
+            done |= set(chunk)
         if args.limit:
             break
-    print(f"EMBED-DONE {kind} shard {si}/{sn}: {n_new:,} new, {len(done):,} total", flush=True)
+    print(f"EMBED-DONE {kind} shard {si}/{sn}: {n_new:,} new, {len(done) - len(failed):,} total"
+          + (f", {len(failed):,} could not be read" if failed else ""), flush=True)
 
 
 if __name__ == "__main__":

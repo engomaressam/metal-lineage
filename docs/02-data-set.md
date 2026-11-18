@@ -6,10 +6,13 @@
 |---|---|
 | Bands | 1,248 |
 | Releases selected for analysis | 4,642 |
+| Bands with measured audio | 1,222 |
+| Tracks measured | 42,154, from 4,535 releases |
+| Tracks separated into instruments | 13,038 |
 | First releases span | 1960s to 2020s (most bands start in the 1980s) |
 | Bands matched to MusicBrainz | 1,207 (97 %) |
-| ... of which on Wikidata | 811 |
-| ... of which with an English Wikipedia article | 649 |
+| ... of which on Wikidata | 815 |
+| ... of which with an English Wikipedia article | 676 |
 
 The data set comes from one private collection, so it reflects one listener's taste: strong on traditional heavy
 metal, the New Wave of British Heavy Metal, doom, thrash and power metal, lighter on death metal and on everything
@@ -27,7 +30,10 @@ after 2000. That bias is discussed in [8. Limitations](08-limitations.md).
 - Bands that share a name (there are three bands called Wolf, two called Pentagram, and so on) are separate entities,
   told apart by country and era through MusicBrainz.
 - About 150 non-metal artists are kept as **background**: a model that calls ABBA an influence on Slayer has learned
-  nothing, and the background makes that visible.
+  nothing, and the background makes that visible. They are measured exactly like the metal bands, instruments
+  included; leaving their instruments out at first distorted the model (see [6. Model and evaluation](06-model-and-evaluation.md)).
+- A band filed in two places of the collection is analysed as filed, and shown once on the map.
+- 26 bands have no readable recording and take no part in the model.
 
 ## Which part of a recording is analysed
 
@@ -42,7 +48,8 @@ into evenly spaced pseudo-tracks and treated the same way.
 
 For instrument separation, which is the expensive step, a sample is taken: up to three tracks per release (spread
 over the running order, skipping intros and covers), from up to twelve releases per band with the six earliest always
-included. From each of those tracks the middle 20 seconds of both windows are separated.
+included. From each of those tracks the middle 20 seconds of both windows are separated. A background artist gets six
+tracks.
 
 ## Years
 

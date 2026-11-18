@@ -7,12 +7,31 @@ tritone-heavy riffs under a wailing clean voice, most listeners say it was influ
 asks whether a computer can reach that conclusion from the recordings alone, for every pair of bands in a large
 metal data set, and whether it can then point at influences that nobody has written down.
 
-Project page with the live status, the album timeline and the results as they arrive:
+Project page with the lineage map, a page for every band, and the results:
 **https://omaressam.web.app/metal-lineage/**
 
-> Status: work in progress. The data set, the audio pipeline and the collection of documented influences are done or
-> running; the model's first evaluation is next. Nothing here is a result yet. The stage tracker is in
-> [`status/stages.json`](status/stages.json).
+> Status: the main run is finished (18 November 2026). The hand check of the proposed links and the tracing of each
+> style to its first recordings are still open. The stage tracker is in [`status/stages.json`](status/stages.json).
+
+## Results in short
+
+Tested on bands the model never saw (five folds grouped by the later band; 374 bands with a documented influence,
+about 500 earlier candidates each):
+
+| | AUC per later band | AUC per earlier band (fame cannot help) | Documented influences in the first 10 |
+|---|---:|---:|---:|
+| Context alone (genre family, era, country) | 0.683 | 0.653 | 15 % |
+| Raw sound similarity, no training | 0.684 | 0.705 | 14 % |
+| Audio and context | 0.819 | 0.750 | 30 % |
+| Fame alone (the most-cited earlier bands) | 0.859 | not applicable | 38 % |
+| Fame and the audio model, combined | 0.890 | 0.702 | 41 % |
+
+- The sound carries the family tree, fame explains the written record even better, and the two together do best.
+- With fame taken out of the test, the audio still works (0.75). Of the separated instruments, guitars carry the
+  most signal (0.68), then drums (0.64), vocals (0.62) and bass (0.61); together 0.69, short of the full recording.
+- Three flaws that flattered the model were found and removed on the way (a fame proxy in the context features, a
+  track-match number that grew with catalogue size, and missing instrument values that gave away who is widely
+  cited). They are written up in [`docs/06-model-and-evaluation.md`](docs/06-model-and-evaluation.md), with the full table.
 
 ## The idea
 
@@ -24,7 +43,8 @@ Project page with the live status, the album timeline and the results as they ar
    vocal register and how pitched or harsh the voice is.
 3. **Learn from what is documented.** Each band is matched to MusicBrainz, Wikidata and Wikipedia. Statements of
    influence ("their main influences were Black Sabbath, Judas Priest ..."), names taken from another band's songs,
-   and recorded cover versions are collected with their sources: more than a thousand cited pairs.
+   and recorded cover versions are collected with their sources, from the articles of the bands and of their albums
+   and songs: about 1,500 cited pairs.
 4. **Score ordered pairs, honestly.** A model scores (earlier band, later band) from the audio measurements. It is
    trained on the documented pairs, evaluated on bands it has never seen, and reported next to simple baselines
    (fame alone; same genre and era). Only then does it rank the undocumented pairs, and a sample of its proposals is
@@ -37,11 +57,13 @@ before its own first record, never with what came later.
 
 | | |
 |---|---|
-| Bands | 1,248 |
-| Releases analysed | 4,642 |
+| Bands | 1,248 (1,222 with measured audio) |
+| Tracks measured | 42,154, from 4,535 releases |
+| Tracks separated into instruments | 13,038 |
 | Years | 1960s to 2020s |
 | Bands matched to MusicBrainz | 1,207 |
-| Documented influence pairs (first run) | about 1,100 with strong evidence |
+| Documented influence pairs | 1,736, of which 1,507 with strong evidence |
+| Proposed links | 1,650, for 761 bands |
 
 It is drawn from my own collection, so it follows one listener's taste: deep on traditional heavy metal, the New Wave
 of British Heavy Metal, doom, thrash and power metal. **No audio is in this repository, and none is published
@@ -78,6 +100,7 @@ python pipeline/verify_identities.py out/catalog labels        # checked against
 python pipeline/fetch_wiki_local.py labels/band_entities_mb.csv labels
 python pipeline/extract_labels.py out/catalog labels           # documented influences, with citations
 python pipeline/model.py dataset && python pipeline/model.py pairs && python pipeline/model.py eval
+python pipeline/feature_auc.py                  # what each single feature says, with and without fame
 ```
 
 Every stage is resumable. On CPUs, separation costs about three seconds of computing per second of audio on one

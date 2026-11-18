@@ -64,6 +64,7 @@ SECTION = re.compile(r"^(={2,4})\s*(.*?)\s*\1\s*$", re.M)
 SPLIT = re.compile(r"(?<=[.!?][\"')\]])\s+(?=[A-Z\[\"(])|(?<=[.!?])\s+(?=[A-Z\[\"(])")
 NEG = re.compile(r"\b(?:denie[sd]|deny|denying|not|never|no longer|nor|rather than|without being|rejects?|rejected|dismiss(?:ed|es)?)\b[^.;,]*$|n't\b[^.;,]*$", re.I)
 PRONOUN_OBJ = re.compile(r"\b(?:cit\w+|nam\w+|credit\w+|list\w+|mention\w+|acknowledg\w+)\s+(?:them|it|the band|the group|the album|this album)\b", re.I)
+OBJ_CUE = re.compile(r"(?:influence (?:on|upon|for|to)|influential (?:on|to|for))$", re.I)
 SEC_OUT = re.compile(r"legacy|influence on|impact|reception|tributes?", re.I)
 SEC_IN = re.compile(r"influences$|style|artistry|sound", re.I)
 SKIP_SEC = re.compile(r"discograph|members|personnel|references|external links|see also|awards|tours|videograph|bibliograph|notes|sources|line-?up|timeline", re.I)
@@ -185,11 +186,26 @@ def main():
     cands = []
     outside = Counter()
 
+    # "Neurosis (band)" is ours; a link to plain "Neurosis" or "Riff" is another article (the condition, the figure)
+    title_full = defaultdict(set)
+    for r in ents.itertuples():
+        if r.enwiki:
+            title_full[norm(r.enwiki)].add(r.band_id)
+    blocked = {norm(re.sub(r"\s*\([^)]*\)$", "", r.enwiki)) for r in ents.itertuples() if r.enwiki and re.search(r"\([^)]*\)$", r.enwiki)}
+    blocked -= set(title_full)
+
     def resolve(name, linked):
         base = re.sub(r"\s*\([^)]*\)$", "", name)
         n = norm(base)
         if linked:
-            return title_to.get(norm(name)) or title_to.get(n) or (name_to.get(n, set()) if re.search(r"band|group", name, re.I) or n not in GENERIC else set())
+            full = norm(name)
+            if full in title_full:
+                return title_full[full]
+            if base == name and full in blocked:
+                return set()
+            if base != name and not re.search(r"band|group|musician|singer|duo|trio|artist|rapper|guitarist|composer", name, re.I):
+                return set()                             # "Animals (Pink Floyd album)", "Venom (film)": not a band
+            return title_to.get(n) or (name_to.get(n, set()) if re.search(r"band|group", name, re.I) or n not in GENERIC else set())
         if n in GENERIC or len(n) < 5:
             return set()
         return name_to.get(n, set())
@@ -244,7 +260,8 @@ def main():
             if SKIP_SEC.search(sec):
                 continue
             body = SECTION.sub(" ", text[start:end])
-            for sent in SPLIT.split(body):
+            # the items of a bulleted list are sentences of their own ("* A covered the song ... * B covered it ...")
+            for sent in (s for item in re.split(r"\n\s*[*#:;]+\s*", body) for s in SPLIT.split(item)):
                 if len(sent) < 25 or len(sent) > 1200:
                     continue
                 plain, spans = to_plain(sent)
@@ -274,16 +291,80 @@ def main():
                     continue
                 low_plain = plain.lower()
                 legacy = bool(SEC_OUT.search(sec))
+                rel = akind != "band"
+                toks = norm(r.band).split()
+                own_short = own | ({toks[-1]} if len(toks) > 1 and len(toks[-1]) >= 5 else set())
+
+                def chained(acc):
+                    """The rest of a list ("A, B, C and D") after the bands already accepted."""
+                    if acc:
+                        last = max(m_[1] for m_ in acc)
+                        for m_ in ment:
+                            if m_[0] > last and m_[0] - last <= 60:
+                                acc.append(m_)
+                                last = m_[1]
+                    return acc
+
                 for c0, c1, way, kind, ctext in cs:
                     # "denied being influenced by", "not influenced by": no statement
                     if NEG.search(low_plain[max(0, c0 - 45):c0]):
                         continue
                     # "acts influenced by <this band>", "citing them as an influence": the wording points outward
-                    after = norm(low_plain[c1:c1 + 45])
-                    if way == "in" and (any(o and after.startswith(o) for o in own) or PRONOUN_OBJ.search(ctext)
+                    after_raw = low_plain[c1:c1 + 45]
+                    after = norm(after_raw)
+                    own_after = any(o and after.startswith(o) for o in own)
+                    flipped = False
+                    if way == "in" and (own_after or PRONOUN_OBJ.search(ctext)
                                         or re.match(r"\s*(?:them|the band|the group|it)\b", low_plain[c1:c1 + 14])):
                         way = "out"
-                    if way == "in" and legacy:
+                    elif way == "out" and OBJ_CUE.match(ctext) and (any(o and after.startswith(o) for o in own_short)
+                                                                    or re.match(r"\s*(?:the band|the group|them|him|her)\b", after_raw)):
+                        way, flipped = "in", True        # "a major influence on <this band>": the bands named are the influences
+                    if rel:
+                        # An album or song article: many sentences are about somebody else (a list of cover versions,
+                        # a reviewer, a tour partner), so the position of each name around the cue decides its part.
+                        before = [m_ for m_ in ment if c0 - 120 <= m_[0] < c0]
+                        follow = chained([m_ for m_ in ment if c0 <= m_[0] <= c1 + 200])
+                        base = dict(source="wikipedia", kind=kind, cue=ctext.lower()[:60], snippet=plain.strip()[:420], url=url,
+                                    article=page["title"], section=sec, article_kind=akind, rel=True)
+                        me = {r.band_id}
+                        if kind == "cover":
+                            obj_own = own_after or bool(re.search(r"the (?:song|track)$", ctext, re.I)) or bool(re.match(
+                                r"\s*(?:of\s+)?(?:the|this|that|their|his|her|its)\s+(?:song|track|single|album|title track|record|ep)\b|\s*(?:it|them)\b", after_raw))
+                            nb = max(before, key=lambda m_: m_[0])[2] if before else None      # the nearest band named before the cue
+                            near = [m_ for m_ in follow if m_[0] <= c1 + 80]
+                            if way == "out":                                   # "covered by A and B"
+                                pairs = [(me, m_[2]) for m_ in follow]
+                            elif nb and (obj_own or not near):                 # "A covered the song", "A's cover of it"
+                                pairs = [(me, nb)]
+                            elif near:                                         # "a cover of A's ...", by this band or by the one named before
+                                if nb and near[0][0] > c1 + 40:
+                                    continue                                   # two other bands and no clear object: leave it
+                                pairs = [(m_[2], nb or me) for m_ in follow]
+                            else:
+                                continue
+                            for covered, coverer in pairs:
+                                for x in covered:
+                                    for y in coverer:
+                                        if x != y:
+                                            cands.append(dict(base, a=x, b=y, wording="in"))
+                            continue
+                        if kind == "name":
+                            acc = [m_ for m_ in ment if c1 <= m_[0] <= c1 + 70]
+                        elif ctext.lower() == "worship":
+                            acc = [m_ for m_ in ment if 0 <= c0 - m_[1] <= 3]      # "Black Sabbath worship" only
+                        elif way == "in":
+                            # "A, B and C were major influences": the names come first (not after "influenced by", "similar to")
+                            listed_before = (not re.search(r"\b(?:by|from|of|to|with|like)$", ctext.strip(), re.I)
+                                             and bool(re.search(r"\b(?:were|was|are|is|as|being|remain(?:s|ed)?)\s+(?:\w+\s){0,2}$", low_plain[max(0, c0 - 28):c0])))
+                            acc = before + follow if (flipped or listed_before) else follow
+                        else:
+                            acc = before + follow if re.search(r"cited|named|credited|listed|acknowledged|mentioned|regarded|seen", ctext, re.I) else follow
+                        for a, b_, ids in acc:
+                            for other in ids:
+                                cands.append(dict(base, a=other, b=r.band_id, wording=way))
+                        continue
+                    if way == "in" and legacy and not flipped:
                         # in a legacy section "X was inspired by <this band and others>": X, named before the cue,
                         # is the one influenced; the bands listed after the cue are not about this article's band
                         acc = [m_ for m_ in ment if c0 - 170 <= m_[0] < c0]
@@ -329,11 +410,21 @@ def main():
     seen = defaultdict(set)
     for c in cands:
         seen[(c.get("article", ""), c["snippet"], c["a"])].add(c["wording"])
+    n_late = 0
     for c in cands:
         ya, yb = start_year(c["a"]), start_year(c["b"])       # a = the other band, b = the article's band
         w = c["wording"]
         clash = len(seen[(c.get("article", ""), c["snippet"], c["a"])]) > 1
-        if ya is None or yb is None or abs(ya - yb) <= 2:
+        if c.get("rel"):
+            # album and song articles: the wording decides, and a statement whose source started more than two years
+            # after its target is left out (a late-career album shaped by younger artists is true, but not lineage)
+            src, dst = (c["a"], c["b"]) if w == "in" else (c["b"], c["a"])
+            ys, yd = (ya, yb) if w == "in" else (yb, ya)
+            if clash or (ys is not None and yd is not None and ys > yd + 2):
+                n_late += 1
+                continue
+            how = "wording (album or song article)"
+        elif ya is None or yb is None or abs(ya - yb) <= 2:
             how = "wording (contemporaries)" if (ya is not None and yb is not None) else "wording"
             if clash:
                 sec = c.get("section", "")
@@ -380,7 +471,8 @@ def main():
     print(f"articles read {n_articles} {dict(n_by_kind)}; statements {len(cd)}; ordered pairs {len(edges)} "
           f"(strong {int(edges['strong'].sum()) if len(edges) else 0}); "
           f"by evidence {dict(Counter(cd['evidence'])) if len(cd) else {}}; by kind {dict(Counter(cd['kind'])) if len(cd) else {}}; "
-          f"direction {dict(Counter(cd['direction_by'])) if len(cd) else {}}")
+          f"direction {dict(Counter(cd['direction_by'])) if len(cd) else {}}; "
+          f"left out of album and song articles (source later than target, or self-contradicting) {n_late}")
     if len(edges):
         st = edges[edges["strong"]]
         print("most-cited sources:", st.groupby("source").size().sort_values(ascending=False).head(25).to_dict())

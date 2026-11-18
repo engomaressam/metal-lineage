@@ -65,9 +65,11 @@ def main():
     dst = ROOT / "cache/stems"
     names = model.sources
 
+    bad = set()     # tracks this process could not separate: never offered again, or the loop below would not end
+
     def pending():
         tids = sorted(p.stem for p in src.glob("*/*.ogg") if not p.name.endswith(".tmp.ogg"))
-        return [t for t in tids if mine(t) and not (dst / t[:2] / f"{t}.vocals.ogg").exists()]
+        return [t for t in tids if mine(t) and t not in bad and not (dst / t[:2] / f"{t}.vocals.ogg").exists()]
 
     t0 = time.time()
     n_new = 0
@@ -88,15 +90,16 @@ def main():
             try:
                 y, fs = sf.read(str(src / tid[:2] / f"{tid}.ogg"), dtype="float32", always_2d=True)
                 if fs != sr or len(y) < sr * 5:
-                    continue
-                if y.shape[1] == 1:
-                    y = np.repeat(y, 2, axis=1)
-                clips.append((tid, y.T[:2]))
+                    bad.add(tid)
+                    print(f"skip {tid}: sample rate {fs}, {len(y) / max(fs, 1):.1f} s", flush=True)
+                else:
+                    if y.shape[1] == 1:
+                        y = np.repeat(y, 2, axis=1)
+                    clips.append((tid, y.T[:2]))
             except Exception as e:
+                bad.add(tid)
                 print(f"skip {tid}: {e}", flush=True)
-            if len(clips) >= args.batch or tid == todo[-1]:
-                if not clips:
-                    continue
+            if clips and (len(clips) >= args.batch or tid == todo[-1]):
                 L = max(c[1].shape[1] for c in clips)
                 x = np.zeros((len(clips), 2, L), np.float32)
                 for i, (_, c) in enumerate(clips):
@@ -116,7 +119,10 @@ def main():
                         ok &= write_ogg(dst / t[:2] / f"{t}.{name}.ogg", out[i, s, :, :n].mean(0), sr)
                     # vocals last: its presence marks the track as complete
                     if ok:
-                        write_ogg(dst / t[:2] / f"{t}.vocals.ogg", out[i, names.index("vocals"), :, :n].mean(0), sr)
+                        ok = write_ogg(dst / t[:2] / f"{t}.vocals.ogg", out[i, names.index("vocals"), :, :n].mean(0), sr)
+                    if not ok:
+                        bad.add(t)
+                        print(f"skip {t}: a stem could not be written", flush=True)
                     audio_s += n / sr
                 n_new += len(clips)
                 clips = []
