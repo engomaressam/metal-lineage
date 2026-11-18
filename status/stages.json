@@ -1,0 +1,82 @@
+{
+  "generated": "2026-11-18T00:30:00+02:00",
+  "commit": "568b0d6",
+  "stages": [
+    {
+      "id": "survey",
+      "title": "Build the data set",
+      "status": "done",
+      "started": "2026-11-17",
+      "finished": "2026-11-17",
+      "summary": "The data set was defined: 1,248 bands and 4,642 releases from the 1960s to the 2020s. Live albums, compilations, bonus discs and split releases are left out, because they repeat material or sound different for reasons unrelated to a band's style. Each release counts once, and bands that share a name are kept apart.",
+      "figures": [
+        {
+          "value": "1,248",
+          "label": "bands"
+        },
+        {
+          "value": "4,642",
+          "label": "releases"
+        },
+        {
+          "value": "1960s-2020s",
+          "label": "years covered"
+        }
+      ]
+    },
+    {
+      "id": "labels",
+      "title": "Collect documented influences",
+      "status": "in_progress",
+      "started": "2026-11-17",
+      "finished": null,
+      "summary": "Each band is matched to its public identity on MusicBrainz, Wikidata and Wikipedia. Statements of influence are collected from Wikidata, from the bands' Wikipedia articles and from the cover versions the bands recorded, each with its source. These pairs are the labelled examples the model learns from; the metal genres' own histories (who pioneered what, and when) are collected alongside.",
+      "figures": []
+    },
+    {
+      "id": "audio",
+      "title": "Analyse the full recordings",
+      "status": "in_progress",
+      "started": "2026-11-17",
+      "finished": null,
+      "summary": "Two 30-second windows of every track are analysed: one where the first riff and verse usually sit, one where the solo usually sits. Each gets a pretrained music embedding and about 130 named descriptors: tempo and pulse, how the riff roots move (tritones, semitone steps, minor thirds), register and tuning, brightness and dynamics. The pipeline is written and tested end to end; the full run is starting.",
+      "figures": []
+    },
+    {
+      "id": "stems",
+      "title": "Separate the instruments",
+      "status": "planned",
+      "started": null,
+      "finished": null,
+      "summary": "For up to three tracks of every release, the recording is separated into drums, bass, guitars and vocals. Each instrument then gets its own measurements: kick-drum density and double-bass runs, bass register, riff movement and picking rate, lead-guitar activity in the solo window, vocal register and how pitched or harsh the voice is.",
+      "figures": []
+    },
+    {
+      "id": "model",
+      "title": "Train and test against documented influences",
+      "status": "planned",
+      "started": null,
+      "finished": null,
+      "summary": "A model scores ordered pairs, earlier band to later band, from the audio measurements. It is trained on the documented influences and tested on bands it has never seen, against simple baselines such as same genre and era, or fame alone.",
+      "figures": []
+    },
+    {
+      "id": "discover",
+      "title": "Propose new links",
+      "status": "planned",
+      "started": null,
+      "finished": null,
+      "summary": "The tested model ranks the pairs no source documents. Direct candidates are separated from inherited ones (a link that runs through an intermediate band), and a sample of the top proposals is checked by hand against interviews and reviews.",
+      "figures": []
+    },
+    {
+      "id": "publish",
+      "title": "Publish the map",
+      "status": "planned",
+      "started": null,
+      "finished": null,
+      "summary": "The influence graph, the per-band profiles, the evaluation numbers and the code are published. Only derived numbers are published; no audio.",
+      "figures": []
+    }
+  ]
+}

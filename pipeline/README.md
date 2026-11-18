@@ -1,0 +1,59 @@
+# pipeline
+
+The stages, in the order they run. Each one is resumable and writes its results in shards.
+
+| Script | What it does | Output |
+|---|---|---|
+| (your own) | The **catalog**: which tracks are analysed, and which band and release each belongs to. See below | `out/catalog/tracks.parquet`, `albums.csv`, `bands.csv` |
+| `stage_a_excerpts.py` | Fetches each track through a read-only remote, cuts two 30 s windows, caches them as small files and deletes the source | `cache/mono`, `cache/stereo` |
+| `stage_b_embed.py` | Discogs-EffNet style and artist embeddings, 400 style activations (`--stems` for the separated instruments) | `features/effnet_mix`, `features/effnet_stems` |
+| `stage_b_handcrafted.py` | About 130 named descriptors per window | `features/handcrafted_mix` |
+| `stage_c_stems.py` | Demucs separation into drums, bass, guitars, vocals | `cache/stems` |
+| `stage_d_stemfeat.py` | Per-instrument descriptors | `features/handcrafted_stems` |
+| `audiofeat.py` | The descriptor definitions used by the two stages above | |
+| `resolve_bands.py` | MusicBrainz identity, links and discography of every band | `labels/band_entities_mb.csv` |
+| `verify_identities.py` | Checks each identity against the release titles held; fixes namesakes | `labels/mb_verify.json` |
+| `fetch_wiki_local.py` | Wikidata facts and English Wikipedia articles of the matched bands | `labels/wikidata.jsonl`, `labels/wikipedia/` |
+| `fetch_genres.py` | Wikipedia genre articles: stated origins and pioneers | `labels/genres_raw.json` |
+| `extract_labels.py` | Documented influence pairs from Wikidata, Wikipedia sentences and cover versions, each with its citation | `labels/influence_edges.csv` |
+| `enrich_similar.py` | "Similar artists" from ListenBrainz and Deezer | `labels/similar_artists.csv` |
+| `model.py` | Time-aware band profiles, pair features, grouped cross-validation with baselines, proposed links | `dataset/` |
+
+`setup_env.sh` builds the Python environment, `get_models.sh` downloads the pretrained models, `smoke_test.sh` runs
+stages A to D on four local files in a throw-away location.
+
+## The catalog (bring your own)
+
+The catalog step turns a library into three tables. It depends entirely on how a library is organised, so it is not
+published here; the rules it applies are described in [`../docs/02-data-set.md`](../docs/02-data-set.md).
+
+`tracks.parquet`, one row per audio file:
+
+| Column | Meaning |
+|---|---|
+| `path`, `size`, `md5` | Where the stage that fetches audio finds the file, and its identity |
+| `band_id`, `band`, `band_path` | The band, and the path prefix its files share |
+| `release_id`, `album`, `album_norm`, `year`, `rtype` | The release: title, normalised title, year, type (Album, EP, Single, Demo, Live, Compilation, ...) |
+| `track_no`, `title`, `is_cover`, `cover_of` | The track; a cover version is recognised from its title |
+| `category`, `genre`, `subgenre` | Your own genre labels, used only as context features and for reporting |
+| `is_image` | A whole release in one audio file |
+| `tier1` | True for tracks that get full-mix analysis |
+| `stems` | True for the sample of tracks that are separated into instruments |
+
+`albums.csv` and `bands.csv` are the same information grouped per release and per band (`band_id`, `band`,
+`category`, `genre`, `first_year`, `usable_tracks`).
+
+## Sharing the stem work between machines
+
+`stage_c_stems.py` and `stage_d_stemfeat.py` take `--slice lo:hi:n` (a hash range of track ids) and `--shard i/k`,
+so several machines or batch tasks can work on the same cache without doing a track twice. `batch/` holds a
+container recipe and a task script that take their shard from the task index.
+
+## Notes from running it
+
+- The Essentia EffNet models take a fixed batch of 64 patches. Two 60 s tracks with non-overlapping patches fill
+  one batch at the cost of one overlapping track.
+- Start the descriptor workers with separate just-in-time caches (the stage does this): workers that start together
+  on a cold shared cache can crash.
+- Wikimedia's APIs refuse anonymous clients from cloud addresses; run `fetch_wiki_local.py` from a normal connection
+  or give it a contact in the User-Agent.

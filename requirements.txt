@@ -1,0 +1,16 @@
+# CPU build of torch: install it first from https://download.pytorch.org/whl/cpu (see pipeline/setup_env.sh)
+torch==2.5.1
+torchaudio==2.5.1
+demucs
+essentia-tensorflow
+librosa
+soundfile
+numpy
+scipy
+pandas
+pyarrow
+numba
+scikit-learn
+lightgbm
+rapidfuzz
+requests

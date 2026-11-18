@@ -1,0 +1,64 @@
+{
+  "generated": "2026-11-18T00:30:00+02:00",
+  "projects": [
+    {
+      "id": "sound-fingerprints",
+      "title": "The sound of a band, in numbers",
+      "subtitle": "Audio fingerprints for 1,248 bands across six decades",
+      "summary": "Every band in the data set gets a measured profile of its sound: a pretrained music embedding plus about 130 named descriptors per recording, such as tempo and pulse, how the riff roots move (tritones, semitone steps, minor thirds), register and tuning, brightness and dynamics. Two 30-second windows of each track are measured, one where the first riff and verse usually sit and one where the solo usually sits. The profiles are kept per band and per era, so a band's 1984 sound can be compared with everything recorded before 1984.",
+      "status": "in_progress",
+      "stages": ["survey", "audio"],
+      "figures": [
+        { "value": "1,248", "label": "bands in the data set" },
+        { "value": "4,642", "label": "releases in the data set" },
+        { "value": "about 130", "label": "named descriptors per recording" }
+      ],
+      "stack": ["Python", "Essentia", "librosa", "NumPy"],
+      "links": []
+    },
+    {
+      "id": "instrument-profiles",
+      "title": "Guitars, bass, drums and vocals, one at a time",
+      "subtitle": "Separating the instruments to measure how each one is played",
+      "summary": "A sample of tracks from every release is separated into drums, bass, guitars and vocals with a source-separation network, and each instrument is measured on its own: kick-drum density and double-bass runs, bass register, riff movement and picking rate, lead-guitar activity in the solo window, vocal register and how pitched or harsh the voice is. This is what lets the project say not only that two bands sound alike, but whether it is the riffs, the drumming or the singing that they share.",
+      "status": "planned",
+      "stages": ["stems"],
+      "figures": [],
+      "stack": ["PyTorch", "Demucs", "librosa"],
+      "links": []
+    },
+    {
+      "id": "documented-influences",
+      "title": "Who says they were influenced by whom",
+      "subtitle": "A cited graph of documented influences between metal bands",
+      "summary": "A data set in its own right: each band is matched to its public identity on MusicBrainz, Wikidata and Wikipedia, and every statement of influence between two bands of the data set is collected with its source, from Wikidata, from the bands' Wikipedia articles and from the cover versions they recorded. These pairs are the labelled examples the influence model learns from, and the yardstick it is tested against.",
+      "status": "in_progress",
+      "stages": ["labels"],
+      "figures": [],
+      "stack": ["Python", "MusicBrainz", "Wikidata", "Wikipedia"],
+      "links": []
+    },
+    {
+      "id": "style-origins",
+      "title": "When each style first appears",
+      "subtitle": "Tracing doom, thrash, speed, black and power metal back to their first recordings",
+      "summary": "For each metal style, the recordings are ordered in time to find where the sound first shows up in the data set and which bands carried it forward, and the result is set against the genres' written histories. The starting example is traditional doom: Black Sabbath set the sound down around 1970, and the question is how clearly the audio alone points back to them from the doom bands of the 1980s.",
+      "status": "planned",
+      "stages": ["labels", "audio", "model"],
+      "figures": [],
+      "stack": ["Python", "scikit-learn", "Essentia"],
+      "links": []
+    },
+    {
+      "id": "influence-model",
+      "title": "The influence model and the links it proposes",
+      "subtitle": "Learning what an influence sounds like, then looking for undocumented ones",
+      "summary": "A model scores ordered pairs, earlier band to later band, from the audio measurements. It is trained on the documented influences, tested on bands it has never seen against simple baselines (same genre and era, or fame alone), and only then used to rank the pairs no source documents. Direct candidates are separated from inherited ones, where a link runs through an intermediate band, and a sample of the top proposals is checked by hand against interviews and reviews.",
+      "status": "planned",
+      "stages": ["model", "discover", "publish"],
+      "figures": [],
+      "stack": ["Python", "LightGBM", "scikit-learn", "PyTorch"],
+      "links": []
+    }
+  ]
+}

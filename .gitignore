@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+cache/
+features/
+labels/
+dataset/
+out/
+work/
+models/
+venv/
+catalog_config.json
