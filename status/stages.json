@@ -1,6 +1,6 @@
 {
-  "generated": "2026-11-18T00:30:00+02:00",
-  "commit": "568b0d6",
+  "generated": "2026-11-18T10:00:00+02:00",
+  "commit": "ad2ceaf",
   "stages": [
     {
       "id": "survey",
@@ -30,8 +30,21 @@
       "status": "in_progress",
       "started": "2026-11-17",
       "finished": null,
-      "summary": "Each band is matched to its public identity on MusicBrainz, Wikidata and Wikipedia. Statements of influence are collected from Wikidata, from the bands' Wikipedia articles and from the cover versions the bands recorded, each with its source. These pairs are the labelled examples the model learns from; the metal genres' own histories (who pioneered what, and when) are collected alongside.",
-      "figures": []
+      "summary": "Each band is matched to its public identity on MusicBrainz, and the match is checked against the release titles in the data set, which corrected 61 namesakes. Statements of influence are collected from Wikidata, from the bands' Wikipedia articles and from the cover versions the bands recorded, each with its source. The first pass is complete; a second pass over the articles of every album and song, and over lists of similar artists, is running. The genres' own written histories (who pioneered what, and when) are collected alongside.",
+      "figures": [
+        {
+          "value": "1,207",
+          "label": "bands identified"
+        },
+        {
+          "value": "1,497",
+          "label": "cited statements"
+        },
+        {
+          "value": "1,097",
+          "label": "documented pairs with strong evidence"
+        }
+      ]
     },
     {
       "id": "audio",
@@ -39,14 +52,14 @@
       "status": "in_progress",
       "started": "2026-11-17",
       "finished": null,
-      "summary": "Two 30-second windows of every track are analysed: one where the first riff and verse usually sit, one where the solo usually sits. Each gets a pretrained music embedding and about 130 named descriptors: tempo and pulse, how the riff roots move (tritones, semitone steps, minor thirds), register and tuning, brightness and dynamics. The pipeline is written and tested end to end; the full run is starting.",
+      "summary": "Two 30-second windows of every track are analysed: one where the first riff and verse usually sit, one where the solo usually sits. Each gets a pretrained music embedding and about 130 named descriptors: tempo and pulse, how the riff roots move (tritones, semitone steps, minor thirds), register and tuning, brightness and dynamics. Every recording has been read; the measurements are being computed.",
       "figures": []
     },
     {
       "id": "stems",
       "title": "Separate the instruments",
-      "status": "planned",
-      "started": null,
+      "status": "in_progress",
+      "started": "2026-11-17",
       "finished": null,
       "summary": "For up to three tracks of every release, the recording is separated into drums, bass, guitars and vocals. Each instrument then gets its own measurements: kick-drum density and double-bass runs, bass register, riff movement and picking rate, lead-guitar activity in the solo window, vocal register and how pitched or harsh the voice is.",
       "figures": []

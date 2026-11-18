@@ -8,7 +8,7 @@ asks whether a computer can reach that conclusion from the recordings alone, for
 metal data set, and whether it can then point at influences that nobody has written down.
 
 Project page with the live status, the album timeline and the results as they arrive:
-**https://omaressam.web.app/projects/metal-lineage/**
+**https://omaressam.web.app/metal-lineage/**
 
 > Status: work in progress. The data set, the audio pipeline and the collection of documented influences are done or
 > running; the model's first evaluation is next. Nothing here is a result yet. The stage tracker is in

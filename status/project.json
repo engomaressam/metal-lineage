@@ -38,7 +38,7 @@
     {
       "kind": "site",
       "label": "Project page",
-      "url": "https://omaressam.web.app/projects/metal-lineage/"
+      "url": "https://omaressam.web.app/metal-lineage/"
     }
   ],
   "caveats": "Work in progress: the data set is built, the audio analysis and the collection of documented influences are running, and there are no results yet. Similar sound is evidence of influence, not proof, and public sources document only part of the real influences; the write-up will report held-out accuracy against simple baselines, and a hand check of the proposed links, rather than the best cases.",

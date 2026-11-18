@@ -27,6 +27,7 @@ import numpy as np
 import pandas as pd
 
 ROOT = Path(os.environ.get("LINEAGE_ROOT", str(Path.home() / "metal-lineage")))
+THREADS = int(os.environ.get("MODEL_THREADS", "4"))     # few threads: on a busy machine more threads only fight each other
 EARLY_YEARS = 4          # B's "formative" period: first release year .. +4
 STEMS = ["drums", "bass", "other", "vocals"]
 
@@ -169,7 +170,7 @@ def cmd_dataset(args):
                                   subgenre=("subgenre", "first"), n_tracks=("tid", "count"), n_releases=("release_id", "nunique"),
                                   first_have=("year_fixed", "min"), last_have=("year_fixed", "max")).reset_index())
     ent2 = ent.set_index("band_id") if len(ent) else pd.DataFrame()
-    for col in ["mbid", "mb_country", "mb_begin", "mb_first_release", "mb_tags", "wikidata", "enwiki", "sitelinks"]:
+    for col in ["mbid", "mb_name", "mb_titles_matched", "mb_country", "mb_begin", "mb_first_release", "mb_tags", "wikidata", "enwiki", "sitelinks"]:
         b[col] = b["band_id"].map(ent2[col]) if col in ent2 else ""
     mbf = pd.to_numeric(b["mb_first_release"], errors="coerce")
     b["first_year"] = np.fmin(b["first_have"], mbf.fillna(9999)).astype(int)
@@ -292,6 +293,18 @@ def cmd_pairs(args):
         match[:, Bcnt == 0] = np.nan
         feats[f"{name}_cos"] = prof_cos[A_idx, B_idx]
         feats[f"{name}_match"] = match[A_idx, B_idx]
+        # the same similarity, seen relative to the two bands' usual level: some later bands resemble everything
+        # before them, and some early bands resemble everything after them ("hubs"); a link should stand out from both
+        valid = fy[:, None] < fy[None, :]
+        M = np.where(valid, match, np.nan)
+        with np.errstate(invalid="ignore", divide="ignore"):
+            import warnings
+            with warnings.catch_warnings():
+                warnings.simplefilter("ignore", category=RuntimeWarning)
+                zb = (M - np.nanmean(M, axis=0, keepdims=True)) / (np.nanstd(M, axis=0, keepdims=True) + 1e-6)
+                za = (M - np.nanmean(M, axis=1, keepdims=True)) / (np.nanstd(M, axis=1, keepdims=True) + 1e-6)
+        feats[f"{name}_zb"] = zb[A_idx, B_idx].astype(np.float32)
+        feats[f"{name}_za"] = za[A_idx, B_idx].astype(np.float32)
         if name == "style":
             feats["proxy_profile"] = proxy[A_idx, B_idx].astype(np.float32)
         print(f"  {name}: done", flush=True)
@@ -313,15 +326,18 @@ def cmd_pairs(args):
 
 # ============================================================================================ eval ==============
 def feature_sets(cols):
-    audio_mix = [c for c in cols if re.match(r"^(style|artist|genre400|rhythm|harmony|timbre)_(cos|match)$", c)]
+    audio_mix = [c for c in cols if re.match(r"^(style|artist|genre400|rhythm|harmony|timbre)_(cos|match|zb|za)$", c)]
     production = [c for c in cols if c.startswith("production_")]
-    stems = [c for c in cols if re.match(r"^(stem_\w+|\w+_desc)_(cos|match)$", c)]
-    meta = ["year_gap", "a_first", "b_first", "same_genre", "same_category", "same_country"]
+    stems = [c for c in cols if re.match(r"^(stem_\w+|\w+_desc)_(cos|match|zb|za)$", c)]
+    # context that does not identify the earlier band: its first year or catalogue size would let the model memorise
+    # "this is Black Sabbath", which is fame by another name
+    meta = ["year_gap", "b_first", "same_genre", "same_category", "same_country"]
     sets = {
-        "metadata only (genre, era, country)": meta,
+        "context only (genre family, era, country)": meta,
         "full-mix audio": audio_mix,
         "all audio (mix + instruments)": audio_mix + stems,
-        "audio + metadata": audio_mix + stems + production + meta + ["a_tracks", "proxy_profile"],
+        "audio + context": audio_mix + stems + meta,
+        "audio + context + production": audio_mix + stems + meta + production,
     }
     if stems:
         sets["instruments only"] = stems
@@ -394,7 +410,7 @@ def cmd_eval(args):
     res = {name: [] for name in sets}
     res["fame of the source only"] = []
     res["style similarity, no training"] = []
-    res["fame + all audio + metadata"] = []
+    res["fame + audio + context"] = []
     preds = []
     gkf = GroupKFold(n_splits=5)
     for fold, (tr_i, te_i) in enumerate(gkf.split(D, D["y"], groups=D["b"])):
@@ -408,20 +424,23 @@ def cmd_eval(args):
         trs = trs.assign(fame=trs["a"].map(fame).fillna(0).values - trs["y"].values)   # leave the row's own label out
         res["fame of the source only"].append(te.assign(s=te["fame"]))
         res["style similarity, no training"].append(te.assign(s=te["style_match"].fillna(-1)))
-        for name, cols in list(sets.items()) + [("fame + all audio + metadata", sets["audio + metadata"] + ["fame"])]:
+        for name, cols in list(sets.items()) + [("fame + audio + context", sets["audio + context"] + ["fame"])]:
             m = lgb.LGBMClassifier(n_estimators=300, learning_rate=0.05, num_leaves=31, min_child_samples=20,
-                                   subsample=0.8, subsample_freq=1, colsample_bytree=0.8, verbose=-1, random_state=0)
+                                   subsample=0.8, subsample_freq=1, colsample_bytree=0.8, verbose=-1, random_state=0, n_jobs=THREADS)
             m.fit(trs[cols], trs["y"])
             res[name].append(te.assign(s=m.predict_proba(te[cols])[:, 1]))
         print(f"fold {fold} done", flush=True)
     out = {"n_documented_pairs": int(P["y"].sum()), "n_target_bands": int(len(targets)), "folds": 5,
+           "n_candidate_pairs": int(len(D)), "candidates_per_band": round(len(D) / max(len(targets), 1), 1),
+           "n_bands": int(len(b)), "n_pairs_scored": int(len(P)),
            "protocol": "5-fold cross-validation grouped by target band: every band whose influences are ranked was unseen in training",
            "models": {}}
     for name, parts in res.items():
         df = pd.concat(parts)
         mtr = rank_metrics(df, "s")
         sa, ns = source_auc(df, "s")
-        mtr["per_source_AUC"] = sa
+        # fame is the same number for every pair of one source, so it cannot rank within a source at all
+        mtr["per_source_AUC"] = None if name == "fame of the source only" else sa
         mtr["sources_scored"] = ns
         out["models"][name] = mtr
         print(f"{name:42s} {mtr}", flush=True)
@@ -450,7 +469,7 @@ def cmd_discover(args):
         neg = lab[lab["y"] == 0].sample(n=min(int((lab["y"] == 0).sum()), 40 * int(lab["y"].sum())), random_state=fold)
         trs = pd.concat([lab[lab["y"] == 1], neg])
         m = lgb.LGBMClassifier(n_estimators=300, learning_rate=0.05, num_leaves=31, min_child_samples=20,
-                               subsample=0.8, subsample_freq=1, colsample_bytree=0.8, verbose=-1, random_state=0)
+                               subsample=0.8, subsample_freq=1, colsample_bytree=0.8, verbose=-1, random_state=0, n_jobs=THREADS)
         m.fit(trs[cols], trs["y"])
         te = P.iloc[te_i]
         P.loc[P.index[te_i], "score"] = m.predict_proba(te[cols])[:, 1]
@@ -470,13 +489,54 @@ def cmd_discover(args):
     print(f"DISCOVER-DONE pairs scored {len(P):,}; top-{args.top} lists written for {top['b'].nunique():,} bands")
 
 
+def cmd_similar(args):
+    """A second yardstick, independent of the influence labels: do bands that listeners treat as similar
+    (ListenBrainz sessions, Deezer and Last.fm related artists) also come out close in the audio measurements?"""
+    ds = ROOT / "dataset"
+    b = pd.read_parquet(ds / "bands.parquet")
+    P = pd.read_parquet(ds / "pairs.parquet")
+    bidx = pd.Series(range(len(b)), index=b["band_id"])
+    key = P["a"].values.astype(np.int64) * 100000 + P["b"].values
+    out = {}
+    files = {"listenbrainz": ("labels/similar_artists.csv", "listenbrainz"), "deezer": ("labels/similar_artists.csv", "deezer"),
+             "lastfm": ("labels/lastfm_similar.csv", None)}
+    cols = [c for c in ("style_match", "artist_match", "genre400_match", "rhythm_match", "harmony_match", "timbre_match",
+                        "stem_guitar_match", "stem_drums_match", "stem_vocals_match") if c in P.columns]
+    for name, (path, src) in files.items():
+        f = ROOT / path
+        if not f.exists():
+            continue
+        s = pd.read_csv(f, dtype=str).fillna("")
+        if src:
+            s = s[s["source"] == src]
+        s = s[(s["similar_band_id"] != "") & s["band_id"].isin(bidx.index) & s["similar_band_id"].isin(bidx.index)]
+        i, j = bidx[s["band_id"]].values, bidx[s["similar_band_id"]].values
+        pos = set(np.minimum(i, j).astype(np.int64) * 100000 + np.maximum(i, j))
+        # a pair is in the table once, earlier band first, whichever way round the similarity was listed
+        both = np.minimum(P["a"].values, P["b"].values).astype(np.int64) * 100000 + np.maximum(P["a"].values, P["b"].values)
+        y = np.isin(both, np.fromiter(pos, dtype=np.int64))
+        res = {"pairs": int(y.sum())}
+        for c in cols:
+            v = P[c].values
+            ok = np.isfinite(v)
+            r = pd.Series(v[ok]).rank().values
+            yy = y[ok]
+            npos, nneg = yy.sum(), (~yy).sum()
+            if npos and nneg:
+                res[c] = round(float((r[yy].sum() - npos * (npos + 1) / 2) / (npos * nneg)), 4)
+        out[name] = res
+        print(name, res, flush=True)
+    json.dump(out, open(ds / "similar_metrics.json", "w"), indent=1)
+    print("SIMILAR-EVAL-DONE")
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["dataset", "pairs", "eval", "discover"])
+    ap.add_argument("cmd", choices=["dataset", "pairs", "eval", "discover", "similar"])
     ap.add_argument("--labels", default="labels/influence_edges.csv")
     ap.add_argument("--top", type=int, default=10)
     args = ap.parse_args()
-    {"dataset": cmd_dataset, "pairs": cmd_pairs, "eval": cmd_eval, "discover": cmd_discover}[args.cmd](args)
+    {"dataset": cmd_dataset, "pairs": cmd_pairs, "eval": cmd_eval, "discover": cmd_discover, "similar": cmd_similar}[args.cmd](args)
 
 
 if __name__ == "__main__":

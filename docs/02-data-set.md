@@ -17,7 +17,7 @@ after 2000. That bias is discussed in [8. Limitations](08-limitations.md).
 
 ## What counts as a release
 
-- A release held in more than one format or edition is analysed **once**.
+- A release held in more than one edition is analysed **once**.
 - **Left out:** live albums, compilations, bonus discs and whole split releases. They repeat material, or sound
   different for reasons that have nothing to do with the band's style (a 1975 band recorded live in 2005).
 - **Kept:** studio albums, EPs, singles, demos, and a band's own side of a split release. Early demos matter: a band's
@@ -37,8 +37,8 @@ track:
 - **Window 1** is centred at 30 % of the track: after the intro, where the first riff and verse usually are.
 - **Window 2** is centred at 65 %: where the solo and the middle section usually are.
 
-Tracks shorter than 40 seconds (intros, interludes) are skipped. A single-file album image is cut into evenly spaced
-pseudo-tracks and treated the same way.
+Tracks shorter than 40 seconds (intros, interludes) are skipped. A release held as one continuous recording is cut
+into evenly spaced pseudo-tracks and treated the same way.
 
 For instrument separation, which is the expensive step, a sample is taken: up to three tracks per release (spread
 over the running order, skipping intros and covers), from up to twelve releases per band with the six earliest always
