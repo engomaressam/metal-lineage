@@ -16,7 +16,7 @@ So a proposed link is a hypothesis with evidence attached, not a finding about w
 ## The data set
 
 - **One collection.** It follows one listener's taste: deep on traditional heavy metal, NWOBHM, doom, thrash and
-  power metal; thin on death metal, on grindcore and on most music after 2000. An influence whose source is not in the
+  power metal; thin on death metal, on grindcore and on the down-tuned modern styles. An influence whose source is not in the
   data set cannot be found, and its effect may be credited to a similar band that is.
 - **Not every release.** A band is represented by the releases held, which may miss its formative ones. Years are
   corrected against MusicBrainz, but a missing debut album stays missing.

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-18T20:00:00+02:00",
+  "generated": "2026-11-19T22:30:00+02:00",
   "projects": [
     {
       "id": "sound-fingerprints",
@@ -139,6 +139,96 @@
         "LightGBM",
         "scikit-learn",
         "PyTorch"
+      ],
+      "links": []
+    },
+    {
+      "id": "sound-over-time",
+      "title": "How metal's sound changed",
+      "subtitle": "Fifty years of loudness, speed, singing and soloing, measured",
+      "summary": "The measurements of every studio release, lined up by year and by style: how loud and how dynamic the records are, how many notes a second, how high and how harsh the singing is, how much lead guitar there is. The typical release of the 2000s is about 5 dB louder than one of the 1970s, the 1980s had three times as much high singing as the 1970s, and the guitar solo dipped in the 1990s and came back.",
+      "status": "done",
+      "stages": [
+        "audio",
+        "stems"
+      ],
+      "figures": [
+        {
+          "value": "3,944",
+          "label": "studio releases"
+        },
+        {
+          "value": "15",
+          "label": "measures followed by year"
+        },
+        {
+          "value": "+5 dB",
+          "label": "louder since the 1970s"
+        }
+      ],
+      "stack": [
+        "Python",
+        "pandas",
+        "NumPy"
+      ],
+      "links": []
+    },
+    {
+      "id": "novelty-legacy",
+      "title": "New sounds, and who followed them",
+      "subtitle": "How new each band sounded when it started, and how much of what came later sounds like it",
+      "summary": "Two numbers for every band, each a rank among the bands of its own time: how far its first records are from everything earlier, and how close the first records of later bands come to them. By style and starting year the waves are clear, with the thrash bands of 1981 to 1984 the most novel group of all. For a single band the numbers are a reason to listen and no more: they agree only weakly with how often a band is named as an influence.",
+      "status": "done",
+      "stages": [
+        "audio",
+        "model"
+      ],
+      "figures": [
+        {
+          "value": "1,004",
+          "label": "bands placed"
+        },
+        {
+          "value": "0.22",
+          "label": "rank correlation of legacy with being cited"
+        }
+      ],
+      "stack": [
+        "Python",
+        "NumPy",
+        "scikit-learn"
+      ],
+      "links": []
+    },
+    {
+      "id": "musicians",
+      "title": "Does the sound follow the musician?",
+      "subtitle": "Line-ups with years, set against the separated instruments",
+      "summary": "When a singer, guitarist or drummer moves to another band, how much of the sound moves too? Inside one band, its recordings made with a musician are compared with its recordings made without, both against the musician's other band. A measurable part of a guitarist's and a singer's sound does move with them; it is small, and for bassists there is nothing to see. The same line-ups join 518 bands into a family tree.",
+      "status": "done",
+      "stages": [
+        "stems",
+        "labels"
+      ],
+      "figures": [
+        {
+          "value": "490",
+          "label": "cases inside one band"
+        },
+        {
+          "value": "59%",
+          "label": "go the expected way"
+        },
+        {
+          "value": "938",
+          "label": "pairs of bands sharing a musician"
+        }
+      ],
+      "stack": [
+        "Python",
+        "NumPy",
+        "MusicBrainz",
+        "Discogs"
       ],
       "links": []
     }

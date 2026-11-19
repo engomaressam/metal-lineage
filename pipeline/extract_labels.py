@@ -185,6 +185,7 @@ def main():
 
     cands = []
     outside = Counter()
+    outside_by = defaultdict(set)          # which bands of the data set name it
 
     # "Neurosis (band)" is ours; a link to plain "Neurosis" or "Riff" is another article (the condition, the figure)
     title_full = defaultdict(set)
@@ -219,6 +220,7 @@ def main():
             src = qid_to.get(q, set())
             if not src:
                 outside[("wikidata", labels.get(q, {}).get("label", q))] += 1
+                outside_by[("wikidata", labels.get(q, {}).get("label", q))].add(r.band)
             for s in src:
                 if s != r.band_id:
                     cands.append(dict(a=s, b=r.band_id, source="wikidata", kind="influence", cue="P737 influenced by", wording="in",
@@ -278,6 +280,7 @@ def main():
                         ment.append((a, b_, ids))
                     elif re.search(r"band\)|group\)", target):
                         outside[("wikipedia", target)] += 1
+                        outside_by[("wikipedia", target)].add(r.band)
                 if name_rx:
                     low = norm(plain)
                     scale = len(plain) / max(len(low), 1)
@@ -399,6 +402,7 @@ def main():
         ids = name_to.get(norm(r.cover_of), set())
         if not ids:
             outside[("cover", r.cover_of)] += 1
+            outside_by[("cover", r.cover_of)].add(r.band)
         for s in ids:
             if s != r.band_id:
                 cands.append(dict(a=s, b=r.band_id, source="cover", kind="cover", cue="recorded a cover", wording="in",
@@ -465,9 +469,9 @@ def main():
         edges = cd
     with open(lab / "mentions_outside.csv", "w", newline="", encoding="utf-8") as fh:
         w = csv.writer(fh)
-        w.writerow(["source", "name", "count"])
+        w.writerow(["source", "name", "count", "named_by"])
         for (s, n), k in outside.most_common():
-            w.writerow([s, n, k])
+            w.writerow([s, n, k, "; ".join(sorted(outside_by[(s, n)]))])
     print(f"articles read {n_articles} {dict(n_by_kind)}; statements {len(cd)}; ordered pairs {len(edges)} "
           f"(strong {int(edges['strong'].sum()) if len(edges) else 0}); "
           f"by evidence {dict(Counter(cd['evidence'])) if len(cd) else {}}; by kind {dict(Counter(cd['kind'])) if len(cd) else {}}; "

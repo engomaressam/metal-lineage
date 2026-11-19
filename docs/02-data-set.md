@@ -15,8 +15,9 @@
 | ... of which with an English Wikipedia article | 676 |
 
 The data set comes from one private collection, so it reflects one listener's taste: strong on traditional heavy
-metal, the New Wave of British Heavy Metal, doom, thrash and power metal, lighter on death metal and on everything
-after 2000. That bias is discussed in [8. Limitations](08-limitations.md).
+metal, the New Wave of British Heavy Metal, doom, thrash and power metal, lighter on death metal and on the down-tuned
+modern styles. By decade it is even from the 1980s to the 2000s (about a thousand studio releases each) and thinner
+before and after. That bias is discussed in [8. Limitations](08-limitations.md).
 
 ## What counts as a release
 

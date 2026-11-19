@@ -35,6 +35,21 @@ about 500 earlier candidates each):
   track-match number that grew with catalogue size, and missing instrument values that gave away who is widely
   cited). They are written up in [`docs/06-model-and-evaluation.md`](docs/06-model-and-evaluation.md), with the full table.
 
+## Further analyses
+
+Three more results from the same measurements, each with its own page on the site and its method in
+[`docs/11-further-analyses.md`](docs/11-further-analyses.md):
+
+- **How the sound changed.** Across 3,944 studio releases, the typical release of the 2000s is about 5 dB louder than
+  one of the 1970s; high singing tripled in the 1980s; clean singing fell from 77 % to 54 % by the 1990s; lead guitar
+  dipped in the 1990s and came back.
+- **Novelty and legacy.** How new each band sounded against what came before, and how much of what came later sounds
+  like it. Clear by style and starting year (the thrash bands of 1981 to 1984 are the most novel group); unreliable
+  for single bands, and the page says so.
+- **Does the sound follow the musician?** Inside one band, recordings with a musician against recordings without,
+  compared with the musician's other band, on the separated instruments: a small, measurable effect for guitarists
+  and singers over 490 cases, none for bassists.
+
 ## The idea
 
 1. **Listen to every band.** Two 30-second windows of every track (one where the first riff and verse usually sit,
@@ -75,7 +90,7 @@ anywhere by this project.** The repository holds the code, the method and, as th
 
 | Path | What |
 |---|---|
-| [`docs/`](docs/01-overview.md) | The method in ten pages: data set, full-mix analysis, instrument separation, documented influences, model and evaluation, style origins, limitations, glossary, references |
+| [`docs/`](docs/01-overview.md) | The method in eleven pages: data set, full-mix analysis, instrument separation, documented influences, model and evaluation, style origins, limitations, glossary, references, further analyses |
 | [`pipeline/`](pipeline/README.md) | The code: excerpts, embeddings, descriptors, stem separation, band identities, label extraction, model |
 | `pipeline/audiofeat.py` | The named descriptors, full mix and per instrument |
 | `pipeline/batch/` | A container recipe for running stem separation as batch tasks |

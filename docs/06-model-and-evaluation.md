@@ -73,6 +73,7 @@ influences should come out near the top.
 
 ## Results
 
+<!-- site:omit -->
 | | MAP | Top 10 | Top 50 | AUC per later band | AUC per earlier band |
 |---|---:|---:|---:|---:|---:|
 | **Baselines** | | | | | |
@@ -91,6 +92,7 @@ influences should come out near the top.
 | Drums only | 0.083 | 13 % | 39 % | 0.679 | 0.642 |
 | Vocals only | 0.083 | 13 % | 39 % | 0.684 | 0.616 |
 | Bass only | 0.071 | 11 % | 37 % | 0.650 | 0.609 |
+<!-- /site:omit -->
 
 How to read it:
 
@@ -108,6 +110,7 @@ How to read it:
    four together reach 0.69, short of the full recording's 0.73, and adding them to it does not raise the fame-free
    score. The instruments matter more for explaining a link than for finding it.
 
+<!-- site:omit -->
 **Does the measured similarity agree with listeners?** A separate check that uses no influence labels: are pairs of
 bands that listeners treat as similar measured as closer than pairs they do not?
 
@@ -121,6 +124,7 @@ bands that listeners treat as similar measured as closer than pairs they do not?
 | Timbre descriptors | 0.689 | 0.691 | 0.630 |
 | Riff and harmony descriptors | 0.627 | 0.658 | 0.634 |
 | Rhythm descriptors | 0.601 | 0.649 | 0.629 |
+<!-- /site:omit -->
 
 ## What went wrong along the way
 
