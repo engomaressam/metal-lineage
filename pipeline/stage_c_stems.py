@@ -26,7 +26,7 @@ def write_ogg(path: Path, y, sr):
                         "-ar", "32000", "-c:a", "libvorbis", "-q:a", "4", str(tmp)],
                        input=y.astype(np.float32).tobytes(), capture_output=True)
     if p.returncode == 0 and tmp.exists():
-        tmp.rename(path)
+        os.replace(tmp, path)   # rename() refuses an existing target on Windows
         return True
     tmp.unlink(missing_ok=True)
     return False
@@ -41,7 +41,11 @@ def main():
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--model", default="htdemucs")
     ap.add_argument("--slice", default="", help="lo:hi:n  only tracks whose hash modulo n falls in [lo, hi): shares the work between machines")
+    ap.add_argument("--order-file", default="", help="a text file of tids, one per line, in the order to separate them (others after), for example the bands with the fewest stems first")
     args = ap.parse_args()
+    order = {}
+    if args.order_file and Path(args.order_file).exists():
+        order = {t.strip(): i for i, t in enumerate(open(args.order_file, encoding="utf-8")) if t.strip()}
     si, sn = (int(x) for x in args.shard.split("/"))
     sl = tuple(int(x) for x in args.slice.split(":")) if args.slice else None
 
@@ -69,7 +73,8 @@ def main():
 
     def pending():
         tids = sorted(p.stem for p in src.glob("*/*.ogg") if not p.name.endswith(".tmp.ogg"))
-        return [t for t in tids if mine(t) and t not in bad and not (dst / t[:2] / f"{t}.vocals.ogg").exists()]
+        todo = [t for t in tids if mine(t) and t not in bad and not (dst / t[:2] / f"{t}.vocals.ogg").exists()]
+        return sorted(todo, key=lambda t: order.get(t, len(order))) if order else todo
 
     t0 = time.time()
     n_new = 0

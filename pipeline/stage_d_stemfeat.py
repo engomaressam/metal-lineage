@@ -103,7 +103,10 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     done = set()
     for f in out.glob("part-*.parquet"):
-        done |= set(pd.read_parquet(f, columns=["tid"])["tid"])
+        try:   # an empty shard (no rows, no columns) has no tid column; newer pyarrow refuses to select it
+            done |= set(pd.read_parquet(f, columns=["tid"])["tid"])
+        except Exception:
+            pass
     t0 = time.time()
     n_new = 0
     if True:

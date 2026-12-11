@@ -1,10 +1,10 @@
 {
-  "generated": "2026-11-19T22:30:00+02:00",
+  "generated": "2026-12-11T13:00:00+02:00",
   "projects": [
     {
       "id": "sound-fingerprints",
       "title": "The sound of a band, in numbers",
-      "subtitle": "Audio fingerprints for 1,222 bands across six decades",
+      "subtitle": "Audio fingerprints for 1,300 bands across six decades",
       "summary": "Every band in the data set gets a measured profile of its sound: a pretrained music embedding plus about 130 named descriptors per recording, such as tempo and pulse, how the riff roots move (tritones, semitone steps, minor thirds), register and tuning, brightness and dynamics. Two 30-second windows of each track are measured, one where the first riff and verse usually sit and one where the solo usually sits. The profiles are kept per band and per era, so a band's 1984 sound can be compared with everything recorded before 1984.",
       "status": "done",
       "stages": [
@@ -13,11 +13,11 @@
       ],
       "figures": [
         {
-          "value": "1,222",
+          "value": "1,300",
           "label": "bands analysed"
         },
         {
-          "value": "42,154",
+          "value": "52,138",
           "label": "tracks analysed"
         },
         {
@@ -38,13 +38,13 @@
       "title": "Guitars, bass, drums and vocals, one at a time",
       "subtitle": "Separating the instruments to measure how each one is played",
       "summary": "A sample of tracks from every release is separated into drums, bass, guitars and vocals with a source-separation network, and each instrument is measured on its own: kick-drum density and double-bass runs, bass register, riff movement and picking rate, lead-guitar activity in the solo window, vocal register and how pitched or harsh the voice is. This is what lets the project say not only that two bands sound alike, but whether it is the riffs, the drumming or the singing that they share.",
-      "status": "done",
+      "status": "in_progress",
       "stages": [
         "stems"
       ],
       "figures": [
         {
-          "value": "13,038",
+          "value": "10,796",
           "label": "tracks separated into instruments"
         },
         {
@@ -70,15 +70,15 @@
       ],
       "figures": [
         {
-          "value": "1,207",
+          "value": "1,260",
           "label": "bands identified"
         },
         {
-          "value": "2,654",
+          "value": "2,734",
           "label": "cited statements"
         },
         {
-          "value": "1,507",
+          "value": "1,565",
           "label": "documented pairs"
         }
       ],
@@ -126,11 +126,11 @@
           "label": "AUC on bands never seen"
         },
         {
-          "value": "0.75",
+          "value": "0.74",
           "label": "audio, with fame taken out"
         },
         {
-          "value": "1,650",
+          "value": "1,501",
           "label": "proposed links"
         }
       ],

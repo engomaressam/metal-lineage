@@ -1,6 +1,10 @@
 # 6. Model and evaluation
 
-*Status: the main run of 18 November 2026 is complete. The numbers below are from that run.*
+*Status: the main run of 18 November 2026 is complete. The numbers below are from that run. On 11 December 2026 the
+model was trained again with the albums added since then (1,300 bands, 388 test bands, 819,274 pairs). Its results
+are within a point of these: AUC 0.819 with audio, context and production, 0.861 for fame alone, 0.887 for fame and
+audio stacked, and 0.74 for audio with fame taken out. The map and the band pages use the new run; the tables below
+will be redone once the instruments of the new recordings are all separated.*
 
 ## The unit: an ordered pair
 

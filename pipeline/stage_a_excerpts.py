@@ -111,6 +111,13 @@ def process(row, local: Path, cache: Path):
     if not local.exists():
         return [dict(base, tid=row["md5"], ok=False, err="missing after copy")]
     dur = ffprobe_duration(local)
+    if dur <= 0 and local.suffix.lower() == ".wv":
+        # WavPack files that start with padding or an old self-extractor stub: ffmpeg cannot open them, wvunpack can
+        wav = local.with_suffix(".unpacked.wav")
+        r = subprocess.run(["nice", "-n", "10", "wvunpack", "-q", "-y", str(local), "-o", str(wav)], capture_output=True, text=True, timeout=3600)
+        if r.returncode == 0 and wav.exists():
+            local = wav
+            dur = ffprobe_duration(local)
     if dur <= 0:
         return [dict(base, tid=row["md5"], ok=False, err="no duration")]
     if row["is_image"]:

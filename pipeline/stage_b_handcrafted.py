@@ -58,7 +58,10 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     done = set()
     for f in out.glob("part-*.parquet"):
-        done |= set(pd.read_parquet(f, columns=["tid"])["tid"])
+        try:   # an empty shard (no rows, no columns) has no tid column; newer pyarrow refuses to select it
+            done |= set(pd.read_parquet(f, columns=["tid"])["tid"])
+        except Exception:
+            pass
     t0 = time.time()
     n_new = 0
     with ProcessPoolExecutor(args.workers) as pool:
@@ -75,10 +78,11 @@ def main():
             for b in range(0, len(todo), args.chunk):
                 chunk = todo[b:b + args.chunk]
                 rows = [r for rs in pool.map(one, chunk, chunksize=4) for r in rs]
-                df = pd.DataFrame(rows)
-                part = out / f"part-{int(time.time())}.parquet"
-                df.to_parquet(part.with_suffix(".tmp"), index=False)
-                part.with_suffix(".tmp").rename(part)
+                if rows:   # never write an empty shard
+                    df = pd.DataFrame(rows)
+                    part = out / f"part-{int(time.time())}.parquet"
+                    df.to_parquet(part.with_suffix(".tmp"), index=False)
+                    part.with_suffix(".tmp").rename(part)
                 done |= {Path(p).stem for p in chunk}
                 n_new += len(chunk)
                 print(f"{time.strftime('%H:%M:%S')} handcrafted mix: +{len(chunk)} total new {n_new:,} "
