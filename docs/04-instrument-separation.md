@@ -60,7 +60,8 @@ and a single pitch dominates it.
 ## Why a sample and not everything
 
 Separation costs about three seconds of computing for every second of audio, more than every other
-stage together. Up to three tracks per release, 40 seconds each, come to 13,038 tracks and about 145 hours of audio.
+stage together. Up to three tracks per release, 40 seconds each, come to 13,038 tracks and about 145 hours of audio
+(first run; in the December update 11,487 tracks of the data set have separated instruments).
 The separated stems are kept, so new descriptors can be added later without separating again.
 
 ## Known weaknesses

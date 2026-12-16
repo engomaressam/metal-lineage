@@ -86,12 +86,14 @@ the band articles. The errors that remain are a sentence about a third party and
 
 | | |
 |---|---|
-| Articles read | 12,717 (676 about bands, 7,021 about albums, 5,020 about songs) |
-| Statements found | 2,654 |
-| Ordered pairs | 1,736 |
-| ... with strong evidence (influence, name or cover) | 1,507 |
-| By source | Wikipedia 2,458 statements, Wikidata 150, covers in the data set 46 |
-| By kind | influence 1,402, cover version 804, comparison 425, name 23 |
+| Articles read | 12,701 (690 about bands, 7,004 about albums, 5,007 about songs) |
+| Statements found | 2,734 |
+| Ordered pairs | 1,795 |
+| ... with strong evidence (influence, name or cover) | 1,565 |
+| By source | Wikipedia 2,493 statements, Wikidata 152, covers in the data set 89 |
+| By kind | influence 1,420, cover version 860, comparison 430, name 24 |
+
+The table is the December update of 10 December 2026; the two paragraphs below are from the first run.
 
 The band articles alone gave 1,185 pairs; the album and song articles added about half as many again, mostly cover
 versions and "inspired by" statements about single records.

@@ -1,15 +1,13 @@
 # 6. Model and evaluation
 
-*Status: the main run of 18 November 2026 is complete. The numbers below are from that run. On 11 December 2026 the
-model was trained again with the albums added since then (1,300 bands, 388 test bands, 819,274 pairs). Its results
-are within a point of these: AUC 0.819 with audio, context and production, 0.861 for fame alone, 0.887 for fame and
-audio stacked, and 0.74 for audio with fame taken out. The map and the band pages use the new run; the tables below
-will be redone once the instruments of the new recordings are all separated.*
+*Status: the main run of 18 November 2026 is complete, and the model was trained again on 15 December 2026 with the
+albums added since then (1,300 bands, 388 test bands, 819,274 pairs, 11,487 tracks with separated instruments).
+The results below are from the December run; the account of the earlier runs further down is as it happened.*
 
 ## The unit: an ordered pair
 
 The model looks at an ordered pair (A, B) where A's first release is earlier than B's, and answers: does B's music
-show A's influence? There are 724,713 such pairs among the 1,222 bands with measured audio.
+show A's influence? There are 819,274 such pairs among the 1,300 bands with measured audio.
 
 ## Time-aware band profiles
 
@@ -62,7 +60,7 @@ Gradient-boosted trees (LightGBM) are trained to separate documented pairs from 
 ## Evaluation
 
 **Protocol.** Five-fold cross-validation grouped by the later band: all pairs of a given later band are in the same
-fold, so every band whose influences are ranked was never seen in training. For each of the 374 held-out bands that
+fold, so every band whose influences are ranked was never seen in training. For each of the 388 held-out bands that
 have a documented influence, all earlier bands (about 500 on average) are ranked by score, and the documented
 influences should come out near the top.
 
@@ -81,53 +79,53 @@ influences should come out near the top.
 | | MAP | Top 10 | Top 50 | AUC per later band | AUC per earlier band |
 |---|---:|---:|---:|---:|---:|
 | **Baselines** | | | | | |
-| Context alone (same genre family, era, country) | 0.092 | 15 % | 40 % | 0.683 | 0.653 |
-| Raw sound similarity, no training | 0.092 | 14 % | 41 % | 0.684 | 0.705 |
-| Fame alone (the most-cited earlier bands) | 0.254 | 38 % | 74 % | 0.859 | not applicable |
+| Context alone (same genre family, era, country) | 0.083 | 14 % | 40 % | 0.687 | 0.649 |
+| Raw sound similarity, no training | 0.078 | 12 % | 38 % | 0.678 | 0.693 |
+| Fame alone (the most-cited earlier bands) | 0.248 | 38 % | 74 % | 0.861 | not applicable |
 | **Models** | | | | | |
-| Full recordings | 0.118 | 19 % | 52 % | 0.752 | 0.728 |
-| Recordings and separated instruments | 0.147 | 24 % | 57 % | 0.783 | 0.719 |
-| Audio and context | 0.197 | 30 % | 62 % | 0.819 | **0.750** |
-| Audio, context and production | 0.203 | 31 % | 64 % | 0.823 | 0.748 |
-| Fame and the audio model, combined | **0.283** | **41 %** | **77 %** | **0.890** | 0.702 |
+| Full recordings | 0.133 | 20 % | 50 % | 0.762 | 0.721 |
+| Recordings and separated instruments | 0.158 | 23 % | 57 % | 0.782 | 0.704 |
+| Audio and context | 0.189 | 30 % | 61 % | 0.811 | **0.735** |
+| Audio, context and production | 0.200 | 31 % | 62 % | 0.818 | 0.733 |
+| Fame and the audio model, combined | **0.277** | **42 %** | **75 %** | **0.885** | 0.674 |
 | **One part at a time** | | | | | |
-| Separated instruments only | 0.115 | 17 % | 50 % | 0.761 | 0.690 |
-| Guitars only | 0.102 | 14 % | 43 % | 0.720 | 0.681 |
-| Drums only | 0.083 | 13 % | 39 % | 0.679 | 0.642 |
-| Vocals only | 0.083 | 13 % | 39 % | 0.684 | 0.616 |
-| Bass only | 0.071 | 11 % | 37 % | 0.650 | 0.609 |
+| Separated instruments only | 0.112 | 18 % | 50 % | 0.745 | 0.656 |
+| Guitars only | 0.100 | 16 % | 45 % | 0.716 | 0.647 |
+| Drums only | 0.091 | 15 % | 44 % | 0.710 | 0.618 |
+| Vocals only | 0.077 | 12 % | 39 % | 0.675 | 0.592 |
+| Bass only | 0.081 | 13 % | 40 % | 0.672 | 0.577 |
 <!-- /site:omit -->
 
 How to read it:
 
 1. **The sound carries the family tree.** For a band it has never seen, the audio-and-context model places a
-   documented influence above an undocumented earlier band 82 times in 100, and finds 30 % of the documented
-   influences in its first ten guesses out of about five hundred candidates.
+   documented influence above an undocumented earlier band 81 times in 100, and finds 30 % of the documented
+   influences in its first ten guesses out of about 550 candidates.
 2. **Fame is a strong rival.** Ranking earlier bands by how often they are cited, with no audio at all, scores 86.
    This says more about the labels than about music: what gets written down is mostly about famous bands.
 3. **The audio adds to fame.** A combination of the two (a logistic regression on the fame count and the audio
-   model's score) reaches 89 and finds 41 % in the first ten, against 38 % for fame alone.
+   model's score) reaches 89 and finds 42 % in the first ten, against 38 % for fame alone.
 4. **With fame taken out, the audio still works.** Looking at one much-cited band at a time, where fame is the same
-   for every pair, the model separates that band's documented followers from other later bands at 0.75.
+   for every pair, the model separates that band's documented followers from other later bands at 0.74.
 5. **Where the signal is.** The embedding of the full recording carries most of it. Of the separated instruments,
-   the guitars tell the most (0.68 on the fame-free measure), then drums (0.64), vocals (0.62) and bass (0.61). All
-   four together reach 0.69, short of the full recording's 0.73, and adding them to it does not raise the fame-free
+   the guitars tell the most (0.65 on the fame-free measure), then drums (0.62), vocals (0.59) and bass (0.58). All
+   four together reach 0.66, short of the full recording's 0.72, and adding them to it does not raise the fame-free
    score. The instruments matter more for explaining a link than for finding it.
 
 <!-- site:omit -->
 **Does the measured similarity agree with listeners?** A separate check that uses no influence labels: are pairs of
 bands that listeners treat as similar measured as closer than pairs they do not?
 
-| Measurement | ListenBrainz (19,967 pairs) | Deezer (3,292) | Last.fm (24,375) |
+| Measurement | ListenBrainz (20,053 pairs) | Deezer (3,303) | Last.fm (25,276) |
 |---|---:|---:|---:|
-| Overall style of the recording | 0.738 | 0.824 | 0.773 |
-| Artist embedding of the recording | 0.736 | 0.840 | 0.802 |
-| Guitars, separated | 0.702 | 0.755 | 0.710 |
-| Drums, separated | 0.680 | 0.714 | 0.663 |
-| Vocals, separated | 0.623 | 0.628 | 0.589 |
-| Timbre descriptors | 0.689 | 0.691 | 0.630 |
-| Riff and harmony descriptors | 0.627 | 0.658 | 0.634 |
-| Rhythm descriptors | 0.601 | 0.649 | 0.629 |
+| Overall style of the recording | 0.732 | 0.812 | 0.768 |
+| Artist embedding of the recording | 0.727 | 0.827 | 0.796 |
+| Guitars, separated | 0.695 | 0.739 | 0.697 |
+| Drums, separated | 0.671 | 0.698 | 0.653 |
+| Vocals, separated | 0.613 | 0.611 | 0.583 |
+| Timbre descriptors | 0.695 | 0.688 | 0.631 |
+| Riff and harmony descriptors | 0.629 | 0.657 | 0.633 |
+| Rhythm descriptors | 0.599 | 0.643 | 0.629 |
 <!-- /site:omit -->
 
 ## What went wrong along the way
@@ -148,7 +146,7 @@ numbers. They are worth recording because each one made the model look better th
    went from 0.51 to 0.69.
 
 My own first test connection, Black Sabbath to Orchid, shows the effect: an early run ranked Black Sabbath first of
-all earlier bands for Orchid, the run after the second fix ranked it fourth, and the final run eleventh of 1,112.
+all earlier bands for Orchid, the run after the second fix ranked it fourth, the final November run eleventh of 1,112, and the December run third of 1,189.
 Top one per cent is the honest figure; first place was partly Black Sabbath's large catalogue.
 
 ## From scores to proposed links
@@ -156,7 +154,7 @@ Top one per cent is the honest figure; first place was partly Black Sabbath's la
 - Every pair gets an **out-of-fold** score: the model that scores it was not trained on its later band.
 - **The bar.** A pair is proposed only if no source documents it, it scores at least like the upper quarter of the
   documented pairs, and the earlier band is among the later band's 25 closest earlier bands by plain similarity of
-  sound. At most three are proposed per band. This gives 1,650 proposed links for 761 bands.
+  sound. At most three are proposed per band. This gives 1,587 proposed links for 767 bands (December run).
 - **Drivers.** The contribution of each feature to a score is summed per group, so a proposed link reads "riffs and
   guitars, then vocals" rather than a bare number.
 - **Direct or inherited.** If B resembles A, and also resembles C who came between them and who itself resembles A,

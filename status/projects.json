@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-11T13:00:00+02:00",
+  "generated": "2026-12-16T05:00:00+02:00",
   "projects": [
     {
       "id": "sound-fingerprints",
@@ -38,13 +38,13 @@
       "title": "Guitars, bass, drums and vocals, one at a time",
       "subtitle": "Separating the instruments to measure how each one is played",
       "summary": "A sample of tracks from every release is separated into drums, bass, guitars and vocals with a source-separation network, and each instrument is measured on its own: kick-drum density and double-bass runs, bass register, riff movement and picking rate, lead-guitar activity in the solo window, vocal register and how pitched or harsh the voice is. This is what lets the project say not only that two bands sound alike, but whether it is the riffs, the drumming or the singing that they share.",
-      "status": "in_progress",
+      "status": "done",
       "stages": [
         "stems"
       ],
       "figures": [
         {
-          "value": "10,796",
+          "value": "11,487",
           "label": "tracks separated into instruments"
         },
         {
@@ -130,7 +130,7 @@
           "label": "audio, with fame taken out"
         },
         {
-          "value": "1,501",
+          "value": "1,587",
           "label": "proposed links"
         }
       ],
@@ -154,7 +154,7 @@
       ],
       "figures": [
         {
-          "value": "3,944",
+          "value": "5,029",
           "label": "studio releases"
         },
         {
@@ -185,11 +185,11 @@
       ],
       "figures": [
         {
-          "value": "1,004",
+          "value": "1,100",
           "label": "bands placed"
         },
         {
-          "value": "0.22",
+          "value": "0.20",
           "label": "rank correlation of legacy with being cited"
         }
       ],
@@ -204,7 +204,7 @@
       "id": "musicians",
       "title": "Does the sound follow the musician?",
       "subtitle": "Line-ups with years, set against the separated instruments",
-      "summary": "When a singer, guitarist or drummer moves to another band, how much of the sound moves too? Inside one band, its recordings made with a musician are compared with its recordings made without, both against the musician's other band. A measurable part of a guitarist's and a singer's sound does move with them; it is small, and for bassists there is nothing to see. The same line-ups join 518 bands into a family tree.",
+      "summary": "When a singer, guitarist or drummer moves to another band, how much of the sound moves too? Inside one band, its recordings made with a musician are compared with its recordings made without, both against the musician's other band. A small, measurable part of the sound does move with the musician, for singers, guitarists and drummers alike; for bassists there is nothing to see. The same line-ups join 550 bands into a family tree.",
       "status": "done",
       "stages": [
         "stems",
@@ -212,15 +212,15 @@
       ],
       "figures": [
         {
-          "value": "490",
+          "value": "444",
           "label": "cases inside one band"
         },
         {
-          "value": "59%",
+          "value": "55%",
           "label": "go the expected way"
         },
         {
-          "value": "938",
+          "value": "973",
           "label": "pairs of bands sharing a musician"
         }
       ],
