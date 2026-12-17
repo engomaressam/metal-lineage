@@ -1,8 +1,9 @@
 # 6. Model and evaluation
 
 *Status: the main run of 18 November 2026 is complete, and the model was trained again on 15 December 2026 with the
-albums added since then (1,300 bands, 388 test bands, 819,274 pairs, 11,487 tracks with separated instruments).
-The results below are from the December run; the account of the earlier runs further down is as it happened.*
+albums added since then, and on 17 December 2026 once the last of those recordings were separated into instruments
+(1,300 bands, 388 test bands, 819,274 pairs, 14,991 tracks with separated instruments). The results below are from
+the run of 17 December; the account of the earlier runs further down is as it happened.*
 
 ## The unit: an ordered pair
 
@@ -84,22 +85,22 @@ influences should come out near the top.
 | Fame alone (the most-cited earlier bands) | 0.248 | 38 % | 74 % | 0.861 | not applicable |
 | **Models** | | | | | |
 | Full recordings | 0.133 | 20 % | 50 % | 0.762 | 0.721 |
-| Recordings and separated instruments | 0.158 | 23 % | 57 % | 0.782 | 0.704 |
-| Audio and context | 0.189 | 30 % | 61 % | 0.811 | **0.735** |
-| Audio, context and production | 0.200 | 31 % | 62 % | 0.818 | 0.733 |
-| Fame and the audio model, combined | **0.277** | **42 %** | **75 %** | **0.885** | 0.674 |
+| Recordings and separated instruments | 0.159 | 26 % | 57 % | 0.779 | 0.706 |
+| Audio and context | 0.196 | 31 % | 62 % | 0.817 | **0.736** |
+| Audio, context and production | 0.188 | 32 % | 61 % | 0.814 | 0.735 |
+| Fame and the audio model, combined | **0.287** | **42 %** | **76 %** | **0.887** | 0.676 |
 | **One part at a time** | | | | | |
-| Separated instruments only | 0.112 | 18 % | 50 % | 0.745 | 0.656 |
-| Guitars only | 0.100 | 16 % | 45 % | 0.716 | 0.647 |
-| Drums only | 0.091 | 15 % | 44 % | 0.710 | 0.618 |
-| Vocals only | 0.077 | 12 % | 39 % | 0.675 | 0.592 |
-| Bass only | 0.081 | 13 % | 40 % | 0.672 | 0.577 |
+| Separated instruments only | 0.123 | 21 % | 50 % | 0.754 | 0.668 |
+| Guitars only | 0.093 | 14 % | 44 % | 0.708 | 0.664 |
+| Drums only | 0.091 | 15 % | 42 % | 0.714 | 0.625 |
+| Vocals only | 0.074 | 12 % | 36 % | 0.676 | 0.605 |
+| Bass only | 0.076 | 12 % | 38 % | 0.675 | 0.599 |
 <!-- /site:omit -->
 
 How to read it:
 
 1. **The sound carries the family tree.** For a band it has never seen, the audio-and-context model places a
-   documented influence above an undocumented earlier band 81 times in 100, and finds 30 % of the documented
+   documented influence above an undocumented earlier band 82 times in 100, and finds 31 % of the documented
    influences in its first ten guesses out of about 550 candidates.
 2. **Fame is a strong rival.** Ranking earlier bands by how often they are cited, with no audio at all, scores 86.
    This says more about the labels than about music: what gets written down is mostly about famous bands.
@@ -108,8 +109,8 @@ How to read it:
 4. **With fame taken out, the audio still works.** Looking at one much-cited band at a time, where fame is the same
    for every pair, the model separates that band's documented followers from other later bands at 0.74.
 5. **Where the signal is.** The embedding of the full recording carries most of it. Of the separated instruments,
-   the guitars tell the most (0.65 on the fame-free measure), then drums (0.62), vocals (0.59) and bass (0.58). All
-   four together reach 0.66, short of the full recording's 0.72, and adding them to it does not raise the fame-free
+   the guitars tell the most (0.66 on the fame-free measure), then drums (0.63), vocals and bass (0.60 each). All
+   four together reach 0.67, short of the full recording's 0.72, and adding them to it does not raise the fame-free
    score. The instruments matter more for explaining a link than for finding it.
 
 <!-- site:omit -->
@@ -120,9 +121,9 @@ bands that listeners treat as similar measured as closer than pairs they do not?
 |---|---:|---:|---:|
 | Overall style of the recording | 0.732 | 0.812 | 0.768 |
 | Artist embedding of the recording | 0.727 | 0.827 | 0.796 |
-| Guitars, separated | 0.695 | 0.739 | 0.697 |
-| Drums, separated | 0.671 | 0.698 | 0.653 |
-| Vocals, separated | 0.613 | 0.611 | 0.583 |
+| Guitars, separated | 0.698 | 0.744 | 0.702 |
+| Drums, separated | 0.676 | 0.708 | 0.662 |
+| Vocals, separated | 0.621 | 0.630 | 0.593 |
 | Timbre descriptors | 0.695 | 0.688 | 0.631 |
 | Riff and harmony descriptors | 0.629 | 0.657 | 0.633 |
 | Rhythm descriptors | 0.599 | 0.643 | 0.629 |
@@ -146,7 +147,8 @@ numbers. They are worth recording because each one made the model look better th
    went from 0.51 to 0.69.
 
 My own first test connection, Black Sabbath to Orchid, shows the effect: an early run ranked Black Sabbath first of
-all earlier bands for Orchid, the run after the second fix ranked it fourth, the final November run eleventh of 1,112, and the December run third of 1,189.
+all earlier bands for Orchid, the run after the second fix ranked it fourth, the final November run eleventh of 1,112, the run of 15 December third of 1,189, and the run of 17 December, with
+every recording separated, eighth.
 Top one per cent is the honest figure; first place was partly Black Sabbath's large catalogue.
 
 ## From scores to proposed links
@@ -154,12 +156,12 @@ Top one per cent is the honest figure; first place was partly Black Sabbath's la
 - Every pair gets an **out-of-fold** score: the model that scores it was not trained on its later band.
 - **The bar.** A pair is proposed only if no source documents it, it scores at least like the upper quarter of the
   documented pairs, and the earlier band is among the later band's 25 closest earlier bands by plain similarity of
-  sound. At most three are proposed per band. This gives 1,587 proposed links for 767 bands (December run).
+  sound. At most three are proposed per band. This gives 1,417 proposed links for 716 bands (run of 17 December).
 - **Drivers.** The contribution of each feature to a score is summed per group, so a proposed link reads "riffs and
   guitars, then vocals" rather than a bare number.
 - **Direct or inherited.** If B resembles A, and also resembles C who came between them and who itself resembles A,
   the A-to-B link is marked as inherited through C. Black Sabbath to a 1990s doom band through Candlemass is the
-  typical case. 211 of the proposed links are inherited.
+  typical case. 168 of the proposed links are inherited.
 A proposed link is a hypothesis: two bands that sound alike in the way documented influences do. It is shown as a
 proposal everywhere, never as a fact.
 

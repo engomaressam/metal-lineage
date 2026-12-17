@@ -8,13 +8,13 @@
 | Releases selected for analysis | 5,507 |
 | Bands with measured audio | 1,300 |
 | Tracks measured | 52,138, from 5,482 releases |
-| Tracks separated into instruments | 11,487 |
+| Tracks separated into instruments | 14,991 |
 | First releases span | 1960s to 2020s (most bands start in the 1980s) |
 
 *Updated 11 December 2026 with the albums added to the collection since the first run (17 November: 1,248 bands,
 4,642 releases, 42,154 tracks, 13,038 of them separated). Recordings that changed since then, for example a better
-copy of an album, were analysed again. Their instruments were separated for at least three tracks of every band rather
-than the full sample, which is why the separated count is lower than in November. The rest of this page describes the first run.*
+copy of an album, were analysed again. Their instruments were first separated for at least three tracks of every band,
+and by 17 December for the full sample, up to three tracks of every release. The rest of this page describes the first run.*
 | Bands matched to MusicBrainz | 1,207 (97 %) |
 | ... of which on Wikidata | 815 |
 | ... of which with an English Wikipedia article | 676 |

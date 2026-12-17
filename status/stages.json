@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-16T05:00:00+02:00",
-  "commit": "a2144a5",
+  "generated": "2026-12-17T23:11:00+02:00",
+  "commit": "92dac22",
   "stages": [
     {
       "id": "survey",
@@ -69,11 +69,11 @@
       "title": "Separate the instruments",
       "status": "done",
       "started": "2026-11-17",
-      "finished": "2026-12-15",
-      "summary": "For up to three tracks of every release, the recording is separated into drums, bass, guitars and vocals. Each instrument then gets its own measurements: kick-drum density and double-bass runs, bass register, riff movement and picking rate, lead-guitar activity in the solo window, vocal register and how pitched or harsh the voice is. In December the recordings added since November were separated as well, at least three tracks for every band.",
+      "finished": "2026-12-17",
+      "summary": "For up to three tracks of every release, the recording is separated into drums, bass, guitars and vocals. Each instrument then gets its own measurements: kick-drum density and double-bass runs, bass register, riff movement and picking rate, lead-guitar activity in the solo window, vocal register and how pitched or harsh the voice is. In December the recordings added since November were separated as well, and by 17 December every release had its tracks separated.",
       "figures": [
         {
-          "value": "11,487",
+          "value": "14,991",
           "label": "tracks separated into instruments"
         }
       ]
@@ -83,7 +83,7 @@
       "title": "Train and test against documented influences",
       "status": "done",
       "started": "2026-11-18",
-      "finished": "2026-12-15",
+      "finished": "2026-12-17",
       "summary": "A model scores ordered pairs, earlier band to later band, from the audio measurements. It is trained on the documented influences and tested on bands it has never seen, against simple baselines. Result: it places a documented influence above an undocumented earlier band 82 times in 100. Fame alone (the most-cited earlier bands) scores 86, and fame with audio 89, so the audio adds to what fame already says. With fame taken out of the test, the audio scores 74; guitars and drums carry the most signal, then vocals and bass.",
       "figures": [
         {
@@ -109,15 +109,15 @@
       "title": "Propose new links",
       "status": "done",
       "started": "2026-11-18",
-      "finished": "2026-12-15",
+      "finished": "2026-12-17",
       "summary": "The tested model ranks the pairs no source documents. A link is proposed only when it scores like the stronger documented ones and the two bands are also close by plain similarity of sound; direct candidates are separated from inherited ones, where the link runs through a band in between. Thirty proposals were then checked by hand against interviews and reviews: seven had written support, twelve were believable but unverified, ten were probably wrong and one could not be judged. The proposals are places to listen, not findings.",
       "figures": [
         {
-          "value": "1,587",
+          "value": "1,417",
           "label": "proposed links"
         },
         {
-          "value": "767",
+          "value": "716",
           "label": "bands with at least one proposal"
         },
         {
@@ -131,8 +131,8 @@
       "title": "Publish the map",
       "status": "done",
       "started": "2026-11-18",
-      "finished": "2026-12-16",
-      "summary": "The lineage map, a page for every band, the test results and the code are published, and were updated in December 2026 with the albums added since November. Only derived numbers are published; no audio.",
+      "finished": "2026-12-17",
+      "summary": "The lineage map, a page for every band, the test results and the code are published, and were updated in December 2026 with the albums added since November and, on 17 December, with the last separated recordings. Only derived numbers are published; no audio.",
       "figures": [
         {
           "value": "1,206",

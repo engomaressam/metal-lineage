@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-16T05:00:00+02:00",
+  "generated": "2026-12-17T23:11:00+02:00",
   "projects": [
     {
       "id": "sound-fingerprints",
@@ -44,7 +44,7 @@
       ],
       "figures": [
         {
-          "value": "11,487",
+          "value": "14,991",
           "label": "tracks separated into instruments"
         },
         {
@@ -130,7 +130,7 @@
           "label": "audio, with fame taken out"
         },
         {
-          "value": "1,587",
+          "value": "1,417",
           "label": "proposed links"
         }
       ],
@@ -204,7 +204,7 @@
       "id": "musicians",
       "title": "Does the sound follow the musician?",
       "subtitle": "Line-ups with years, set against the separated instruments",
-      "summary": "When a singer, guitarist or drummer moves to another band, how much of the sound moves too? Inside one band, its recordings made with a musician are compared with its recordings made without, both against the musician's other band. A small, measurable part of the sound does move with the musician, for singers, guitarists and drummers alike; for bassists there is nothing to see. The same line-ups join 550 bands into a family tree.",
+      "summary": "When a singer, guitarist or drummer moves to another band, how much of the sound moves too? Inside one band, its recordings made with a musician are compared with its recordings made without, both against the musician's other band. A small, measurable part of the sound does move with the musician, clearest for singers and guitarists; for drummers it is too small to be sure of, and for bassists there is nothing to see. The same line-ups join 550 bands into a family tree.",
       "status": "done",
       "stages": [
         "stems",
@@ -212,7 +212,7 @@
       ],
       "figures": [
         {
-          "value": "444",
+          "value": "560",
           "label": "cases inside one band"
         },
         {
