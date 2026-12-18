@@ -10,27 +10,28 @@ metal data set, and whether it can then point at influences that nobody has writ
 Project page with the lineage map, a page for every band, and the results:
 **https://omaressam.web.app/metal-lineage/**
 
-> Status: the main run is finished (18 November 2026). The tracing of each style to its first recordings is still
-> open. The stage tracker is in [`status/stages.json`](status/stages.json).
+> Status: the main run is finished (18 November 2026) and was brought up to date in December 2026; the numbers below
+> are from the run of 17 December. The tracing of each style to its first recordings is still open. The stage tracker is in [`status/stages.json`](status/stages.json).
 
 ## Results in short
 
-Tested on bands the model never saw (five folds grouped by the later band; 374 bands with a documented influence,
-about 500 earlier candidates each):
+Tested on bands the model never saw (five folds grouped by the later band; 388 bands with a documented influence,
+about 550 earlier candidates each):
 
 | | AUC per later band | AUC per earlier band (fame cannot help) | Documented influences in the first 10 |
 |---|---:|---:|---:|
-| Context alone (genre family, era, country) | 0.683 | 0.653 | 15 % |
-| Raw sound similarity, no training | 0.684 | 0.705 | 14 % |
-| Audio and context | 0.819 | 0.750 | 30 % |
-| Fame alone (the most-cited earlier bands) | 0.859 | not applicable | 38 % |
-| Fame and the audio model, combined | 0.890 | 0.702 | 41 % |
+| Context alone (genre family, era, country) | 0.687 | 0.649 | 14 % |
+| Raw sound similarity, no training | 0.678 | 0.693 | 12 % |
+| Audio and context | 0.817 | 0.736 | 31 % |
+| Fame alone (the most-cited earlier bands) | 0.861 | not applicable | 38 % |
+| Fame and the audio model, combined | 0.887 | 0.676 | 42 % |
 
 - The sound carries the family tree, fame explains the written record even better, and the two together do best.
-- With fame taken out of the test, the audio still works (0.75). Of the separated instruments, guitars carry the
-  most signal (0.68), then drums (0.64), vocals (0.62) and bass (0.61); together 0.69, short of the full recording.
+- With fame taken out of the test, the audio still works (0.74). Of the separated instruments, guitars carry the
+  most signal (0.66), then drums (0.63), vocals and bass (0.60 each); together 0.67, short of the full recording.
 - The proposed links are weaker than the ranking numbers suggest: of thirty checked by hand against interviews and
-  reviews, seven had written support, twelve were plausible but unverified, and ten were probably wrong.
+  reviews, seven had written support, twelve were plausible but unverified, and ten were probably wrong. They are also
+  unstable: between two runs in December only 35 % of them stayed.
 - Three flaws that flattered the model were found and removed on the way (a fame proxy in the context features, a
   track-match number that grew with catalogue size, and missing instrument values that gave away who is widely
   cited). They are written up in [`docs/06-model-and-evaluation.md`](docs/06-model-and-evaluation.md), with the full table.
@@ -40,22 +41,22 @@ about 500 earlier candidates each):
 Three more results from the same measurements, each with its own page on the site and its method in
 [`docs/11-further-analyses.md`](docs/11-further-analyses.md):
 
-- **How the sound changed.** Across 3,944 studio releases, the typical release of the 2000s is about 5 dB louder than
-  one of the 1970s; high singing tripled in the 1980s; clean singing fell from 77 % to 54 % by the 1990s; lead guitar
+- **How the sound changed.** Across 5,029 studio releases, the typical release of the 2000s is about 5 dB louder than
+  one of the 1970s; high singing tripled in the 1980s; clean singing fell from 76 % to 52 % by the 1990s; lead guitar
   dipped in the 1990s and came back.
 - **Novelty and legacy.** How new each band sounded against what came before, and how much of what came later sounds
   like it. Clear by style and starting year (the thrash bands of 1981 to 1984 are the most novel group); unreliable
   for single bands, and the page says so.
 - **Does the sound follow the musician?** Inside one band, recordings with a musician against recordings without,
   compared with the musician's other band, on the separated instruments: a small, measurable effect for guitarists
-  and singers over 490 cases, none for bassists.
+  and singers over 560 cases, too small to be sure of for drummers, none for bassists.
 
 ## The idea
 
 1. **Listen to every band.** Two 30-second windows of every track (one where the first riff and verse usually sit,
    one where the solo usually sits) get a pretrained music embedding and about 130 named descriptors: tempo and pulse,
    how the riff roots move (tritones, semitone steps, minor thirds), register and tuning, brightness, dynamics.
-2. **Take the band apart.** A sample of tracks from every release is separated into drums, bass, guitars and vocals.
+2. **Take the band apart.** A sample of each band's tracks is separated into drums, bass, guitars and vocals.
    Each instrument is measured on its own: double-bass drumming, riff movement and picking rate, lead-guitar activity,
    vocal register and how pitched or harsh the voice is.
 3. **Learn from what is documented.** Each band is matched to MusicBrainz, Wikidata and Wikipedia. Statements of
@@ -74,13 +75,13 @@ before its own first record, never with what came later.
 
 | | |
 |---|---|
-| Bands | 1,248 (1,222 with measured audio) |
-| Tracks measured | 42,154, from 4,535 releases |
-| Tracks separated into instruments | 13,038 |
+| Bands | 1,314 (1,300 with measured audio) |
+| Tracks measured | 52,138, from 5,482 releases |
+| Tracks separated into instruments | 14,991 |
 | Years | 1960s to 2020s |
-| Bands matched to MusicBrainz | 1,207 |
-| Documented influence pairs | 1,736, of which 1,507 with strong evidence |
-| Proposed links | 1,650, for 761 bands |
+| Bands matched to MusicBrainz | 1,260 |
+| Documented influence pairs | 1,795, of which 1,565 with strong evidence |
+| Proposed links | 1,417, for 716 bands |
 
 It is drawn from my own collection, so it follows one listener's taste: deep on traditional heavy metal, the New Wave
 of British Heavy Metal, doom, thrash and power metal. **No audio is in this repository, and none is published

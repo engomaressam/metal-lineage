@@ -49,6 +49,9 @@ So a proposed link is a hypothesis with evidence attached, not a finding about w
 - **A proposal is a resemblance.** The proposed links are pairs that sound alike in the way documented pairs do, among
   bands that came in the right order. Contemporaries from one scene are proposed for each other, in whichever
   direction the first-release years happen to point.
+- **Single proposals are not stable.** Between two runs on the same bands, two days apart, only 35 % of the proposed
+  links stayed, while the accuracy on documented pairs was the same (see
+  [6. Model and evaluation](06-model-and-evaluation.md)). Read the map for neighbourhoods, not for one link.
 - **Shared members are not removed.** Two bands with the same guitarist sound alike without either having influenced
   the other. The line-ups are collected (see [5. Documented influences](05-documented-influences.md)) but not yet used.
 - **Precision in the first ten is modest.** Three in ten documented influences are found in the first ten guesses.
@@ -56,6 +59,8 @@ So a proposed link is a hypothesis with evidence attached, not a finding about w
 
 ## The measurements
 
+- **Not every release has instrument measurements.** At most twelve releases of a band are sampled, so 92 % of the
+  studio releases of the metal families are covered, and bands with long discographies only in part.
 - **Source separation is imperfect** on dense, distorted music: guitars leak into the vocal stem, keyboards land in
   the guitar stem, and a growled voice can be taken for noise.
 - **The lead-guitar and vocal descriptors are heuristics.** They were tuned on a handful of known recordings and are

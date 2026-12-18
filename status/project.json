@@ -42,5 +42,5 @@
     }
   ],
   "caveats": "The main run finished on 18 November 2026; in December the albums added since then were analysed, their instruments separated, and the model trained again. For a band the model has never seen, it places a documented influence above an undocumented earlier band 82 times in 100; guessing by fame alone scores 86, and the two together 89. With fame taken out of the test, the audio still scores 74. The proposed links are weaker: of thirty checked by hand, seven had written support and ten were probably wrong. Similar sound is evidence of influence, not proof, so every proposed link is shown as a proposal.",
-  "generated": "2026-12-17T23:11:00+02:00"
+  "generated": "2026-12-18T11:13:00+02:00"
 }

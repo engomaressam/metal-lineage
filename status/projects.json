@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-17T23:11:00+02:00",
+  "generated": "2026-12-18T11:13:00+02:00",
   "projects": [
     {
       "id": "sound-fingerprints",
@@ -37,7 +37,7 @@
       "id": "instrument-profiles",
       "title": "Guitars, bass, drums and vocals, one at a time",
       "subtitle": "Separating the instruments to measure how each one is played",
-      "summary": "A sample of tracks from every release is separated into drums, bass, guitars and vocals with a source-separation network, and each instrument is measured on its own: kick-drum density and double-bass runs, bass register, riff movement and picking rate, lead-guitar activity in the solo window, vocal register and how pitched or harsh the voice is. This is what lets the project say not only that two bands sound alike, but whether it is the riffs, the drumming or the singing that they share.",
+      "summary": "A sample of tracks is separated into drums, bass, guitars and vocals with a source-separation network, and each instrument is measured on its own: kick-drum density and double-bass runs, bass register, riff movement and picking rate, lead-guitar activity in the solo window, vocal register and how pitched or harsh the voice is. This is what lets the project say not only that two bands sound alike, but whether it is the riffs, the drumming or the singing that they share.",
       "status": "done",
       "stages": [
         "stems"

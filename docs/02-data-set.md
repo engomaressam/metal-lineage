@@ -10,14 +10,16 @@
 | Tracks measured | 52,138, from 5,482 releases |
 | Tracks separated into instruments | 14,991 |
 | First releases span | 1960s to 2020s (most bands start in the 1980s) |
+| Bands matched to MusicBrainz | 1,260 (96 %) |
+| ... of which on Wikidata | 835 |
+| ... of which with an English Wikipedia article | 690 |
 
 *Updated 11 December 2026 with the albums added to the collection since the first run (17 November: 1,248 bands,
 4,642 releases, 42,154 tracks, 13,038 of them separated). Recordings that changed since then, for example a better
 copy of an album, were analysed again. Their instruments were first separated for at least three tracks of every band,
-and by 17 December for the full sample, up to three tracks of every release. The rest of this page describes the first run.*
-| Bands matched to MusicBrainz | 1,207 (97 %) |
-| ... of which on Wikidata | 815 |
-| ... of which with an English Wikipedia article | 676 |
+and by 17 December for the whole planned sample: up to three tracks of a release and at most twelve releases of a
+band. The instrument measurements cover 4,625 of the 5,029 studio releases of the metal families (92 %). The rest of
+this page describes the first run.*
 
 The data set comes from one private collection, so it reflects one listener's taste: strong on traditional heavy
 metal, the New Wave of British Heavy Metal, doom, thrash and power metal, lighter on death metal and on the down-tuned

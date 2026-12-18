@@ -1,7 +1,7 @@
 # 6. Model and evaluation
 
 *Status: the main run of 18 November 2026 is complete, and the model was trained again on 15 December 2026 with the
-albums added since then, and on 17 December 2026 once the last of those recordings were separated into instruments
+albums added since then, and on 17 December 2026 once the rest of their sample was separated into instruments
 (1,300 bands, 388 test bands, 819,274 pairs, 14,991 tracks with separated instruments). The results below are from
 the run of 17 December; the account of the earlier runs further down is as it happened.*
 
@@ -147,8 +147,7 @@ numbers. They are worth recording because each one made the model look better th
    went from 0.51 to 0.69.
 
 My own first test connection, Black Sabbath to Orchid, shows the effect: an early run ranked Black Sabbath first of
-all earlier bands for Orchid, the run after the second fix ranked it fourth, the final November run eleventh of 1,112, the run of 15 December third of 1,189, and the run of 17 December, with
-every recording separated, eighth.
+all earlier bands for Orchid, the run after the second fix ranked it fourth, the final November run eleventh of 1,112, the run of 15 December third of 1,189, and the run of 17 December eighth.
 Top one per cent is the honest figure; first place was partly Black Sabbath's large catalogue.
 
 ## From scores to proposed links
@@ -162,6 +161,14 @@ Top one per cent is the honest figure; first place was partly Black Sabbath's la
 - **Direct or inherited.** If B resembles A, and also resembles C who came between them and who itself resembles A,
   the A-to-B link is marked as inherited through C. Black Sabbath to a 1990s doom band through Candlemass is the
   typical case. 168 of the proposed links are inherited.
+
+**The list changes from run to run.** The runs of 15 and 17 December used the same bands and the same documented pairs;
+the second only had the instruments of 3,504 more tracks. Of the 1,587 links proposed on 15 December, 558 (35 %) were
+proposed again on 17 December, and 56 of the strongest 100. Only 340 links appear in all three December runs. The
+scores of the documented pairs are steadier (rank correlation 0.85 between the two runs), and the results in the
+tables above hardly move, so what is unstable is the choice of single links, not the measured accuracy. A link
+proposed once is weak evidence; how to make the list steadier is open.
+
 A proposed link is a hypothesis: two bands that sound alike in the way documented influences do. It is shown as a
 proposal everywhere, never as a fact.
 

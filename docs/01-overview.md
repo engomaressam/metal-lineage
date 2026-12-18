@@ -9,7 +9,7 @@ metal data set, and whether it can then point at influences that nobody has writ
 
 ## What goes in
 
-- **Audio:** a data set of about 1,250 bands and 4,600 releases, from the 1960s to the 2020s: metal in all its
+- **Audio:** a data set of about 1,300 bands and 5,500 releases, from the 1960s to the 2020s: metal in all its
   families (heavy, doom, thrash, power, black, progressive), the proto-metal and hard rock that came before, and a
   small group of unrelated artists that serves as a control.
 - **Public knowledge:** MusicBrainz for each band's identity, country, dates and discography; Wikidata and the English

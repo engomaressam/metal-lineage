@@ -1,7 +1,7 @@
 # 4. Instrument separation
 
 Two bands can sound alike for different reasons: the same kind of riffs, the same kind of drumming, or a singer in
-the same mould. To tell these apart, a sample of tracks from every release is separated into four stems with Demucs
+the same mould. To tell these apart, a sample of each band's tracks is separated into four stems with Demucs
 (the hybrid transformer model `htdemucs`): **drums, bass, vocals** and **other**, which in this music is the guitars
 (rhythm and lead), sometimes with keyboards.
 
@@ -60,9 +60,10 @@ and a single pitch dominates it.
 ## Why a sample and not everything
 
 Separation costs about three seconds of computing for every second of audio, more than every other
-stage together. Up to three tracks per release, 40 seconds each, come to 13,038 tracks and about 145 hours of audio
-(first run; after the December update, completed on 17 December, 14,991 tracks of the data set have separated
-instruments).
+stage together. Up to three tracks per release and at most twelve releases per band (always the first six), 40 seconds
+each, come to 13,038 tracks and about 145 hours of audio in the first run. After the December update, completed on
+17 December, 14,991 tracks of the data set have separated instruments, which covers 4,625 of the 5,029 studio
+releases of the metal families (92 %).
 The separated stems are kept, so new descriptors can be added later without separating again.
 
 ## Known weaknesses
