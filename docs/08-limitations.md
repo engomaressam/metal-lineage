@@ -54,7 +54,7 @@ So a proposed link is a hypothesis with evidence attached, not a finding about w
   [6. Model and evaluation](06-model-and-evaluation.md)). Read the map for neighbourhoods, not for one link.
 - **Shared members are not removed.** Two bands with the same guitarist sound alike without either having influenced
   the other. The line-ups are collected (see [5. Documented influences](05-documented-influences.md)) but not yet used.
-- **Precision in the first ten is modest.** Three in ten documented influences are found in the first ten guesses.
+- **The first ten guesses miss most documented influences.** Three in ten are found there.
   The map is a way to look for candidates, not a ranking to quote.
 
 ## The measurements

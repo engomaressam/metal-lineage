@@ -53,16 +53,18 @@ The families:
 
 Gradient-boosted trees (LightGBM) are trained to separate documented pairs from undocumented ones.
 
-- **Positives:** the documented pairs with strong evidence (1,389 of them fall between two bands with measured audio).
-- **Negatives:** for every positive, forty pairs with the same later band and no documented link. They are
-  *unlabeled*, not known negatives, since a missing statement does not mean no influence. This is the standard
-  positive-and-unlabeled setting, and it is why the evaluation uses ranking measures.
+- **Positives:** the documented pairs with strong evidence (1,388 of them join two bands with measured audio in the
+  right order, the earlier band first).
+- **Negatives:** forty undocumented pairs for every documented one, drawn at random from all pairs whose later band
+  has at least one documented influence. They are *unlabeled*, not known negatives, since a missing statement does not
+  mean no influence. This is the standard positive-and-unlabeled setting, and it is why the evaluation uses ranking
+  measures.
 
 ## Evaluation
 
 **Protocol.** Five-fold cross-validation grouped by the later band: all pairs of a given later band are in the same
 fold, so every band whose influences are ranked was never seen in training. For each of the 388 held-out bands that
-have a documented influence, all earlier bands (about 500 on average) are ranked by score, and the documented
+have a documented influence, all earlier bands (about 550 on average) are ranked by score, and the documented
 influences should come out near the top.
 
 **Measures.**
@@ -167,7 +169,12 @@ the second only had the instruments of 3,504 more tracks. Of the 1,587 links pro
 proposed again on 17 December, and 56 of the strongest 100. Only 340 links appear in all three December runs. The
 scores of the documented pairs are steadier (rank correlation 0.85 between the two runs), and the results in the
 tables above hardly move, so what is unstable is the choice of single links, not the measured accuracy. A link
-proposed once is weak evidence; how to make the list steadier is open.
+proposed once is weak evidence.
+
+Chance in the training very probably did not change the list. The random draws are seeded, the bands and the documented
+pairs were the same, and the models that use no separated instruments scored exactly the same in all three runs. The
+runs did not record which pairs were drawn, so this is likely, not proven. The likeliest cause is the added instrument
+measurements. Why they would move so many single links, and how to make the list steadier, is open.
 
 A proposed link is a hypothesis: two bands that sound alike in the way documented influences do. It is shown as a
 proposal everywhere, never as a fact.
