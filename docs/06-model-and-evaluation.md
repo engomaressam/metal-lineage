@@ -155,26 +155,39 @@ Top one per cent is the honest figure; first place was partly Black Sabbath's la
 ## From scores to proposed links
 
 - Every pair gets an **out-of-fold** score: the model that scores it was not trained on its later band.
-- **The bar.** A pair is proposed only if no source documents it, it scores at least like the upper quarter of the
-  documented pairs, and the earlier band is among the later band's 25 closest earlier bands by plain similarity of
-  sound. At most three are proposed per band. This gives 1,417 proposed links for 716 bands (run of 17 December).
+- **The bar.** For each later band I check the 60 highest-scoring eligible earlier bands. I keep undocumented
+  pairs that reach the upper quarter of documented scores and rank in the closest 25 by either style or artist
+  similarity. I take up to three matches before merging duplicate band records. This gave 1,417 proposals for
+  716 bands on 17 December. Two bands had more than three proposals after the merge.
 - **Drivers.** The contribution of each feature to a score is summed per group, so a proposed link reads "riffs and
   guitars, then vocals" rather than a bare number.
 - **Direct or inherited.** If B resembles A, and also resembles C who came between them and who itself resembles A,
   the A-to-B link is marked as inherited through C. Black Sabbath to a 1990s doom band through Candlemass is the
   typical case. 168 of the proposed links are inherited.
 
-**The list changes from run to run.** The runs of 15 and 17 December used the same bands and the same documented pairs;
-the second only had the instruments of 3,504 more tracks. Of the 1,587 links proposed on 15 December, 558 (35 %) were
-proposed again on 17 December, and 56 of the strongest 100. Only 340 links appear in all three December runs. The
-scores of the documented pairs are steadier (rank correlation 0.85 between the two runs), and the results in the
-tables above hardly move, so what is unstable is the choice of single links, not the measured accuracy. A link
-proposed once is weak evidence.
+### How often proposals come back
 
-Chance in the training very probably did not change the list. The random draws are seeded, the bands and the documented
-pairs were the same, and the models that use no separated instruments scored exactly the same in all three runs. The
-runs did not record which pairs were drawn, so this is likely, not proven. The likeliest cause is the added instrument
-measurements. Why they would move so many single links, and how to make the list steadier, is open.
+Of the 1,587 links proposed on 15 December, 558 (35 %) returned on 17 December, including 56 of the strongest 100.
+Only 340 appeared in all three December runs. Scores on documented pairs were steadier, with a rank correlation
+of 0.85 between the last two runs.
+
+I reconstructed the earlier run by leaving out the instrument measurements added for 3,504 tracks. I trained
+both versions with the same held-out bands and the same sampled pairs in each fold. This reproduced both lists
+and every displayed proposal score. Using only the full recordings gave the same 1,875 proposals both times.
+The extra measurements alone could reproduce the change. The original runs kept no record of the draws.
+
+Most losses were more than a close call. Of 1,029 missing links, 901 fell below the score threshold and
+128 cleared it but ranked outside the first three eligible matches. Only 35 passed the rank tests and missed
+the score by at most 0.01. Another 52 passed the score test and came fourth.
+
+**Even with the same recordings, the training sample matters.** On the 17 December data I changed only
+which undocumented pairs I drew for training. Four alternative draws kept between 589 and 666 of the
+original 1,417 proposals. Just 227 appeared in all five lists.
+
+I then averaged each pair's scores across the five draws before applying the same selection rules on
+each date. The earlier list shrank to 1,223 proposals and the later one to 1,205. They shared 590 links
+(48 % of the earlier list), compared with 558 (35 %) using a single draw. The map still shows the
+single draw. This test covers one update. A link that keeps returning can still be wrong.
 
 A proposed link is a hypothesis: two bands that sound alike in the way documented influences do. It is shown as a
 proposal everywhere, never as a fact.

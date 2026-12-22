@@ -49,9 +49,10 @@ So a proposed link is a hypothesis with evidence attached, not a finding about w
 - **A proposal is a resemblance.** The proposed links are pairs that sound alike in the way documented pairs do, among
   bands that came in the right order. Contemporaries from one scene are proposed for each other, in whichever
   direction the first-release years happen to point.
-- **Single proposals are not stable.** Between two runs on the same bands, two days apart, only 35 % of the proposed
-  links stayed, while the accuracy on documented pairs was the same (see
-  [6. Model and evaluation](06-model-and-evaluation.md)). Read the map for neighbourhoods, not for one link.
+- **Single proposals are not stable.** Only 35 % of the earlier list returned after I added instrument
+  measurements. Averaging scores over five training samples raised that to 48 % on shorter lists.
+  The map still shows the original run. I use it to find groups of similar bands and treat any one
+  link as a lead to check (see [6. Model and evaluation](06-model-and-evaluation.md)).
 - **Shared members are not removed.** Two bands with the same guitarist sound alike without either having influenced
   the other. The line-ups are collected (see [5. Documented influences](05-documented-influences.md)) but not yet used.
 - **The first ten guesses miss most documented influences.** Three in ten are found there.
