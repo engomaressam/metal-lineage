@@ -51,6 +51,9 @@ So a proposed link is a hypothesis with evidence attached, not a finding about w
   direction the first-release years happen to point.
 - **Many proposals are wrong.** Thirty links of the current list were checked by hand: eight had written support and
   thirteen were probably wrong. A first check of thirty, on the November list, found seven and ten.
+- **Four in ten proposals start from a band no source names as an influence.** These 469 links are marked on the map and
+  on the band pages. None of the eleven I checked had written support, and seven were probably wrong. Little is written about small
+  bands, so the missing support is partly missing writing; take the marked links with more doubt.
 - **Single proposals are not stable.** With one training draw, only 35 % of the list returned after I added instrument
   measurements. The map now shows the average of ten draws, which raises that to 52 %. Each link says in how many of the
   ten it came out. That count shows how steady a link is; in the hand check it did not show which links were right. I use

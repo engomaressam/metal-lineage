@@ -168,6 +168,9 @@ per cent is the honest figure; first place was partly Black Sabbath's large cata
   606 bands. Three bands have four proposals because of the merge.
 - **The count.** Each proposed link says in how many of the ten training runs it would have come out alone, from 2 to
   10. That shows how steady a link is, not whether it is true (see the second hand check below).
+- **The mark.** 469 of the 1,167 links start from a band that no documented link starts from: none of my sources names
+  it as an influence on anyone. These links stay in the list and carry a mark, a dotted line on the map and a line of
+  text beside the link. The second hand check says why.
 - **Drivers.** The contribution of each feature to a score is summed per group, so a proposed link reads "riffs and
   guitars, then vocals" rather than a bare number.
 - **Direct or inherited.** If B resembles A, and also resembles C who came between them and who itself resembles A,
@@ -308,8 +311,8 @@ rules were fixed before the first search, and the verdicts were written down bef
   at least one other band. The rule would have left out eleven links, seven of them wrong and none with support. Of
   the nineteen that remain, eight have support and six are wrong. Part of that is built in: more is written about
   famous bands, so support for them is easier to find, and how far a record travelled was itself a reason for the
-  verdict "unlikely". I have not applied it. It would cut the list to 698 links for 434 bands, and it would silence the small
-  bands that this project was meant to hear.
+  verdict "unlikely". Used as a filter it would cut the list to 698 links for 434 bands, and it would silence the small
+  bands that this project was meant to hear. So the 469 links it would have left out are marked, not removed.
 
 | Proposed link (earlier to later) | Verdict | Runs, of 10 | Note |
 |---|---|---:|---|

@@ -35,6 +35,8 @@ about 550 earlier candidates each):
   reviews, eight had written support, nine were plausible but unverified, and thirteen were probably wrong.
 - Each proposed link is the average of ten training runs and says in how many of them it came out. Averaging makes the
   list steadier (52 % of the links stay after an update of the data, against 35 % for a single run), not more accurate.
+- 469 of the 1,167 proposals start from a band that no source names as an influence on anyone. They are marked on the
+  map and the band pages, not removed: of the eleven I checked, none had written support and seven were probably wrong.
 - Three flaws that flattered the model were found and removed on the way (a fame proxy in the context features, a
   track-match number that grew with catalogue size, and missing instrument values that gave away who is widely
   cited). They are written up in [`docs/06-model-and-evaluation.md`](docs/06-model-and-evaluation.md), with the full table.
