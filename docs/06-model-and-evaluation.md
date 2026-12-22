@@ -3,7 +3,8 @@
 *Status: the main run of 18 November 2026 is complete, and the model was trained again on 15 December 2026 with the
 albums added since then, and on 17 December 2026 once the rest of their sample was separated into instruments
 (1,300 bands, 388 test bands, 819,274 pairs, 14,991 tracks with separated instruments). The results below are from
-the run of 17 December; the account of the earlier runs further down is as it happened.*
+the run of 17 December. The proposed links were drawn up again from the same data on 22 December, as the average of
+ten training runs, and thirty of them were checked by hand. The account of the earlier runs is as it happened.*
 
 ## The unit: an ordered pair
 
@@ -59,6 +60,9 @@ Gradient-boosted trees (LightGBM) are trained to separate documented pairs from 
   has at least one documented influence. They are *unlabeled*, not known negatives, since a missing statement does not
   mean no influence. This is the standard positive-and-unlabeled setting, and it is why the evaluation uses ranking
   measures.
+- **One draw or ten:** every model in the results table below is trained on one such draw of undocumented pairs. The
+  model that proposes links is trained ten times, each time on another draw, and a pair's score is the mean of the ten
+  (the reason is under "How often proposals come back").
 
 ## Evaluation
 
@@ -149,24 +153,30 @@ numbers. They are worth recording because each one made the model look better th
    went from 0.51 to 0.69.
 
 My own first test connection, Black Sabbath to Orchid, shows the effect: an early run ranked Black Sabbath first of
-all earlier bands for Orchid, the run after the second fix ranked it fourth, the final November run eleventh of 1,112, the run of 15 December third of 1,189, and the run of 17 December eighth.
-Top one per cent is the honest figure; first place was partly Black Sabbath's large catalogue.
+all earlier bands for Orchid, the run after the second fix ranked it fourth, the final November run eleventh of 1,112,
+the run of 15 December third of 1,189, and the run of 17 December eighth. Averaged over ten training draws it comes
+thirteenth. The ten draws on their own put it anywhere from 8th to 26th, so the eighth place was a lucky one. About the top one
+per cent is the honest figure; first place was partly Black Sabbath's large catalogue.
 
 ## From scores to proposed links
 
-- Every pair gets an **out-of-fold** score: the model that scores it was not trained on its later band.
+- Every pair gets an **out-of-fold** score: the models that score it were not trained on its later band. The score is
+  the mean of ten, one for each training draw.
 - **The bar.** For each later band I check the 60 highest-scoring eligible earlier bands. I keep undocumented
   pairs that reach the upper quarter of documented scores and rank in the closest 25 by either style or artist
-  similarity. I take up to three matches before merging duplicate band records. This gave 1,417 proposals for
-  716 bands on 17 December. Two bands had more than three proposals after the merge.
+  similarity. I take up to three matches before merging duplicate band records. This gives 1,167 proposals for
+  606 bands. Three bands have four proposals because of the merge.
+- **The count.** Each proposed link says in how many of the ten training runs it would have come out alone, from 2 to
+  10. That shows how steady a link is, not whether it is true (see the second hand check below).
 - **Drivers.** The contribution of each feature to a score is summed per group, so a proposed link reads "riffs and
   guitars, then vocals" rather than a bare number.
 - **Direct or inherited.** If B resembles A, and also resembles C who came between them and who itself resembles A,
   the A-to-B link is marked as inherited through C. Black Sabbath to a 1990s doom band through Candlemass is the
-  typical case. 168 of the proposed links are inherited.
+  typical case. 149 of the proposed links are inherited.
 
 ### How often proposals come back
 
+Until 22 December the published list came from a single training draw, and it changed a lot from run to run.
 Of the 1,587 links proposed on 15 December, 558 (35 %) returned on 17 December, including 56 of the strongest 100.
 Only 340 appeared in all three December runs. Scores on documented pairs were steadier, with a rank correlation
 of 0.85 between the last two runs.
@@ -186,15 +196,23 @@ original 1,417 proposals. Just 227 appeared in all five lists.
 
 I then averaged each pair's scores across the five draws before applying the same selection rules on
 each date. The earlier list shrank to 1,223 proposals and the later one to 1,205. They shared 590 links
-(48 % of the earlier list), compared with 558 (35 %) using a single draw. The map still shows the
-single draw. This test covers one update. A link that keeps returning can still be wrong.
+(48 % of the earlier list), compared with 558 (35 %) using a single draw.
+
+**The map now shows the average of ten draws.** With ten, the list is 1,128 links on the earlier data and 1,167 on the
+later, and they share 591: 52 % of the earlier list. Links that came out in at least eight of the ten runs on the earlier data
+stayed in 71 % of cases (317 of 445), the others in 40 % (274 of 683). The average also ranks the documented influences a
+little better than one draw does: 27 % of them are among its first ten candidates, against 25 %.
+
+The change has a price. Of the 1,417 links shown before, 774 are still there, 643 are gone and 393 are new, and 110 fewer
+bands have a proposal. The list also leans more on the famous: the twenty bands proposed most often as a source hold
+31 % of the links, against 26 % before. And this compares one update only. A link that keeps returning can still be wrong.
 
 A proposed link is a hypothesis: two bands that sound alike in the way documented influences do. It is shown as a
 proposal everywhere, never as a fact.
 
-## Hand check of thirty proposed links
+## First hand check: thirty links of the November list
 
-Thirty proposals (the fourteen with the highest scores and sixteen drawn at random) were checked against public
+Thirty proposals of the first run (the fourteen with the highest scores and sixteen drawn at random) were checked against public
 sources: interviews, official biographies, reviews and reference works, three or four searches per pair. The check
 was done by a separate research pass that was asked to measure, not to confirm.
 
@@ -257,8 +275,74 @@ What held up, and what did not:
 | Axe Witch to Turbo | Unlikely | Turbo's founders were inspired by Iron Maiden before Axe Witch formed |
 | Battleaxe to Randy | Unclear | The later band could not be identified with confidence |
 
-The practical reading: the proposals are a list of places to listen, and the documented links on the map are the
-ones to rely on. Two rules would have removed seven of the ten misses in this sample, at the price of three
-supported links (leave out pairs whose first releases are within two years of each other, and require that the
-earlier band had some reach). Tuning the rules on thirty pairs and then quoting the same thirty would be circular,
-so they are left for the next run with a fresh sample.
+Two rules would have removed seven of the ten misses in this sample, at the price of three supported links (leave out
+pairs whose first releases are within two years of each other, and require that the earlier band had some reach).
+Tuning the rules on thirty pairs and then quoting the same thirty would be circular, so they were kept for a fresh
+sample: the second check.
+
+## Second hand check: thirty links of the averaged list
+
+On 22 December thirty other links were checked in the same way, with the same five verdicts. They were drawn at random
+from the averaged list, ten from each third by the number of training runs a link came out in. The sample and the
+rules were fixed before the first search, and the verdicts were written down before the counts and scores were looked at.
+
+| Verdict | Out in 2 to 5 runs | In 6 or 7 | In 8 to 10 | All 30 | First check |
+|---|---:|---:|---:|---:|---:|
+| Stated | 0 | 2 | 1 | 3 | 5 |
+| Compared | 1 | 2 | 2 | 5 | 2 |
+| Plausible | 4 | 3 | 2 | 9 | 12 |
+| Unlikely | 5 | 3 | 5 | 13 | 10 |
+| Unclear | 0 | 0 | 0 | 0 | 1 |
+
+- **The averaged list is steadier, not more accurate.** Eight of the thirty have written support and thirteen are
+  probably wrong, against seven and ten in the first check. The difference between the two checks is within chance. For the
+  whole list, thirty links only say that between 14 % and 44 % have written support, and between 27 % and 61 % are
+  probably wrong.
+- **Coming out often does not make a link right.** Five of the ten most frequent links are probably wrong, and five of the
+  ten least frequent. Ten links per group can only show a large difference; there was none.
+- **Some of the support is thin.** One reviewer hears Blue Öyster Cult in a single song, one comparison is a shop text,
+  and Rolling Stone reviewed The Pretty Things and Queen together as peers.
+- **The two-year rule is not shown to help.** It would have left out five of these links, three of them wrong and one with
+  support. Of the 25 that remain, ten are still wrong.
+- **The reach rule looks better.** I took "some reach" to mean that the documented links name the earlier band as an influence on
+  at least one other band. The rule would have left out eleven links, seven of them wrong and none with support. Of
+  the nineteen that remain, eight have support and six are wrong. Part of that is built in: more is written about
+  famous bands, so support for them is easier to find, and how far a record travelled was itself a reason for the
+  verdict "unlikely". I have not applied it. It would cut the list to 698 links for 434 bands, and it would silence the small
+  bands that this project was meant to hear.
+
+| Proposed link (earlier to later) | Verdict | Runs, of 10 | Note |
+|---|---|---:|---|
+| Venom to Messiah | Stated | 9 | The reissue label writes of the band's "own fascination with legendary acts like Venom" |
+| Deep Purple to Night Sun | Stated | 7 | The guitarist names Ritchie Blackmore as a main influence and Deep Purple as the favourite sound |
+| Slayer to Deathrow | Stated | 7 | A reviewer: "They were influenced a lot by Slayer, Venom and Iron Maiden" |
+| Blue Öyster Cult to Legend (US, 1979) | Compared | 9 | A reviewer hears Blue Öyster Cult in one song, with three other bands |
+| Pink Floyd to Golem | Compared | 8 | A reviewer hears early Pink Floyd, beside Guru Guru and Ash Ra Tempel |
+| Deep Purple to Lucifer's Friend | Compared | 6 | Decibel magazine hears Deep Purple in three songs of the debut |
+| Fates Warning to Crillson | Compared | 6 | The shop text of the reissue names Fates Warning among the influences the record evokes |
+| The Pretty Things to Queen | Compared | 5 | Rolling Stone reviewed both bands together in 1975, as peers; nobody in Queen names them |
+| Tygers of Pan Tang to H-Bomb | Plausible | 9 | Described as inspired by the NWOBHM; nobody names the Tygers |
+| Spooky Tooth to Stray | Plausible | 8 | Stray opened for Spooky Tooth in London; the guitarist names The Beatles and Steve Winwood |
+| Blitzkrieg (GB, 1980) to Dark Angel | Plausible | 7 | The guitarist calls NWOBHM bands the main influences and the band covered "Am I Evil?", but nobody names Blitzkrieg |
+| Killer (CH, 1981) to Six Point Six | Plausible | 6 | Neighbouring scenes, similar hard rock and metal; nothing written |
+| The Gates of Slumber to Purification | Plausible | 6 | Same style; the singer names Pagan Altar, Saint Vitus, Pentagram, Witchfinder General and Trouble |
+| Raven to Znöwhite | Plausible | 5 | Znöwhite played with Raven; the band names Motörhead, Y&T, Saxon and Trust |
+| Rivendell to Die Saat | Plausible | 4 | Both mix black metal and folk in the German-speaking underground; nothing written |
+| Samson to Running Wild | Plausible | 4 | Running Wild are strongly shaped by the NWOBHM; the band names only Judas Priest |
+| Saxon to Brainfever | Plausible | 2 | Reviews hear the NWOBHM in general, Judas Priest and Accept |
+| Arcturus to Eluveitie | Unlikely | 8 | Different styles: Eluveitie join Celtic folk to Gothenburg melodic death metal |
+| Blitzkrieg (GB, 1980) to Axe Witch | Unlikely | 8 | Axe Witch recorded their first EP in 1981, the year of Blitzkrieg's only early single; they played Trust, Judas Priest, Rush and UFO |
+| Buffalo to Ethel the Frog | Unlikely | 8 | Reviews hear British 1970s rock; no sign that the Australian band was known in Hull |
+| Excel to Hellbastard | Unlikely | 8 | Hellbastard formed in 1984 to join Crass's politics to Slayer's music, before the Californians were called Excel |
+| Hell to Metalian | Unlikely | 8 | Metalian's singer names Judas Priest, Black Sabbath, Motörhead, Iron Maiden and Metallica; Hell's first album came nine years after Metalian formed |
+| Loudness to Scatterbrain | Unlikely | 6 | Different styles: Scatterbrain play comic funk and thrash, out of a New York hardcore band |
+| Pÿlon to Purification | Unlikely | 6 | The singer names other bands; no sign that the small Swiss band was known in Oregon |
+| The Doors to Gentle Giant | Unlikely | 6 | Different styles; Gentle Giant's singer names classical music, jazz, early soul and R&B |
+| Bitches Sin to Prowler | Unlikely | 5 | The label compares Prowler to Helstar, Omen, Vicious Rumors and Metal Church; no sign that the British band was known there |
+| Death SS to Arkona | Unlikely | 5 | Different styles; Arkona's guitarist listens to Darkthrone, Immortal and Gorgoroth |
+| Sarcofagus to Attack | Unlikely | 5 | Attack's founder was inspired by Jethro Tull, Led Zeppelin and Rush; Sarcofagus were little known even in Finland |
+| Edguy to Andre Matos | Unlikely | 4 | The other way round: Edguy's singer names Andre Matos and Angra's first album as an inspiration |
+| Expulsion to General Surgery | Unlikely | 4 | General Surgery formed in late 1988 under the influence of Carcass, before Expulsion's first recording |
+
+The practical reading of both checks: the proposals are a list of places to listen, and the documented links on the map
+are the ones to rely on.

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-18T11:13:00+02:00",
+  "generated": "2026-12-22T13:27:04+02:00",
   "projects": [
     {
       "id": "sound-fingerprints",
@@ -113,7 +113,7 @@
       "id": "influence-model",
       "title": "The influence model and the links it proposes",
       "subtitle": "Learning what an influence sounds like, then looking for undocumented ones",
-      "summary": "A model scores ordered pairs, earlier band to later band, from the audio measurements. It is trained on the documented influences, tested on bands it has never seen against simple baselines (same genre and era, or fame alone), and only then used to rank the pairs no source documents. Direct candidates are separated from inherited ones, where a link runs through an intermediate band. In a hand check of thirty proposed links against interviews and reviews, seven had written support, twelve were believable but unverified and ten were probably wrong.",
+      "summary": "A model scores ordered pairs, earlier band to later band, from the audio measurements. It is trained on the documented influences, tested on bands it has never seen against simple baselines (same genre and era, or fame alone), and only then used to rank the pairs no source documents. Direct candidates are separated from inherited ones, where a link runs through an intermediate band. In a hand check of thirty proposed links against interviews and reviews, eight had written support, nine were believable but unverified and thirteen were probably wrong.",
       "status": "done",
       "stages": [
         "model",
@@ -130,7 +130,7 @@
           "label": "audio, with fame taken out"
         },
         {
-          "value": "1,417",
+          "value": "1,167",
           "label": "proposed links"
         }
       ],

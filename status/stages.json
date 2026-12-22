@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-18T11:13:00+02:00",
+  "generated": "2026-12-22T13:27:04+02:00",
   "commit": "92dac22",
   "stages": [
     {
@@ -109,19 +109,19 @@
       "title": "Propose new links",
       "status": "done",
       "started": "2026-11-18",
-      "finished": "2026-12-17",
-      "summary": "The tested model ranks the pairs no source documents. A link is proposed only when it scores like the stronger documented ones and the two bands are also close by plain similarity of sound; direct candidates are separated from inherited ones, where the link runs through a band in between. Thirty proposals were then checked by hand against interviews and reviews: seven had written support, twelve were believable but unverified, ten were probably wrong and one could not be judged. The list is also unstable: between the two December runs only 35% of the proposals stayed. They are places to listen, not findings.",
+      "finished": "2026-12-22",
+      "summary": "The tested model ranks the pairs no source documents. A link is proposed only when it scores like the stronger documented ones and the two bands are also close by plain similarity of sound; direct candidates are separated from inherited ones, where the link runs through a band in between. Each score is now the average of ten training runs. That makes the list steadier: after an update of the data, 52% of the links stay, against 35% before. It does not make it more accurate: of thirty links checked by hand against interviews and reviews, eight had written support, nine were believable but unverified and thirteen were probably wrong. They are places to listen, not findings.",
       "figures": [
         {
-          "value": "1,417",
+          "value": "1,167",
           "label": "proposed links"
         },
         {
-          "value": "716",
+          "value": "606",
           "label": "bands with at least one proposal"
         },
         {
-          "value": "7 of 30",
+          "value": "8 of 30",
           "label": "proposals with written support in the hand check"
         }
       ]
@@ -131,8 +131,8 @@
       "title": "Publish the map",
       "status": "done",
       "started": "2026-11-18",
-      "finished": "2026-12-17",
-      "summary": "The lineage map, a page for every band, the test results and the code are published, and were updated in December 2026 with the albums added since November and, on 17 December, with the last separated recordings. Only derived numbers are published; no audio.",
+      "finished": "2026-12-22",
+      "summary": "The lineage map, a page for every band, the test results and the code are published. In December 2026 they were updated with the albums added since November and the last separated recordings, and on 22 December with a steadier list of proposed links. Only derived numbers are published; no audio.",
       "figures": [
         {
           "value": "1,206",

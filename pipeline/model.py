@@ -15,6 +15,7 @@ Subcommands:
 Usage: model.py <subcommand> [--root ~/metal-lineage] [--labels labels/influence_edges.csv]
 """
 import argparse
+import hashlib
 import json
 import os
 import re
@@ -29,6 +30,8 @@ import pandas as pd
 ROOT = Path(os.environ.get("LINEAGE_ROOT", str(Path.home() / "metal-lineage")))
 THREADS = int(os.environ.get("MODEL_THREADS", "4"))     # few threads: on a busy machine more threads only fight each other
 EARLY_YEARS = 4          # B's "formative" period: first release year .. +4
+DRAWS = int(os.environ.get("DISCOVER_DRAWS", "10"))        # proposals: average the scores of this many training samples (1 = a single sample)
+NEAR = 25                                                  # a proposal must be among this many closest earlier bands (as in the export)
 MATCH_SUBSET = int(os.environ.get("MATCH_SUBSET", "5"))    # track matching: best of this many of A's tracks (size-invariant)
 STEMS = ["drums", "bass", "other", "vocals"]
 
@@ -417,6 +420,22 @@ def load_labels(path, b):
     return set(zip(bidx[e["source_id"]].values, bidx[e["target_id"]].values)), e
 
 
+def digest(items):
+    """SHA-256 over one JSON line per item: shows later whether two runs trained on the same bands and pairs."""
+    h = hashlib.sha256()
+    for item in items:
+        h.update((json.dumps(item, ensure_ascii=False, separators=(",", ":")) + "\n").encode())
+    return h.hexdigest()
+
+
+def sample_record(b, fold, seed, held, pos, neg):
+    names = b["band_id"].to_numpy()
+    pairs = lambda df: digest(zip(names[df["a"].to_numpy()], names[df["b"].to_numpy()]))
+    held = np.unique(held)
+    return dict(fold=fold, seed=seed, targets=int(len(held)), held=digest(sorted(names[held])),
+                positives=int(len(pos)), positive_ids=pairs(pos), draws=int(len(neg)), drawn=pairs(neg))
+
+
 def cmd_eval(args):
     import lightgbm as lgb
     from sklearn.model_selection import GroupKFold
@@ -437,13 +456,14 @@ def cmd_eval(args):
     res["style similarity, no training"] = []
     res["fame + audio + context"] = []
     res["fame and audio, stacked"] = []
-    preds = []
+    samples = []
     gkf = GroupKFold(n_splits=5)
     for fold, (tr_i, te_i) in enumerate(gkf.split(D, D["y"], groups=D["b"])):
         tr, te = D.iloc[tr_i], D.iloc[te_i].copy()
         # training rows: every documented pair and 40 unlabeled pairs per documented one
         neg = tr[tr["y"] == 0]
         neg = neg.sample(n=min(len(neg), 40 * int(tr["y"].sum())), random_state=fold)
+        samples.append(sample_record(b, fold, fold, te["b"].unique(), tr[tr["y"] == 1], neg))
         trs = pd.concat([tr[tr["y"] == 1], neg])
         fame = tr[tr["y"] == 1].groupby("a").size()
         te["fame"] = te["a"].map(fame).fillna(0).values + rng.random(len(te)) * 1e-6
@@ -487,6 +507,7 @@ def cmd_eval(args):
         out["models"][name] = mtr
         print(f"{name:42s} {mtr}", flush=True)
     json.dump(out, open(ds / "metrics.json", "w"), indent=1)
+    json.dump(samples, open(ds / "samples_eval.json", "w"), indent=1)
     print("EVAL-DONE")
 
 
@@ -501,22 +522,39 @@ def cmd_discover(args):
     P["y"] = np.isin(key, np.array([a * 100000 + c for a, c in pos], dtype=np.int64)).astype(np.int8)
     sets = feature_sets([c for c in P.columns if c not in ("a", "b", "y")])
     cols = sets["all audio (mix + instruments)"]
-    # out-of-fold scores for every pair, so a documented pair is never scored by a model that saw it
+    # out-of-fold scores for every pair, so a documented pair is never scored by a model that saw it.
+    # Which unlabeled pairs are drawn for training decides more than half of the single links, so the whole thing is
+    # repeated on DRAWS samples (same folds) and the scores are averaged. The scores of each sample are kept: the
+    # export counts in how many of them a proposed link would have been proposed.
     from sklearn.model_selection import GroupKFold
-    P["score"] = 0.0
-    contrib = np.zeros((len(P), len(cols)), np.float32)
-    for fold, (tr_i, te_i) in enumerate(GroupKFold(n_splits=5).split(P, P["y"], groups=P["b"])):
-        tr = P.iloc[tr_i]
-        lab = tr[tr["b"].isin(tr.loc[tr["y"] == 1, "b"].unique())]
-        neg = lab[lab["y"] == 0].sample(n=min(int((lab["y"] == 0).sum()), 40 * int(lab["y"].sum())), random_state=fold)
-        trs = pd.concat([lab[lab["y"] == 1], neg])
-        m = lgb.LGBMClassifier(n_estimators=300, learning_rate=0.05, num_leaves=31, min_child_samples=20,
-                               subsample=0.8, subsample_freq=1, colsample_bytree=0.8, verbose=-1, random_state=0, n_jobs=THREADS)
-        m.fit(trs[cols], trs["y"])
-        te = P.iloc[te_i]
-        P.loc[P.index[te_i], "score"] = m.predict_proba(te[cols])[:, 1]
-        contrib[te_i] = m.predict_proba(te[cols], pred_contrib=True)[:, :-1]
-        print(f"fold {fold} scored", flush=True)
+    folds = list(GroupKFold(n_splits=5).split(P, P["y"], groups=P["b"]))
+    draws = np.zeros((DRAWS, len(P)))
+    # what drives a score is slow to compute, so only for the pairs that can become a link: the documented ones and each
+    # later band's closest earlier bands by plain similarity (the export proposes no others)
+    near = (P["y"] == 1).to_numpy(copy=True)
+    for c in ("style_match", "artist_match"):
+        near |= (P.groupby("b")[c].rank(ascending=False, method="min") <= NEAR).values
+    contrib = np.full((len(P), len(cols)), np.nan, np.float32)
+    contrib[near] = 0
+    samples = []
+    for d in range(DRAWS):
+        for fold, (tr_i, te_i) in enumerate(folds):
+            tr = P.iloc[tr_i]
+            lab = tr[tr["b"].isin(tr.loc[tr["y"] == 1, "b"].unique())]
+            seed = fold + len(folds) * d
+            neg = lab[lab["y"] == 0].sample(n=min(int((lab["y"] == 0).sum()), 40 * int(lab["y"].sum())), random_state=seed)
+            samples.append(dict(sample=d, **sample_record(b, fold, seed, P["b"].values[te_i], lab[lab["y"] == 1], neg)))
+            trs = pd.concat([lab[lab["y"] == 1], neg])
+            m = lgb.LGBMClassifier(n_estimators=300, learning_rate=0.05, num_leaves=31, min_child_samples=20,
+                                   subsample=0.8, subsample_freq=1, colsample_bytree=0.8, verbose=-1, random_state=0, n_jobs=THREADS)
+            m.fit(trs[cols], trs["y"])
+            te = P.iloc[te_i]
+            draws[d, te_i] = m.predict_proba(te[cols])[:, 1]
+            show = te_i[near[te_i]]
+            contrib[show] += (m.predict_proba(P.iloc[show][cols], pred_contrib=True)[:, :-1] / DRAWS).astype(np.float32)
+        print(f"sample {d + 1} of {DRAWS} scored", flush=True)
+    P["score"] = draws.mean(axis=0)
+    json.dump(samples, open(ds / "samples_discover.json", "w"), indent=1)
     groups = {"overall sound": r"^(style|artist|genre400|timbre)_", "rhythm and drums": r"^(rhythm|stem_drums|drums_desc)_",
               "riffs and guitars": r"^(harmony|stem_guitar|guitar_desc)_", "lead guitar": r"^lead_desc_",
               "bass": r"^(stem_bass|bass_desc)_", "vocals": r"^(stem_vocals|vocal_desc)_"}
@@ -524,6 +562,7 @@ def cmd_discover(args):
         idx = [i for i, c in enumerate(cols) if re.match(rx, c)]
         P["drv_" + gname] = contrib[:, idx].sum(axis=1) if idx else 0.0
     P[["a", "b", "y", "score", "year_gap"] + [c for c in P.columns if c.startswith("drv_")]].to_parquet(ds / "scores.parquet", index=False)
+    pd.DataFrame(dict(a=P["a"], b=P["b"], **{f"s{d}": draws[d].astype(np.float32) for d in range(DRAWS)})).to_parquet(ds / "draws.parquet", index=False)
     top = P.sort_values("score", ascending=False).groupby("b").head(args.top)
     top = top.assign(source=b["band"].values[top["a"]], target=b["band"].values[top["b"]],
                      source_year=b["first_year"].values[top["a"]], target_year=b["first_year"].values[top["b"]])

@@ -11,7 +11,9 @@ Project page with the lineage map, a page for every band, and the results:
 **https://omaressam.web.app/metal-lineage/**
 
 > Status: the main run is finished (18 November 2026) and was brought up to date in December 2026; the numbers below
-> are from the run of 17 December. The tracing of each style to its first recordings is still open. The stage tracker is in [`status/stages.json`](status/stages.json).
+> are from the run of 17 December, and the proposed links were drawn up again from the same data on 22 December. The
+> tracing of each style to its first recordings is still open. The stage tracker is in
+> [`status/stages.json`](status/stages.json).
 
 ## Results in short
 
@@ -30,8 +32,9 @@ about 550 earlier candidates each):
 - With fame taken out of the test, the audio still works (0.74). Of the separated instruments, guitars carry the
   most signal (0.66), then drums (0.63), vocals and bass (0.60 each); together 0.67, short of the full recording.
 - The proposed links are weaker than the ranking numbers suggest: of thirty checked by hand against interviews and
-  reviews, seven had written support, twelve were plausible but unverified, and ten were probably wrong. They are also
-  unstable: between two runs in December only 35 % of them stayed.
+  reviews, eight had written support, nine were plausible but unverified, and thirteen were probably wrong.
+- Each proposed link is the average of ten training runs and says in how many of them it came out. Averaging makes the
+  list steadier (52 % of the links stay after an update of the data, against 35 % for a single run), not more accurate.
 - Three flaws that flattered the model were found and removed on the way (a fame proxy in the context features, a
   track-match number that grew with catalogue size, and missing instrument values that gave away who is widely
   cited). They are written up in [`docs/06-model-and-evaluation.md`](docs/06-model-and-evaluation.md), with the full table.
@@ -81,7 +84,7 @@ before its own first record, never with what came later.
 | Years | 1960s to 2020s |
 | Bands matched to MusicBrainz | 1,260 |
 | Documented influence pairs | 1,795, of which 1,565 with strong evidence |
-| Proposed links | 1,417, for 716 bands |
+| Proposed links | 1,167, for 606 bands |
 
 It is drawn from my own collection, so it follows one listener's taste: deep on traditional heavy metal, the New Wave
 of British Heavy Metal, doom, thrash and power metal. **No audio is in this repository, and none is published
