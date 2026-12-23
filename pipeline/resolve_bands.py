@@ -162,6 +162,18 @@ def main():
                                        mb_begin=(best[1].get("life-span") or {}).get("begin", ""),
                                        mb_disamb=best[1].get("disambiguation", ""))
 
+    # identities checked by hand (identity_fixes.csv in the labels folder): a band whose public name is written in another
+    # script, or whose folder name carries a country, is not found by a search for its name
+    p_fix = out / "identity_fixes.csv"
+    ids = {b["band_id"]: b["band"] for b in bands}
+    for r in csv.DictReader(open(p_fix, encoding="utf-8")) if p_fix.exists() else []:
+        if ids.get(r["band_id"]) == r["band"]:
+            picks[r["band_id"]] = dict(mbid=r["mbid"], mb_name=r["mb_name"], mb_score=100.0, mb_margin=99, mb_candidates=1,
+                                       mb_titles_matched=int(r["matched"]), mb_titles_owned=int(r["owned"]), mb_identity_note="checked by hand",
+                                       mb_type="Group", mb_country=r["country"], mb_begin=r["begin"], mb_disamb=r["note"])
+        else:
+            print(f"identity fix for {r['band']!r} skipped: no such band id now", flush=True)
+
     # ---- 2. MusicBrainz artist lookup: links to Wikidata and others, tags, genres -------------------------
     p_art = out / "mb_artist.jsonl"
     acache = load_jsonl(p_art)

@@ -1,6 +1,6 @@
 # 11. Further analyses
 
-Three analyses added after the main run. They use the measurements and the public knowledge that were already
+Four analyses added after the main run. They use the measurements and the public knowledge that were already
 collected; no recording was analysed again. Each was designed around the two traps the main run fell into (a number
 that grows with the size of a catalogue or of an era, and a cue that only says who is famous), and each was read
 critically before it was published. What did not hold up is said here.
@@ -109,7 +109,82 @@ musician" is often one release, three tracks in the sample, so no single case sh
 **The family tree.** Bands are joined when MusicBrainz or Discogs lists the same musician in both: 973 links among
 550 bands. The page finds the shortest chain between two bands; it is a lookup, not a statistic.
 
+## The dream band search
+
+**The question.** A line-up names someone for each of five parts: vocals, guitars, bass, drums, and the atmosphere, which
+is the whole recording. Which real bands come closest to the combination, and with which songs should one start? The
+measurements are those of the separated tracks: 14,979 songs of the 1,210 bands that have at least three.
+
+**One measure for each part.** An instrument is described by the embedding of its separated track and by its own named
+descriptors, equal in weight; the atmosphere by those of the whole recording. Such a description mixes what belongs to
+the band with what changes from song to song and from one album's production to the next. For each part a linear
+discriminant analysis therefore looks for the 32 directions in which bands differ most, compared with how much the songs
+and the albums of one band differ among themselves. A band is the average direction of its songs. A singer is the average
+of the songs on which that singer alone held the vocals, in whichever band. Closeness is the cosine between two of them.
+
+**Combining the parts.** On each part that counts, all bands are ranked by how close they are to the chosen name. The
+place becomes a value of the normal distribution, so that 1st instead of 20th weighs far more than 501st instead of 520th,
+and no part decides alone because its similarities happen to be spread wider. The average of these values, weighted by
+the faders, orders the bands. The chosen bands, and every band the chosen singer sang in, are left out: they are what was
+put in. Within a band, the songs that point the same way as the line-up come first.
+
+**Test 1: does a part recognise its band?** The albums of a band, in the order of their years, are dealt in turn into two
+halves. One half is compared with the other half and with every other band. The directions were learned without the band:
+five rounds, each leaving out a fifth of the bands, and bands that share a musician are left out together.
+
+| Part | Bands | Middle place of the other half, among 1,210 | First | Among the first ten |
+|---|---:|---:|---:|---:|
+| Vocals | 727 | 5 | 35 % | 59 % |
+| Guitars | 776 | 11 | 25 % | 49 % |
+| Bass | 776 | 26 | 16 % | 37 % |
+| Drums | 776 | 20.5 | 17 % | 42 % |
+| Atmosphere | 776 | 6 | 31 % | 59 % |
+
+By luck the middle place would be about 605.
+
+**Test 2: does it follow the musician?** Pairs of bands that share one musician and nobody else, again unseen while
+learning. The number is the share of all other bands that are less close; luck gives 50 %.
+
+| Shared musician | Pairs | On the own instrument | On the other three | Difference (95 % interval) |
+|---|---:|---:|---:|---:|
+| Singer | 43 | 81 % | 67 % | 14 points (6 to 22) |
+| Drummer | 75 | 76 % | 63 % | 12 points (7 to 16) |
+| Guitarist | 43 | 74 % | 70 % | 4 points (-4 to 12) |
+| Bassist | 24 | 66 % | 66 % | 0.5 points (-11 to 10) |
+
+The test inside one band, in the section above, asks the same in another way. Singers pass both. Drummers and guitarists
+pass one each, bassists neither. That is why the page offers singers by name and, for every other part, bands only: the
+drums of Slayer, not Dave Lombardo.
+
+**Test 3: dream bands that exist.** Metal has many line-ups with a known answer. For 57 bands, musicians of at least two
+parts also recorded with at least two other bands of the data. The search was given only the recordings of those other
+bands, from the years in which the musician was a member, and had to find the real band.
+
+| What the search was given | Middle place of the real band | Among the first ten | Among the first fifty |
+|---|---:|---:|---:|
+| All known parts together | 38 (95 % interval 14 to 70) | 33 % (19 of 57) | 60 % |
+| One part alone | 121 | 14 % | |
+| The whole sound of the same bands | 36 | 21 % (12 of 57) | 53 % |
+| Luck | 605 | under 1 % | 4 % |
+
+Combining parts is clearly better than one part. Taking the bands apart, rather than averaging their whole sound, helps at
+the top of the list and not in the middle, and 19 against 12 of 57 is too few cases to be sure of it. Rainbow, Armored
+Saint, Anthrax and Helloween came out first. Metallica came 84th and Motörhead 1,157th: the guitars of Fastway and the
+drums of King Diamond do not lead there.
+
+**What to keep in mind.**
+
+- The parts overlap. The closeness of two bands on the guitars and on the atmosphere correlates at 0.70, on the drums and
+  the atmosphere at 0.60, the other pairs between 0.28 and 0.49. A line-up with one band on the guitars and another on the
+  atmosphere asks for a compromise.
+- Production is part of what is measured. Bands recorded in the same years come out closer than their playing alone.
+- No band comes out for everything. In 5,000 random line-ups the most frequent band was among the first ten in 2.4 % of them.
+- The public line-ups have gaps. Lead singers that they lack or have wrong were corrected by hand for the better known
+  bands. In years with two lead singers the songs count for neither, because the data does not say who sings which.
+- The year beside a song is that of the record the recording was taken from. A compilation or a concert gives no year,
+  unless the same song is also on a record of the band's own.
+
 ## Private part
 
-A fourth product of the same data, the gaps of the collection and recommendations for it, is private and is not part
+Another product of the same data, the gaps of the collection and recommendations for it, is private and is not part
 of the website or of the public repository.

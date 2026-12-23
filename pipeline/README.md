@@ -18,6 +18,7 @@ The stages, in the order they run. Each one is resumable and writes its results 
 | `extract_labels.py` | Documented influence pairs from Wikidata, Wikipedia sentences and cover versions, each with its citation | `labels/influence_edges.csv` |
 | `enrich_similar.py` | "Similar artists" from ListenBrainz and Deezer | `labels/similar_artists.csv` |
 | `model.py` | Time-aware band profiles, pair features, grouped cross-validation with baselines, proposed links | `dataset/` |
+| `dream_band.py` | The dream band search: a measure for each part of the sound, its three tests, the vectors of the page. The helper that cleans song titles is left out, like the catalogue step: it depends on how one library names its files | `dream/` |
 
 `setup_env.sh` builds the Python environment, `get_models.sh` downloads the pretrained models, `smoke_test.sh` runs
 stages A to D on four local files in a throw-away location.

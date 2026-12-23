@@ -13,11 +13,13 @@ Usage: stage_a_excerpts.py --catalog out/catalog/tracks.parquet [--remote librar
 import argparse
 import os
 import json
+import posixpath
 import queue
 import shutil
 import subprocess
 import threading
 import time
+import unicodedata
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -25,6 +27,41 @@ import pandas as pd
 
 ROOT = Path(os.environ.get("LINEAGE_ROOT", str(Path.home() / "metal-lineage")))
 GLOB_CHARS = set("\\*?[]{}")
+WIN = os.name == "nt"
+# low priority on both systems: the machine is shared
+NICE = [] if WIN else ["nice", "-n", "10"]
+RUN = dict(capture_output=True, text=True, encoding="utf-8", errors="replace",
+           **({"creationflags": subprocess.BELOW_NORMAL_PRIORITY_CLASS} if WIN else {}))
+
+
+def longpath(p) -> str:
+    """Windows opens paths over 260 characters only with this prefix."""
+    return "\\\\?\\" + str(Path(p).resolve()) if WIN else str(p)
+
+
+def name_key(rel: str) -> str:
+    """One spelling for a file's path on the remote and on this disk. On Windows rclone stores the characters a file name
+    may not have (colon, question mark, a final dot ...) as full-width look-alikes, so both sides are folded."""
+    s = unicodedata.normalize("NFKC", rel.replace("\\", "/")).replace("\u201b", "").replace("\u2420", " ")
+    return "/".join(c.rstrip(" .") for c in s.split("/"))
+
+
+def short_names(dest: Path, rels):
+    """Move the fetched files to short plain names -> {path on the remote: local file}. ffmpeg then never sees an odd or long name."""
+    base, found = longpath(dest), {}
+    for d, _, files in os.walk(base):
+        for f in files:
+            full = os.path.join(d, f)
+            found[name_key(os.path.relpath(full, base))] = full
+    flat, out = Path(str(dest) + "_f"), {}
+    flat.mkdir(parents=True, exist_ok=True)
+    for i, rel in enumerate(rels):
+        local = flat / f"{i:04d}{Path(rel).suffix.lower()}"
+        src = found.pop(name_key(rel), None)
+        if src:
+            os.replace(src, longpath(local))
+        out[rel] = local
+    return flat, out
 
 
 def esc(p: str) -> str:
@@ -36,7 +73,7 @@ def ffprobe_duration(path: Path) -> float:
     (packets copied to nowhere, no decoding) and the last timestamp is the duration."""
     for entries in ("format=duration", "stream=duration"):
         r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "a:0", "-show_entries", entries, "-of", "csv=p=0", str(path)],
-                           capture_output=True, text=True, timeout=300)
+                           timeout=300, **RUN)
         for tok in r.stdout.replace(",", " ").split():
             try:
                 d = float(tok)
@@ -45,7 +82,7 @@ def ffprobe_duration(path: Path) -> float:
             except ValueError:
                 pass
     r = subprocess.run(["ffmpeg", "-nostdin", "-i", str(path), "-map", "0:a:0", "-c", "copy", "-f", "null", "-"],
-                       capture_output=True, text=True, timeout=1800)
+                       timeout=1800, **RUN)
     import re
     times = re.findall(r"time=(\d+):(\d+):(\d+(?:\.\d+)?)", r.stderr or "")
     if times:
@@ -76,7 +113,7 @@ def cut(src: Path, wins, out: Path, mono: bool):
     tmp = out.with_suffix(".tmp.ogg")
     err = "ffmpeg failed"
     for exact in (False, True):
-        cmd = ["nice", "-n", "10", "ffmpeg", "-nostdin", "-v", "error", "-y"]
+        cmd = NICE + ["ffmpeg", "-nostdin", "-v", "error", "-y"]
         for s, L in wins:
             if exact:
                 cmd += ["-i", str(src)]
@@ -93,10 +130,10 @@ def cut(src: Path, wins, out: Path, mono: bool):
         cmd += (["-ac", "1", "-ar", "32000", "-c:a", "libvorbis", "-q:a", "5"] if mono
                 else ["-ac", "2", "-ar", "44100", "-c:a", "libvorbis", "-q:a", "7"])
         cmd.append(str(tmp))
-        r = subprocess.run(cmd, capture_output=True, text=True, timeout=1800)
+        r = subprocess.run(cmd, timeout=1800, **RUN)
         want = sum(L for _, L in wins)
         if r.returncode == 0 and tmp.exists() and tmp.stat().st_size > 2000 * max(1.0, want / 10):
-            tmp.rename(out)
+            tmp.replace(out)
             return ""
         tmp.unlink(missing_ok=True)
         lines = (r.stderr or "").strip().splitlines()
@@ -114,7 +151,7 @@ def process(row, local: Path, cache: Path):
     if dur <= 0 and local.suffix.lower() == ".wv":
         # WavPack files that start with padding or an old self-extractor stub: ffmpeg cannot open them, wvunpack can
         wav = local.with_suffix(".unpacked.wav")
-        r = subprocess.run(["nice", "-n", "10", "wvunpack", "-q", "-y", str(local), "-o", str(wav)], capture_output=True, text=True, timeout=3600)
+        r = subprocess.run(NICE + ["wvunpack", "-q", "-y", str(local), "-o", str(wav)], timeout=3600, **RUN)
         if r.returncode == 0 and wav.exists():
             local = wav
             dur = ffprobe_duration(local)
@@ -140,14 +177,22 @@ def process(row, local: Path, cache: Path):
     return recs
 
 
+def real_base(band_path: str, paths) -> str:
+    """The folder to copy from. Usually the band's own; where the catalog's band path leaves out a level that the files
+    have (a format folder above the bands), it is the deepest folder the files share."""
+    if all(p.startswith(band_path + "/") for p in paths):
+        return band_path
+    return posixpath.commonpath([posixpath.dirname(p) for p in paths])
+
+
 def fetch(remote: str, band_path: str, rels, dest: Path, transfers: int, log):
     dest.mkdir(parents=True, exist_ok=True)
     flt = dest.parent / (dest.name + ".filter")
     flt.write_text("".join(f"+ /{esc(r)}\n" for r in rels) + "- **\n", encoding="utf-8")
-    cmd = ["nice", "-n", "10", "rclone", "copy", f"{remote}{band_path}", str(dest), "--filter-from", str(flt),
+    cmd = NICE + ["rclone", "copy", f"{remote}{band_path}", str(dest), "--filter-from", str(flt),
            "--transfers", str(transfers), "--checkers", "8", "--retries", "3", "--low-level-retries", "10",
            "--stats", "0", "--log-level", "ERROR"]
-    r = subprocess.run(cmd, capture_output=True, text=True)
+    r = subprocess.run(cmd, **RUN)
     flt.unlink(missing_ok=True)
     if r.returncode != 0:
         log(f"rclone exit {r.returncode} for {band_path}: {(r.stderr or '').strip()[-300:]}")
@@ -170,7 +215,7 @@ def main():
 
     cache, work = Path(args.cache), Path(args.work)
     cache.mkdir(parents=True, exist_ok=True)
-    shutil.rmtree(work, ignore_errors=True)
+    shutil.rmtree(longpath(work), ignore_errors=True)
     work.mkdir(parents=True, exist_ok=True)
     journal = cache / "index.jsonl"
     logf = open(ROOT / "out/stage_a.log", "a", encoding="utf-8")
@@ -212,9 +257,12 @@ def main():
     def downloader():
         for n, (bp, rows) in enumerate(batches):
             dest = work / f"b{n:05d}"
-            rels = [r["path"][len(bp) + 1:] for r in rows]
-            fetch(args.remote, bp, rels, dest, args.transfers, log)
-            q.put((bp, rows, dest))
+            base = real_base(bp, [r["path"] for r in rows])
+            rels = [r["path"][len(base) + 1:] for r in rows]
+            fetch(args.remote, base, rels, dest, args.transfers, log)
+            flat, local = short_names(dest, rels)
+            shutil.rmtree(longpath(dest), ignore_errors=True)
+            q.put((bp, rows, flat, [local[rel] for rel in rels]))
         q.put(None)
 
     threading.Thread(target=downloader, daemon=True).start()
@@ -225,8 +273,8 @@ def main():
             item = q.get()
             if item is None:
                 break
-            bp, rows, dest = item
-            futs = [pool.submit(process, r, dest / r["path"][len(bp) + 1:], cache) for r in rows]
+            bp, rows, dest, local = item
+            futs = [pool.submit(process, r, f, cache) for r, f in zip(rows, local)]
             for r, f in zip(rows, futs):
                 try:
                     recs = f.result()

@@ -134,7 +134,20 @@ def cmd_dataset(args):
 
     # features
     tids_e, emb = load_npz_dir(ROOT / "features/effnet_mix", ["style", "artist", "genre_discogs400"])
-    t = t[t["tid"].isin(set(tids_e))].reset_index(drop=True)
+    t = t[t["tid"].isin(set(tids_e))]
+    hc = [pd.read_parquet(f) for f in sorted((ROOT / "features/handcrafted_mix").glob("part-*.parquet"))]
+    if hc:
+        hc = pd.concat(hc, ignore_index=True)
+        if "error" in hc:
+            hc = hc[hc["error"].isna()].drop(columns=["error"])
+        # An excerpt under 10 s (nearly all are empty files) has no descriptors, but the embedding stage pads it with
+        # silence and records it: leave such tracks out. More than one in a hundred means the descriptors are not complete.
+        known = t["tid"].isin(set(hc["tid"]))
+        print(f"left out, no descriptors (excerpt too short): {int((~known).sum()):,} of {len(t):,} tracks", flush=True)
+        if (~known).mean() > 0.01:
+            sys.exit("too many tracks without descriptors: run stage_b_handcrafted.py to its end first")
+        t = t[known]
+    t = t.reset_index(drop=True)
     pos = pd.Series(range(len(tids_e)), index=tids_e)
     order = pos[t["tid"]].values
     np.save(ds / "X_style.npy", emb["style"][order])
@@ -143,11 +156,7 @@ def cmd_dataset(args):
     heads = json.load(open(ROOT / "features/effnet_mix/head_classes.json"))
     json.dump(heads["genre_discogs400"], open(ds / "genre400_classes.json", "w"))
 
-    hc = [pd.read_parquet(f) for f in sorted((ROOT / "features/handcrafted_mix").glob("part-*.parquet"))]
-    if hc:
-        hc = pd.concat(hc, ignore_index=True)
-        if "error" in hc:
-            hc = hc[hc["error"].isna()].drop(columns=["error"])
+    if len(hc):
         num = [c for c in hc.columns if c not in ("tid", "win")]
         hcm = hc.groupby("tid")[num].mean()
         hcm = hcm.reindex(t["tid"].values)
