@@ -43,13 +43,18 @@ about 550 earlier candidates each):
 
 ## Further analyses
 
-Four more results from the same measurements, each with its own page on the site and its method in
+Five more results from the same measurements, each with its own page on the site and its method in
 [`docs/11-further-analyses.md`](docs/11-further-analyses.md):
 
 - **What would your dream band sound like?** Pick a singer, and a band for the guitars, the bass, the drums and the
   atmosphere, set how much each counts, and the page finds the real bands closest to the combination, and songs to
   start with. Tested on 57 bands whose members also recorded with other bands: given only those other bands, the search
   puts the real one among the first ten of about 1,200 in 19 cases. Luck would manage less than one.
+- **Can AI recognise a band without its singer?** 4,382 albums, each played once to a recogniser that knew the band only from
+  its other albums, with about 1,120 bands to choose from. It names the right band for 44 % of them from the separated
+  voice, guitars, bass and drums together, for 31 % without the singer, and for 24 % from the voice alone. When a band
+  changes its singer, its voice finds it three times less often, its instruments as often as before. The page draws every band
+  as four fingerprints and lets you take them away one by one.
 - **How the sound changed.** Across 5,029 studio releases, the typical release of the 2000s is about 5 dB louder than
   one of the 1970s; high singing tripled in the 1980s; clean singing fell from 76 % to 52 % by the 1990s; lead guitar
   dipped in the 1990s and came back.

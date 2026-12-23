@@ -1,6 +1,6 @@
 # 11. Further analyses
 
-Four analyses added after the main run. They use the measurements and the public knowledge that were already
+Five analyses added after the main run. They use the measurements and the public knowledge that were already
 collected; no recording was analysed again. Each was designed around the two traps the main run fell into (a number
 that grows with the size of a catalogue or of an era, and a cue that only says who is famous), and each was read
 critically before it was published. What did not hold up is said here.
@@ -183,6 +183,99 @@ drums of King Diamond do not lead there.
   bands. In years with two lead singers the songs count for neither, because the data does not say who sings which.
 - The year beside a song is that of the record the recording was taken from. A compilation or a concert gives no year,
   unless the same song is also on a record of the band's own.
+
+## Musical fingerprints
+
+**The question.** Can a band be recognised without its singer, or from its bass alone? 4,382 albums of 799 bands were each
+played once to a recogniser that knew the band only from its other albums. It had to find the right band among 1,110 to
+1,129. In the middle an album is three songs, one minute of each.
+
+**What is one album.** Records of a band that share a song, or nearly the same sound, or a name count as one. Otherwise a
+song could be known from a compilation when its album is heard. The albums of each band, in the order of their years, are
+dealt in turn into five rounds; in each round everything is learned again without that round's albums. Every band with at
+least three known songs is a possible answer.
+
+**The recogniser.** One each for the voice, the guitars, the bass and the drums, built like the measure of the dream band
+search above: the separated track's embedding and its named descriptors, and the directions in which bands differ most,
+compared with how much the songs and albums of one band differ. Here all directions are kept. A band is the average
+direction of its known songs, an album that of its songs. How close an album is to each band is expressed in standard
+deviations over all bands, and for a combination of parts these values are added with fixed weights: voice 1.05, guitars
+0.81, drums 0.53, bass 0.46. The weights were learned on the other rounds and came out the same, within 0.01, in all five.
+Keyboards are on the same track as the guitars.
+
+| What is heard | Named at once (95 % interval) | Among the first ten | Middle place |
+|---|---:|---:|---:|
+| All four parts | 44.0 % (41.6 to 46.4) | 69.8 % | 2 |
+| Without the bass | 42.1 % (39.7 to 44.5) | 68.1 % | 3 |
+| Without the drums | 40.9 % (38.5 to 43.4) | 67.2 % | 3 |
+| Without the guitars | 37.4 % (35.0 to 39.7) | 64.0 % | 4 |
+| Without the singer | 31.1 % (28.8 to 33.6) | 57.8 % | 6 |
+| Voice alone | 24.0 % (21.9 to 26.1) | 49.7 % | 11 |
+| Guitars alone | 18.3 % (16.4 to 20.1) | 44.0 % | 16 |
+| Drums alone | 11.7 % (10.2 to 13.4) | 31.3 % | 36 |
+| Bass alone | 7.9 % (6.8 to 9.2) | 26.7 % | 47.5 |
+| The whole recording, not separated | 27.3 % (25.1 to 29.6) | 54.7 % | 8 |
+
+Luck names 0.1 % at once and has 0.9 % among the first ten. The intervals come from resampling whole bands 1,000 times.
+
+**Is it the band, or its style and its years?** The right band was placed once more among the bands of the same style only,
+as far as they have known songs from within five years of the album: 81 bands in the middle, so luck names 2.1 % at once.
+The voice names 40 %, the guitars 31 %, the drums 23 %, the bass 20 %, everything but the singer 42 %, all four parts 54 %.
+Style and years explain a part, not the result.
+
+**Does the voice leak into the other tracks?** No separation is perfect. 244 albums have both sung songs and songs without
+singing. If a leaking voice gave the band away, the instruments would do worse on the songs without singing. Together they
+do not: the typical place is 1.15 times as far back, with an interval from 0.91 to 1.45. The bass alone does a little worse
+there (1.35 times, 1.07 to 1.7).
+
+**After a change of singer.** 74 bands were learned from the albums with one singer only, the one with the most albums, and
+then heard on 210 albums with others. An album from other years is harder in any case, so the comparison is 197 bands that
+kept one singer, their careers cut in two at a random point, at the same distance in years. Among the first ten:
+
+| What is heard | A new singer | The same singer | Difference (95 % interval) |
+|---|---:|---:|---:|
+| Voice | 11.9 % | 36.9 % | -25 points (-32 to -18) |
+| Guitars | 24.8 % | 24.9 % | 0 points (-9 to 9) |
+| Bass | 12.4 % | 14.9 % | -3 points (-9 to 5) |
+| Drums | 7.6 % | 16.5 % | -9 points (-15 to -2) |
+| Without the singer | 32.4 % | 32.9 % | -0.5 points (-10 to 9) |
+| All four parts | 28.6 % | 46.1 % | -17.5 points (-27 to -8) |
+
+Without the singer, the band is found as often as one that kept its singer. The drums lose something, perhaps because other
+members change with the singer; the test does not look at that.
+
+**Where the voice leads.** 30 singers are heard in two or more bands of the data. On an album of one of them, the singer's other band
+stands in place 83 (in the middle of 209 albums) by the voice, and in places 319 to 383 by the guitars, the drums and the bass.
+
+**Years.** The bands that kept one singer also show what time does. Share of albums with the band among the first ten, by the
+distance in years between the album and those the band was known from:
+
+| Years between | Albums | All four parts | Without the singer | Voice |
+|---|---:|---:|---:|---:|
+| 0 to 2 | 589 | 63 % | 50 % | 48 % |
+| 3 to 5 | 569 | 55 % | 38 % | 45 % |
+| 6 to 10 | 511 | 44 % | 31 % | 33 % |
+| 11 or more | 956 | 19 % | 11 % | 19 % |
+
+**Wrong answers.** Of the 2,455 wrong answers with all four parts, 62 name a band that shares a musician with the right one:
+2.5 % (1.8 to 3.3). A wrong answer taken from any other album would do so in 0.2 % of the cases, one from an album of the same
+style in 0.45 %, one from an album of the same style and within five years in 0.52 %. The recogniser was never told who played
+where.
+
+**One band at a time.** The page gives each band a typical place for each part: the geometric mean of the places of its albums.
+That is a mean of few albums, so it was tested on two halves of a band's albums that never met, for the 310 bands with six or
+more. Both halves name the same best part for 45 % of these bands (luck: about a third). The page names a best part only
+where it stays the best in nearly all resampled sets of the band's albums (91 of 799 bands), and there the halves agree in 85 %.
+For the three lists: of the first 15 of one half, 93 % stand in the best third of the other half for the rhythm section, 73 % for
+the voice, 57 % for "everything but the voice" (luck: 33 %). The last list is the least certain one.
+
+**What to keep in mind.**
+
+- What is recognised is the recording: the playing, and with it the studio, the producer and the years. A band that kept its
+  producer may have a clearer print for that reason alone.
+- That the bass says least about a band is a result about these measurements, not a judgement of bassists.
+- The prints on the page are drawings. The 16 directions that tell bands apart best on an instrument set the shape and the course of the
+  ridges, so bands that are close get prints that look alike, and the typical place sets how worn the print is.
 
 ## Private part
 
