@@ -20,6 +20,7 @@ The stages, in the order they run. Each one is resumable and writes its results 
 | `model.py` | Time-aware band profiles, pair features, grouped cross-validation with baselines, proposed links | `dataset/` |
 | `dream_band.py` | The dream band search: a measure for each part of the sound, its three tests, the vectors of the page. The helper that cleans song titles is left out, like the catalogue step: it depends on how one library names its files | `dream/` |
 | `fingerprints.py` | Can a band be recognised without its singer? Every album is held out once and heard through its separated instruments, alone and in every combination; the checks (style and years, leaking voice, two halves of a band), the changes of singer, the numbers of the page. Uses the tables `dream_band.py prep` writes. The helper that cleans album titles is left out for the same reason | `fingerprints/` |
+| `essential.py` | How few albums cover all of metal? The songs to be covered, a limit for "alike" measured inside each style, the choice album by album in three ways, the tests (bands never heard, other songs, another measure, an upper bound, the lists of critics), the map and the numbers of the page. Uses the same two helpers for titles | `essential/` |
 
 `setup_env.sh` builds the Python environment, `get_models.sh` downloads the pretrained models, `smoke_test.sh` runs
 stages A to D on four local files in a throw-away location.

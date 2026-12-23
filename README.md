@@ -43,7 +43,7 @@ about 550 earlier candidates each):
 
 ## Further analyses
 
-Five more results from the same measurements, each with its own page on the site and its method in
+Six more results from the same measurements, each with its own page on the site and its method in
 [`docs/11-further-analyses.md`](docs/11-further-analyses.md):
 
 - **What would your dream band sound like?** Pick a singer, and a band for the guitars, the bass, the drums and the
@@ -55,6 +55,10 @@ Five more results from the same measurements, each with its own page on the site
   voice, guitars, bass and drums together, for 31 % without the singer, and for 24 % from the voice alone. When a band
   changes its singer, its voice finds it three times less often, its instruments as often as before. The page draws every band
   as four fingerprints and lets you take them away one by one.
+- **How few albums cover all of metal?** Any of 3,938 studio albums can go on the shelf. To be covered are 3,200 songs, 400
+  from each of eight styles; a song counts when an album on the shelf sounds as close to it as the songs of one album do to
+  each other. 25 chosen albums cover about half, 25 drawn at random 31 %, the 25 best known 15 %. The page builds the shelf,
+  takes in the albums you own, and names the one that would add the most.
 - **How the sound changed.** Across 5,029 studio releases, the typical release of the 2000s is about 5 dB louder than
   one of the 1970s; high singing tripled in the 1980s; clean singing fell from 76 % to 52 % by the 1990s; lead guitar
   dipped in the 1990s and came back.

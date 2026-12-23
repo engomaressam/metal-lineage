@@ -32,3 +32,14 @@
 - Wikipedia, English edition: band and genre articles. Text is CC BY-SA 4.0; every documented influence keeps the URL
   of the article it came from.
 - Cover Art Archive: https://coverartarchive.org , for album covers by MusicBrainz release group.
+- ListenBrainz: https://listenbrainz.org . Similar artists, and how many people have played an album (read on 23 December
+  2026). CC0.
+
+## Lists of the greatest metal albums
+
+Compared with the essential collection in [document 11](11-further-analyses.md).
+
+- Rolling Stone, "The 100 Greatest Metal Albums of All Time", 2017.
+  https://www.rollingstone.com/music/music-lists/the-100-greatest-metal-albums-of-all-time-113614/
+- Consequence, "75 Best Metal Albums of All Time", 2025. https://consequence.net/list/best-metal-albums-of-all-time/
+- SPIN, "The 40 Greatest Metal Albums of All Time", 2002. https://www.spin.com/2019/10/best-metal-albums/

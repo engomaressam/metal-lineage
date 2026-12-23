@@ -1,6 +1,6 @@
 # 11. Further analyses
 
-Five analyses added after the main run. They use the measurements and the public knowledge that were already
+Six analyses added after the main run. They use the measurements and the public knowledge that were already
 collected; no recording was analysed again. Each was designed around the two traps the main run fell into (a number
 that grows with the size of a catalogue or of an era, and a cue that only says who is famous), and each was read
 critically before it was published. What did not hold up is said here.
@@ -276,6 +276,104 @@ the voice, 57 % for "everything but the voice" (luck: 33 %). The last list is th
 - That the bass says least about a band is a result about these measurements, not a judgement of bassists.
 - The prints on the page are drawings. The 16 directions that tell bands apart best on an instrument set the shape and the course of the
   ridges, so bands that are close get prints that look alike, and the typical place sets how worn the print is.
+
+## The essential collection
+
+**The question.** How few albums cover all of metal, as far as it can be heard? Any of 3,938 studio albums by 879 bands can
+be chosen: those of the metal styles that MusicBrainz lists as an album, not as a compilation or a concert, and of which at
+least three songs were measured. To be covered are 3,200 songs, 400 from each of eight styles: proto-metal, traditional
+heavy metal, doom, thrash, power, progressive, death, and black together with folk and Viking metal. Within a style every
+band gives the same number of songs, or all it has, so neither a large style nor a large catalogue counts more. Pieces under
+90 seconds, covers, live and demo versions are not asked for.
+
+**When a song is covered.** The whole recording is compared, not the separated parts. The measure is built like that of the
+dream band search above, from two embeddings and the named descriptors, with the 24 directions in which bands differ most. A
+song is covered when an album on the shelf holds a song so close to it that the two could be from one album: as close as the
+middle value of all pairs of songs that share an album. That limit is taken for each style by itself. It decides every
+percentage below, so the page offers two more: a loose one, which three quarters of the pairs of one album reach, and a fine
+one, which one quarter reaches.
+
+**Does "close" mean anything?** This was tested with songs of bands the measure had never seen. Of all pairs of songs by two
+different bands 0.63 % are close. Among those, pairs from the same scene, such as the American thrash of the eighties, are
+6.6 times as frequent as among all pairs, and pairs of bands that ListenBrainz or Deezer list as similar 3.2 times. With the
+loose limit it is 4.8 and 2.5 times, with the fine one 8.4 and 3.7.
+
+**Choosing.** The shelf grows one album at a time, in one of three ways.
+
+- *Essentials.* An album gets two points for each song it newly covers and five for each band that names the album's band as
+  an influence and has none of its influences on the shelf yet. Many albums add nearly the same, so of all that reach seven
+  tenths of the best score, the one that most people have played on ListenBrainz is taken.
+- *Most songs.* The album that adds the most songs, whoever made it.
+- *Hidden.* The same, among the 1,895 albums that fewer than 100 people have played there.
+
+| Share of the songs covered by | 1 album | 10 | 25 | 50 | 100 | Albums for half |
+|---|---:|---:|---:|---:|---:|---:|
+| Essentials | 3.2 % | 32.4 % | 49.3 % | 63.8 % | 79.0 % | 26 |
+| Most songs | 11.4 % | 40.4 % | 56.4 % | 69.3 % | 82.2 % | 18 |
+| Hidden | 8.9 % | 36.6 % | 52.8 % | 66.7 % | 80.0 % | 22 |
+| The best known, one per band | 0.5 % | 8.3 % | 27.8 % | 47.4 % | 61.2 % | 58 |
+| The best known | 0.5 % | 10.4 % | 14.5 % | 32.4 % | 45.6 % | 131 |
+| Drawn at random | 2.2 % | 16.8 % | 31.4 % | 45.1 % | 59.0 % | 64 |
+
+The last line is the mean of 200 draws; nine in ten of them cover between 26.2 and 36.5 % with 25 albums. The 25 best known
+albums come from only 11 bands. All 3,938 albums together cover 98.8 %. With the loose limit 25 essentials cover 94.2 %, with
+the fine one 18.6 %; half takes 4 albums and 170.
+
+**History.** 225 bands of these styles name an influence that is among them too ([document 5](05-documented-influences.md)).
+With the 25 essentials 79 % of them find one of theirs on the shelf, with the 25 albums that add the most songs 19 %, with the
+25 hidden ones 0.4 %, a single band.
+
+**Lists of the greatest albums.** Three published lists, as far as their albums are in the data:
+
+| List | Albums | In the data | They cover | As many essentials | As many at random |
+|---|---:|---:|---:|---:|---:|
+| Rolling Stone, 2017 | 100 | 45 | 39.3 % | 61.8 % | 43.1 % |
+| Consequence, 2025 | 76 | 30 | 27.1 % | 53.8 % | 35.1 % |
+| SPIN, 2002 | 40 | 17 | 15.4 % | 41.0 % | 24.4 % |
+
+They were made to name the best albums, not to cover the most, so the comparison says nothing against them. It says that the
+greatest albums and the widest shelf are two different things.
+
+**Is it the songs that were drawn?** The share is not. 41,986 other songs had no say in the choice, and the 25 essentials cover
+46.6 % of them, every band of a style counting the same. When half of the bands chooses from its own albums and the songs of the
+other half are to be covered, 25 essentials reach 44.0 %, 25 random albums of the same bands 30.8 %. The names are another
+matter. In ten further draws two shelves of 25 share 43 % of their albums on average. Only Paranoid by Black Sabbath is on all
+ten, and 88 albums are on at least one.
+
+**Is it the measure?** The data hold far more heavy metal than death metal, and a measure tells best apart what it has heard
+most of. It was learned again, six times, from the same number of bands and songs of every style. Judged that way the 25
+essentials cover 40.5 %, its own best 25 cover 45.9 % and random ones 29.0 %; a quarter of the albums are the same. A first
+version of this analysis had one limit for all styles, and death metal came out as by far the most uniform one: 9.9 % of the
+pairs of songs by two of its bands were close, in no other style more than 5.8 %. With the evenly taught measure it was 2 %, and
+doom and proto-metal had more. The finding was dropped, and the limit is now taken for each style by itself.
+
+**How good can a list be?** No 25 albums can cover more than 71.5 %; that is an upper bound, not a list that exists. The list by
+most songs covers 56.4 %, and exchanging single albums for as long as anything is gained adds 0.3 points.
+
+**Style by style.** The number of albums that cover half of a style, and its widest album, counted over all its songs:
+
+| Style | Albums for half | In twelve other tests | Widest album | It covers |
+|---|---:|---:|---|---:|
+| Proto-metal | 3 | 3 to 4 | Captain Beyond, Captain Beyond | 37.6 % |
+| Traditional heavy metal | 13 | 8 to 14 | Wild Dogs, Wild Dogs | 6.6 % |
+| Doom metal | 7 | 6 to 8 | Apostle of Solitude, Of Woe and Wounds | 31.2 % |
+| Thrash metal | 9 | 8 to 17 | Excel, The Joke's on You | 14.9 % |
+| Power metal | 3 | 3 to 4 | Helloween, Rabbit Don't Come Easy | 35.0 % |
+| Progressive metal | 3 | 3 to 4 | Avantasia, The Metal Opera | 30.6 % |
+| Death metal | 11 | 11 to 19 | Bolt Thrower, War Master | 16.8 % |
+| Black, folk and Viking metal | 2 | 2 to 4 | Enslaved, Isa | 39.1 % |
+
+The other tests are eight more draws of songs and four measures taught evenly. What holds in all of them is the division: two to
+four albums for four of the styles, six to eight for doom, eight or more for the other three. The name of the widest album often
+changes, because others are close behind it: the second by about one point at most, in death metal by 2.4.
+
+**What to keep in mind.**
+
+- This is about sound. It says nothing about how good an album is, nor about its lyrics.
+- An album stands for the songs that were measured: ten in the middle case and 27 at most, bonus tracks of the edition included.
+- "Metal" is the data set. Bands that belong in any such list are missing from it, among them Death, Morbid Angel, Opeth and
+  Pantera, and nu metal, metalcore and grindcore hardly appear.
+- How well known an album is comes from one service, read on 23 December 2026. Its users are not a cross-section of all listeners.
 
 ## Private part
 
