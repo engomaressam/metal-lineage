@@ -43,7 +43,7 @@ about 550 earlier candidates each):
 
 ## Further analyses
 
-Ten more results from the same measurements, each with its own page on the site and its method in
+Eleven more results from the same measurements, each with its own page on the site and its method in
 [`docs/11-further-analyses.md`](docs/11-further-analyses.md):
 
 - **What would your dream band sound like?** Pick a singer, and a band for the guitars, the bass, the drums and the
@@ -88,6 +88,14 @@ Ten more results from the same measurements, each with its own page on the site 
   last song of an album by a band it has not heard in 25 of 100 albums and the first in 17, where a blind pick gets 10.
   Of the order in between it knows almost nothing. The page draws any album as bars along its playing time, in its own
   order and in the model's.
+- **Is it still the same band?** Every two albums of one band: how far apart they sound, how many years lie between
+  them, and who of the singer, the guitarists, the bassist and the drummer was replaced in between (MusicBrainz's lists
+  of members; all four roles known for 154 bands). On a scale where 0 is two albums a year apart with the same players
+  and 100 another band of the same style and time, a band that replaced two or more of the four stands 20 points
+  further from its earlier album (8 to 32), which is what four to ten years do to a band that replaced nobody. After
+  sixteen years a band stands at about 110, whoever plays. Only a change of singer is clearly heard on its own
+  separated part (29 points more than the instruments of those who stayed, 12 to 45). The page lays a band out along
+  its years: its albums as dots, its members as bars.
 - **How the sound changed.** Across 5,029 studio releases, the typical release of the 2000s is about 5 dB louder than
   one of the 1970s; high singing tripled in the 1980s; clean singing fell from 76 % to 52 % by the 1990s; lead guitar
   dipped in the 1990s and came back.

@@ -1,6 +1,6 @@
 # 11. Further analyses
 
-Ten analyses added after the main run. They use the measurements and the public knowledge that were already
+Eleven analyses added after the main run. They use the measurements and the public knowledge that were already
 collected; no recording was analysed again. Each was designed around the two traps the main run fell into (a number
 that grows with the size of a catalogue or of an era, and a cue that only says who is famous), and each was read
 critically before it was published. What did not hold up is said here.
@@ -898,6 +898,120 @@ its shuffled songs, for every album of every band.
   change is claimed here, it was looked for inside heavy metal alone and inside the same bands, and the text says where
   it could not be shown.
 - Five spans of years, ten styles and several places make many comparisons. A single row near its limit proves little.
+
+## The ship of Theseus
+
+**The question.** A band replaces its members one by one. Is it still the same band? And what moves its sound further:
+new people, or the years?
+
+**The albums.** 3,911 studio albums of 978 bands that have separated songs: three songs an album in most cases, in the
+sample of 17 December. An album is the mean of its separated songs, two or more, on the whole recording and on each of
+four separated instruments (voice, guitars, bass, drums). Every two albums of one band are a pair: 11,250 pairs.
+
+**The measure.** The measure of the dream band and of the fingerprints: on every part, the directions in which bands
+differ. It is always taught on other bands than the one it is used on (the bands are dealt into five parts, and bands
+that share a musician stay together). The distance between two albums is 1 minus the cosine of their vectors. It is
+read on a scale of its own for every part. 0 is where two albums of one band stand that came out a year apart at most
+with the same player (0.428 for the whole recording). 100 is where two albums of different bands of one style stand,
+from within three years of each other and measured with the same taught measure (0.750). Two albums of different bands
+sixteen years apart stand at 165 on this scale, so the 100 is a band of the same day.
+
+**Who played.** MusicBrainz lists the members of a band with their instruments and years. 2,616 musicians in 492 of
+the bands hold one of four roles: lead vocals, guitar, bass, drums. A member belongs to an album when the album's year
+lies between the member's first and last year in the band. Between two albums a role *stayed* when the same people
+hold it on both and none of them joined or left in one of the two years; it *changed* when nobody holds it on both;
+everything between is *partly*, and counts half. A guest is no member. A member without an instrument gets the one the
+same person holds in other bands, when that is one only. All four roles are known for 4,136 pairs of 154 bands. As a
+stricter reading, only the 205 bands count in whose list every member has an instrument and a first year.
+
+**The years and the people.** How far two albums stand apart, by the years between them and by how many of the four
+roles were replaced (pairs in brackets; empty where there are fewer than 20):
+
+| Replaced | 0 to 1 years | 2 to 3 | 4 to 6 | 7 to 10 | 11 to 15 | 16 and more | Added at equal years apart |
+|---|---|---|---|---|---|---|---|
+| Nobody | 0.0 (127) | −0.7 (241) | 22.0 (201) | 24.9 (119) | 39.4 (61) | 110.9 (61) |  |
+| One role | 6.5 (116) | 19.0 (237) | 26.0 (238) | 41.1 (162) | 66.2 (150) | 98.8 (223) | +9.1 (−4.8 to +23.1) |
+| Two roles | 4.3 (46) | 37.1 (135) | 43.6 (196) | 55.9 (204) | 80.6 (207) | 112.5 (418) | +20.7 (+6.7 to +34.0) |
+| Three or four |  | 12.2 (49) | 35.1 (98) | 59.9 (139) | 83.7 (159) | 121.0 (494) | +19.8 (+3.9 to +35.0) |
+
+The last column sets every pair against the pairs of the same span of years in which nobody was replaced. Two or more
+roles replaced, taken together: +20.3 (+7.5 to +31.5). With their ranges:
+
+| Years apart | Pairs | Bands | Nobody replaced | Two or more replaced |
+|---|---|---|---|---|
+| 0 to 1 | 127 and 50 | 62 and 29 | 0.0 (−15.5 to 16.0) | 1.2 (−26.3 to 34.8) |
+| 2 to 3 | 241 and 184 | 94 and 77 | −0.7 (−13.8 to 13.1) | 30.5 (12.6 to 49.1) |
+| 4 to 6 | 201 and 294 | 62 and 90 | 22.0 (6.9 to 39.1) | 40.7 (27.1 to 53.8) |
+| 7 to 10 | 119 and 343 | 41 and 85 | 24.9 (−0.7 to 50.5) | 57.5 (45.2 to 70.9) |
+| 11 to 15 | 61 and 366 | 20 and 75 | 39.4 (−0.5 to 75.2) | 81.9 (66.5 to 97.4) |
+| 16 and more | 61 and 912 | 11 and 78 | 110.9 (53.8 to 144.9) | 117.1 (100.3 to 132.9) |
+
+A band that keeps its people does not move for three years, then moves slowly, and after sixteen years stands where
+another band of its old day stands. Replacing two or more of the four adds about 20 points at any of these distances,
+which is what four to ten years add to a band that replaced nobody. After sixteen years the rows no longer differ.
+Few bands keep all four for sixteen years (61 pairs of 11 bands), so that one figure is wide.
+
+The same inside bands, with all pairs at once: the distance on the logarithm of the years and on the share of the four
+roles replaced, every band against its own mean. One unit of the logarithm is worth 36.9 points (31.0 to 42.6); all
+four replaced against none, 44.3 (23.2 to 66.3). With the lists read strictly: 37.4 and 48.4 (21.6 to 72.5).
+
+**Which change is heard.** Pairs between which the holders of one role changed while at least one other role stayed.
+The role's own separated instrument is set against the instruments of the roles that stayed, both against pairs of the
+same years apart in which the holders stayed. The four instruments are compared in the distances as they are (their
+spreads are the same, 0.255 to 0.257) and written in points of the role's own scale. The difference is taken against
+the same difference in pairs where the role stayed, which is what the two instruments differ by without any change.
+
+| Who changed | Pairs | Bands | Own instrument | Instruments of those who stayed | Difference | The same, lists read strictly | Bands, read strictly |
+|---|---|---|---|---|---|---|---|
+| Singer | 610 | 56 | +38.3 (+25.0 to +52.6) | +13.8 (−1.1 to +28.8) | +29.0 (+11.8 to +44.6) | +24.2 (+4.1 to +41.0) | 40 |
+| Guitarists | 515 | 42 | +14.7 (−8.0 to +33.2) | −0.7 (−13.2 to +13.0) | +11.3 (−5.8 to +26.8) | +11.7 (−8.8 to +29.4) | 30 |
+| Bassist | 936 | 70 | +23.6 (+9.2 to +37.4) | +13.2 (−2.8 to +27.9) | +7.1 (−6.5 to +20.9) | +9.5 (−5.8 to +25.7) | 49 |
+| Drummer | 1,461 | 89 | +21.1 (+8.6 to +32.3) | +11.3 (−1.0 to +22.2) | +10.9 (+0.4 to +20.9) | +6.3 (−4.3 to +16.4) | 65 |
+
+Only the singer's change is heard on the singer's own part beyond doubt. The drummer's passes by a hair and fails with
+the strict lists; the guitarists' and the bassist's do not pass. This agrees with the study of musicians above, which
+asked the opposite question (does the sound follow the musician into the next band?) and found it for singers and
+guitarists.
+
+**Those who stay.** The instrument of a role that stayed, in pairs where at least one other role changed, against pairs
+of the same years apart without that:
+
+| Who stayed | Pairs | Bands | Own instrument, beyond what the years do |
+|---|---|---|---|
+| Singer | 1,333 | 96 | +2.8 (−9.4 to +14.6) |
+| Guitarists | 867 | 86 | +3.6 (−12.0 to +19.4) |
+| Bassist | 1,191 | 82 | +6.1 (−10.8 to +22.4) |
+| Drummer | 767 | 84 | +8.9 (−5.2 to +21.4) |
+
+No range clears none: when somebody leaves, the instruments of the others stay where they were.
+
+**Single bands.** The page shows every album of a band against the band's first two albums. How far can one such
+value be trusted? An album was read twice, against the band's first album and against its second: the two readings
+agree with a correlation of 0.72 (2,215 albums), and their mean, which the page shows, is good to about 0.84. A band was
+read twice as well, its first against its last album and its second against the one before the last: 0.58 (394
+bands), and about 0.85 for the mean of the four pairs the page uses.
+
+70 bands with an album that at least 500 people have played on ListenBrainz have all four roles on record and eight
+years or more between their first and their last album. 23 of them replaced three or four of the four roles. Between
+their first two and their last two albums they stand 0.3 points further than is usual for their years (−29.3 to
++27.8); the 11 that replaced one role at most, 2.6 points less (−45.3 to +34.1). AC/DC replaced three of four and
+stands at 37 where 108 is usual; Rush replaced its drummer only and stands at 153.
+
+**The page.** One band along its years: its albums as dots, how far each stands from the band's first two, on the
+whole recording or on one instrument; a dashed line of what is usual after that many years; and under them the members
+as bars on their years in the band, role by role. For 537 bands with three studio albums or more; the members' years
+are there for 298 of them.
+
+**What to keep in mind.**
+
+- Who played is a list of members by years, not the credits of an album. A change in the year of an album can fall on
+  the wrong side. The lists are complete for some bands only, and those are the better known ones.
+- Guests are left out, and so is every instrument but the four. Keyboards are heard in the part called guitars.
+- An album is heard through three songs. A single pair of albums has a spread of about 80 points on the scale.
+- A year holds everything that changes with time: the people grow older, and so do the studio, the producer and the
+  fashion. A new member often comes with a new producer, and the two cannot be told apart here.
+- The measure was taught to tell bands apart. What a band changes without becoming less itself, it does not see.
+- The separated instruments are those of 17 December; the albums added since then come with the next data update.
 
 ## Private part
 
