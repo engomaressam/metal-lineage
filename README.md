@@ -43,7 +43,7 @@ about 550 earlier candidates each):
 
 ## Further analyses
 
-Eight more results from the same measurements, each with its own page on the site and its method in
+Nine more results from the same measurements, each with its own page on the site and its method in
 [`docs/11-further-analyses.md`](docs/11-further-analyses.md):
 
 - **What would your dream band sound like?** Pick a singer, and a band for the guitars, the bass, the drums and the
@@ -72,6 +72,13 @@ Eight more results from the same measurements, each with its own page on the sit
   than the band's average album. A large step from the album before goes with about 6 % fewer. Tested against the styles
   that people give the albums (right in 66 of 100 pairs) and on 18 well-known albums written down beforehand, misses
   included.
+- **What makes metal heavy?** Nobody was asked: the ground truth is 107 albums that their Wikipedia articles call heavier
+  or softer than another album of the same band, each sentence read by hand. An album called heavier has more notes a
+  second (69 of 100 pairs) and no higher tempo (51), more bass, more top end and riffs that move by a semitone more
+  often. Six such characteristics, counted the same, name the heavier album in 70 of 100 pairs (63 to 78), and in 16 of
+  20 well-known pairs written down beforehand. Weights taught from the judgments do worse on bands not seen (64). The
+  sum works inside a band and fails between styles: it calls doom light. The page is a laboratory where a visitor sets
+  the six and sees how many judgments the setting gets right.
 - **How the sound changed.** Across 5,029 studio releases, the typical release of the 2000s is about 5 dB louder than
   one of the 1970s; high singing tripled in the 1980s; clean singing fell from 76 % to 52 % by the 1990s; lead guitar
   dipped in the 1990s and came back.

@@ -1,6 +1,6 @@
 # 11. Further analyses
 
-Eight analyses added after the main run. They use the measurements and the public knowledge that were already
+Nine analyses added after the main run. They use the measurements and the public knowledge that were already
 collected; no recording was analysed again. Each was designed around the two traps the main run fell into (a number
 that grows with the size of a catalogue or of an era, and a cue that only says who is famous), and each was read
 critically before it was published. What did not hold up is said here.
@@ -608,6 +608,145 @@ low end are special projects, an album of sacred songs or an acoustic one, that 
 - The early sound is the first two studio albums in the collection. For 602 of the 627 bands they include the band's
   real first album by MusicBrainz.
 - Only studio albums of the eight styles count, as in the essential collection, with three songs or more measured.
+
+## The science of heaviness
+
+**The question.** What makes metal heavy? Slow doom and fast death metal can both feel crushing. The usual suspects are
+low tuning and distortion, the bass, speed and double-bass drumming, harsh singing, dissonance, and a loud, compressed
+production. To test them one needs to know which music people call heavy, and nobody was asked here: there are no
+ratings by listeners. The ground truth is what has been written.
+
+**The judgments.** In the English Wikipedia articles of the albums and bands of the collection, every sentence with one
+of the words heavier, heaviest, softer, lighter, less heavy or mellower was collected: 393 sentences. Each was read. A
+sentence counts when it is about a whole album and says against what: "heavier than its predecessor", "the band's
+heaviest album", "a softer sound than on previous releases". A heavier song, a heavier mix, "one of their heaviest" and
+"heavier than Metallica" do not count. 111 albums of 72 bands remained: 63 called heavier than the album before (or
+than a named album), 25 softer, 11 the band's heaviest, and 12 the band's heaviest up to then. Some of the sentences
+quote the band about its own new album. For 107 of them, from 69 bands, the albums that the judgment compares are
+among the measured studio albums; the album before is the one before it in MusicBrainz, and a judgment is left out when
+that album is not in the collection.
+
+A judgment becomes pairs of albums of one band, the one called heavier first: one pair for "heavier" and "softer", one
+pair with every other album of the band for "the heaviest", one with every earlier album for "the heaviest up to
+then". Every judgment weighs the same, however many pairs it makes: 325 pairs.
+
+**The measures.** 5,206 studio albums of 1,025 bands, each the mean of its songs, both analysis windows of a song
+together. Every measure is taken against the middle album of the same years (eleven periods), in units of its usual
+spread, so that loud means loud for its time. This matters: the album called heavier is the later one in 72 of 100
+pairs, and recordings grew louder by about 5 dB between the 1970s and the 2000s. A measure that only follows the
+calendar would look like a cause of heaviness. For the same reason the count below is balanced: the pairs in which the
+album called heavier is the later one and those in which it is the earlier one weigh the same, and a measure that only
+follows the calendar gets 50.
+
+**Every suspect alone.** For each measure, the direction was set from the question before the judgments were compared
+(lower is heavier for the lowest note, more is heavier for loudness). The table gives the number of pairs of 100 in
+which the album called heavier has more of what was expected; 50 is luck. The ranges say where 95 of 100 values lie
+when the bands are drawn again. The measures of the last four groups come from the separated instruments, which 70 of
+the 107 judgments have for both albums.
+
+| Group | Measure | Expected | Right of 100 |
+|---|---|---|---|
+| Low end | Energy in the bass | more | 62.0 (53.5 to 70.4) |
+|  | Centre of the low end | less | 59.9 (50.2 to 69.1) |
+|  | Energy in the sub-bass | more | 50.0 (40.0 to 59.7) |
+|  | Lowest note of the riffs | less | 48.6 (39.9 to 58.6) |
+| Notes and tempo | Notes a second | more | 68.7 (60.4 to 76.4) |
+|  | Tempo | more | 50.8 (41.2 to 59.9) |
+| Wall of sound | Contrast inside the spectrum | less | 61.9 (52.3 to 71.0) |
+|  | Likeness of the spectrum to noise | more | 61.1 (51.2 to 69.9) |
+| Dark harmony | Steps of a semitone | more | 63.7 (55.4 to 72.5) |
+|  | Clarity of the key | less | 60.5 (50.3 to 69.8) |
+|  | Minor key | more | 56.3 (46.6 to 65.8) |
+|  | Steps of a tritone | more | 42.8 (33.4 to 53.4) |
+| Loud and pressed | Peaks above the mean level | less | 59.0 (49.8 to 68.2) |
+|  | Range of loudness | less | 56.1 (46.0 to 67.3) |
+|  | Loudness | more | 55.5 (45.8 to 65.4) |
+| Top end | Brightness | more | 61.1 (52.0 to 70.0) |
+|  | Energy in the highs | more | 59.4 (49.5 to 69.2) |
+| Guitars | Tremolo picking | more | 63.7 (55.2 to 72.3) |
+|  | Level in the mix | more | 56.5 (44.2 to 70.6) |
+|  | Lowest note | less | 55.4 (44.6 to 66.2) |
+|  | Notes a second | more | 55.2 (44.2 to 67.8) |
+| Bass | Lowest note | less | 54.7 (43.0 to 64.9) |
+|  | Level in the mix | more | 50.7 (40.1 to 62.5) |
+| Drums | Fast runs of the kick drum | more | 60.2 (49.7 to 70.4) |
+|  | Hits of the kick drum a second | more | 51.0 (40.0 to 63.1) |
+|  | Blast beats | more | 47.2 (36.4 to 57.9) |
+| Voice | Likeness to noise | more | 56.6 (44.1 to 69.6) |
+|  | Sung, not harsh | less | 49.3 (37.8 to 61.9) |
+|  | Pitch | less | 48.6 (37.1 to 61.4) |
+
+An album called heavier has more notes a second, and its tempo is no higher: a band gets heavier by putting more notes
+into the bar. Its riffs move by a semitone more often, it has more bass and more top end at once, and its spectrum is
+filled more evenly. Lower tuning, harsh singing, blast beats and the tritone do not separate the albums of one band in
+these judgments. With 29 measures tried, one or two would pass the mark of 50 by luck alone, so a single row near its
+limit proves little.
+
+**All together.** The measures of the full recording were put into six characteristics (the first six groups of the
+table), each the mean of its measures. Counted the same, with nothing taught, their sum names the album called heavier
+in 70.5 of 100 pairs (62.8 to 77.5). It is better at the albums called softer (83 of 100, 23 judgments) than at those
+called heavier (62, 61 judgments), the heaviest (69, 11) and the heaviest up to then (61, 12). A turn to the softer is
+usually a large one, an album of ballads or an acoustic one; "heavier" is often what a band says about a new album that
+differs little from the last.
+
+Two things were tried to improve on it, and neither did.
+
+- *Teaching the weights.* A logistic regression on the differences of the pairs, tested on bands it had not seen,
+  reaches 64.2 of 100 (54.9 to 72.1). 107 judgments are too few to learn six weights from.
+- *The separated instruments.* On the 70 judgments whose albums both have them, the six characteristics reach 70.8 and
+  the six with the four instrument groups 65.4.
+
+**Albums many know.** 33 pairs of one band's albums, of which nearly every listener would name the same one as the
+heavier, were written down before the score of any album was looked at. Both albums of 20 pairs are in the collection
+(of the other 13, one or both albums are missing; most are by bands that are not in it at all, among them Opeth, Paradise Lost and Amorphis), and all 20 are shown on the page.
+The sum of the six gets 16 right, among them Painkiller over Turbo, Master of Puppets over Load, Pleasure to Kill over
+Endorama, To Mega Therion over Cold Lake and Nattens madrigal over Perdition City. It misses Vol 4 against Never Say
+Die!, Operation: Mindcrime against Hear in the Now Frontier and Serenades against Judgement, and puts Ride the
+Lightning and Reload level. With the taught weights 18 of the 20 come out right.
+
+**Where it fails: between styles.** The sum can be read inside a band. Across styles it fails. The table gives the
+middle album of every style in each characteristic, in spreads above or below the albums of the same years, and the
+place of the sum among all albums (0 the lightest, 100 the heaviest).
+
+| Style | Albums | Low end | Notes and tempo | Wall of sound | Dark harmony | Loud and pressed | Top end | Guitars | Bass | Drums | Voice | Place |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Thrash and speed | 556 | +0.2 | +0.7 | +0.9 | +0.7 | +0.1 | +0.3 | +0.2 | -0.1 | +0.4 | +0.6 | 83 |
+| Death | 212 | +0.3 | +0.5 | +0.8 | +0.5 | +0.2 | +0.3 | +0.3 | +0.3 | +0.8 | +1.6 | 82 |
+| Power | 590 | +0.1 | +0.3 | 0.0 | +0.1 | 0.0 | +0.2 | +0.1 | -0.1 | +0.5 | +0.1 | 58 |
+| Heavy metal | 2,379 | -0.1 | 0.0 | 0.0 | 0.0 | 0.0 | +0.1 | -0.1 | -0.1 | -0.1 | -0.1 | 50 |
+| Black, folk, Viking | 339 | +0.1 | 0.0 | +0.1 | +0.1 | -0.1 | -0.1 | +0.2 | -0.2 | +0.6 | +0.6 | 49 |
+| Proto-metal and hard rock | 99 | -0.2 | -0.1 | -0.1 | -0.1 | +0.1 | 0.0 | -0.1 | -0.2 | -0.2 | +0.1 | 42 |
+| Rock | 184 | -0.2 | -0.2 | -0.2 | -0.2 | -0.7 | -0.1 | -0.3 | 0.0 | -0.2 | +0.2 | 31 |
+| Doom | 476 | 0.0 | -0.6 | -0.4 | -0.1 | -0.2 | -0.9 | -0.1 | +0.4 | -0.5 | -0.1 | 24 |
+| Progressive | 289 | 0.0 | -0.2 | -0.7 | -0.1 | -0.7 | -0.4 | -0.1 | +0.1 | -0.3 | 0.0 | 24 |
+| Other | 80 | -0.1 | -0.6 | -0.8 | -0.4 | -0.5 | -0.5 | -0.1 | +0.1 | -0.7 | -0.6 | 20 |
+
+The styles are heavy in different ways: death metal by its voice and drums, thrash by its speed and its dense, dark
+riffs, doom by its bass and by what it leaves out, being the slowest style and the one with the least top end. The sum
+puts the middle doom album at 24 of 100, below hard rock. No listener would sign that. The judgments compare the albums
+of one band, and inside a band heavier means more of something. They do not say why slow music is heavy. Even in the 11
+judgments about doom and black metal bands, the album called heavier is the one with more notes a second in 75 of 100
+pairs; 11 judgments settle nothing.
+
+**The page.** The page is a laboratory: six sliders set how much each characteristic counts, and it shows at once in how
+many of 100 pairs the setting names the album called heavier, and one band's albums in the order the setting makes of
+them. Only one setting was fixed before the judgments were compared, all six the same. A visitor who moves the sliders
+until the count is highest has fitted six numbers to 107 judgments, and the count of that setting says less than it
+seems to.
+
+**What to keep in mind.**
+
+- Nobody rated anything blind. The judgments are sentences from Wikipedia: some by critics, some by the bands, each
+  read by one person. Every one is listed on the page with its words and its article.
+- 107 judgments from 69 bands are few. The ranges are wide.
+- The six characteristics and the directions of their measures follow the question and were set before the judgments
+  were compared. Their grouping was changed once after a first look at the single measures: the first grouping mixed
+  the full recording with the separated instruments and lost the judgments about albums without them. So the 70.5 is
+  not a clean forecast. The bands left out and the pairs written down beforehand are.
+- Everything is taken against the albums of the same years. A listener of today hears a record of 1975 beside one of
+  2015; the measures do not.
+- An album is heard through two windows of thirty seconds in each of its songs, and its instruments through three
+  separated songs at most.
 
 ## Private part
 

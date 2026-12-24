@@ -12,6 +12,23 @@
   on Machine Learning (ICML), 2013. A dynamic topic model over audio features; its influence measure is compared with
   the AllMusic influence graph. https://www.cs.huji.ac.il/~daphna/papers/ShalitEtAl_ICML2013.pdf
 
+## Earlier work on heaviness
+
+Read for [document 11](11-further-analyses.md), "The science of heaviness". Each of them asked people; this project
+did not.
+
+- H. M. Berger and C. Fales, "'Heaviness' in the Perception of Heavy Metal Guitar Timbres: The Match of Perceptual and
+  Acoustic Features over Time", in P. D. Greene and T. Porcello (eds.), "Wired for Sound: Engineering and Technologies
+  in Sonic Cultures", 2005, pages 181 to 197. As later authors summarise it, it ties heaviness to the distortion of
+  the guitar: energy in the highs, loudness and dissonance.
+- I. Czedik-Eysenberg, D. Knauf and C. Reuter, "'Hardness' as a semantic audio descriptor for music using automatic
+  feature extraction", INFORMATIK 2017, Lecture Notes in Informatics, pages 101 to 110,
+  https://doi.org/10.18420/in2017_06 . By its abstract: 40 listeners rated 62 excerpts, and a regression on measured
+  features agreed with their ratings at r = 0.86.
+- J.-P. Herbst and M. Mynett, "What is 'Heavy' in Metal? A Netnographic Analysis of Online Forums for Metal Musicians
+  and Producers", Popular Music and Society 45 (5), 2022, pages 633 to 653,
+  https://doi.org/10.1080/03007766.2022.2114155 . How musicians and producers use the word.
+
 ## Models and tools
 
 - P. Alonso-Jiménez, X. Serra and D. Bogdanov, "Music Representation Learning Based on Editorial Metadata from
@@ -83,3 +100,11 @@ December 2026). What it says about the sound:
 
 For Judgement and Victory the label is my own reading of the band's history. For Cold Lake the article and the measure agree
 with each other and not with the album's reputation.
+
+## Sentences quoted in the science of heaviness
+
+The page "What makes metal heavy?" quotes 107 sentences from the English Wikipedia, each with a link to the article it
+comes from, in the copy of the articles that the project read in December 2026. Text of Wikipedia is licensed CC BY-SA
+4.0. A quotation is at most 250 characters long and is cut at whole words, with a mark where it is cut. What each
+sentence was taken to say (heavier, softer, the heaviest) is my reading, and the table of all 111 readings is in the
+repository beside the code.
