@@ -43,7 +43,7 @@ about 550 earlier candidates each):
 
 ## Further analyses
 
-Nine more results from the same measurements, each with its own page on the site and its method in
+Ten more results from the same measurements, each with its own page on the site and its method in
 [`docs/11-further-analyses.md`](docs/11-further-analyses.md):
 
 - **What would your dream band sound like?** Pick a singer, and a band for the guitars, the bass, the drums and the
@@ -79,6 +79,15 @@ Nine more results from the same measurements, each with its own page on the site
   20 well-known pairs written down beforehand. Weights taught from the judgments do worse on bands not seen (64). The
   sum works inside a band and fails between styles: it calls doom light. The page is a laboratory where a visitor sets
   the six and sees how many judgments the setting gets right.
+- **Is there a formula behind a running order?** 4,064 studio albums, song by song in their order, each song set against
+  the other songs of its own album. An album is hardest in its first two songs and softest at its last, and the longest
+  song is the last in one album of four. On albums up to 1989 the first song of the second half is harder than the song
+  before it (+0.24, between +0.15 and +0.33): the second side of a record beginning. From 1990 to 2009 that step is
+  gone. Which of the first two songs is the harder one depends on the style, and what looks like a change over the
+  years is mostly the mix of styles; the same bands did not change. A model that has learned these habits names the
+  last song of an album by a band it has not heard in 25 of 100 albums and the first in 17, where a blind pick gets 10.
+  Of the order in between it knows almost nothing. The page draws any album as bars along its playing time, in its own
+  order and in the model's.
 - **How the sound changed.** Across 5,029 studio releases, the typical release of the 2000s is about 5 dB louder than
   one of the 1970s; high singing tripled in the 1980s; clean singing fell from 76 % to 52 % by the 1990s; lead guitar
   dipped in the 1990s and came back.

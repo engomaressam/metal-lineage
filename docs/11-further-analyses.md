@@ -1,6 +1,6 @@
 # 11. Further analyses
 
-Nine analyses added after the main run. They use the measurements and the public knowledge that were already
+Ten analyses added after the main run. They use the measurements and the public knowledge that were already
 collected; no recording was analysed again. Each was designed around the two traps the main run fell into (a number
 that grows with the size of a catalogue or of an era, and a cue that only says who is famous), and each was read
 critically before it was published. What did not hold up is said here.
@@ -747,6 +747,157 @@ seems to.
   2015; the measures do not.
 - An album is heard through two windows of thirty seconds in each of its songs, and its instruments through three
   separated songs at most.
+
+## The anatomy of an album
+
+**The question.** Is there a formula behind a running order? Where do the hard, the soft, the short and the long songs
+of an album stand, did the two sides of a vinyl record leave a mark, and can a model put the shuffled songs of an album
+back in their order?
+
+**The albums.** 4,064 studio albums of 966 bands, 40,596 songs. An album counts when it is a studio album that
+MusicBrainz knows, on one disc, with its songs numbered from 1 without a gap, every song measured, and 6 to 16 songs;
+the middle album has 10. Songs at the end that are marked as bonus tracks, live or demo recordings are cut off first.
+The orders are those of the copies in the collection.
+
+**How hard a song is.** A song is set against the other songs of its own album. In each of four measures (notes a
+second, loudness, brightness, and how evenly the spectrum is filled) its distance from the album's average is taken in
+units of the usual distance of that album's songs, and the four are averaged. So nothing here says how hard an album
+is; only its shape counts. In the middle case the hardest song of an album stands at +0.98 and the softest at −1.34.
+The four measures were chosen by the meaning of the word, before any order was looked at, and nothing was taught. The
+ranges say where 95 of 100 values lie when the bands are drawn again. A blind pick names the song at one place in 10.4
+of 100 albums.
+
+**The shape.**
+
+| Place | Against the album | Minutes, middle value |
+|---|---|---|
+| First song | +0.03 (−0.01 to +0.06) | 4.39 |
+| First song, albums with an intro left aside | +0.14 (+0.12 to +0.17) | |
+| Second song | +0.20 (+0.18 to +0.22) | 4.42 |
+| Songs in between | +0.01 (+0.01 to +0.02) | 4.47 |
+| Song before the last | −0.06 (−0.08 to −0.03) | 4.57 |
+| Last song | −0.27 (−0.30 to −0.24) | 4.89 |
+
+The second song is the hardest place of an album and the last the softest. The first looks average, and is not: 268
+albums, one in fifteen, open with a song under two minutes, an intro, and an intro is by far the softest thing on its
+album (−1.62; the song after it stands at +0.43). On the other 3,796 albums the first song stands at +0.14 and the
+second at +0.19. The second is the harder by 0.05 (0.01 to 0.08).
+
+**Where the extreme songs stand**, of 100 albums:
+
+| Of an album | Is its first | Is its second | Is its last |
+|---|---|---|---|
+| The longest song | 8.5 (7.6 to 9.5) | 5.2 (4.5 to 5.9) | 24.7 (23.1 to 26.4) |
+| The shortest song | 16.5 (15.1 to 18.0) | 9.3 (8.4 to 10.2) | 10.7 (9.7 to 11.7) |
+| The softest song | 11.4 (10.0 to 12.8) | 4.6 (4.0 to 5.3) | 19.3 (17.9 to 20.8) |
+| The hardest song | 13.2 (12.1 to 14.3) | 13.0 (12.0 to 14.0) | 7.7 (6.9 to 8.6) |
+
+The longest song is the last in one album of four and almost never the second. The last song is also the softest of
+its album twice as often as luck would have it, and seldom the hardest. The shortest song is the first in 16.5 of 100:
+the intros.
+
+**Two sides.** A vinyl record is turned over, and its second side begins with a song chosen for that. Which song stood
+on which side is not in the data, so the second half of the songs stands in for the second side: on albums with an
+even number of songs, the first song of the second half is set against the song before it. As a control the same step
+is taken one place earlier and one place later.
+
+| Years | Albums with an even number of songs | Step into the second half | One place earlier | One place later | Heavy metal alone |
+|---|---|---|---|---|---|
+| To 1979 | 137 | +0.27 (+0.06 to +0.48) | −0.12 (−0.36 to +0.10) | −0.25 (−0.44 to −0.07) | +0.53 (+0.22 to +0.87), 52 albums |
+| 1980s | 429 | +0.24 (+0.14 to +0.34) | −0.05 (−0.15 to +0.06) | −0.06 (−0.15 to +0.04) | +0.24 (+0.12 to +0.35), 305 albums |
+| 1990s | 429 | +0.06 (−0.05 to +0.17) | −0.06 (−0.16 to +0.04) | +0.03 (−0.07 to +0.13) | +0.08 (−0.07 to +0.22), 197 albums |
+| 2000s | 490 | +0.03 (−0.07 to +0.12) | −0.08 (−0.17 to +0.01) | +0.02 (−0.07 to +0.11) | +0.09 (−0.04 to +0.22), 201 albums |
+| Since 2010 | 745 | +0.10 (+0.02 to +0.17) | −0.09 (−0.17 to −0.01) | −0.04 (−0.11 to +0.04) | +0.09 (−0.02 to +0.20), 329 albums |
+
+On albums up to 1989 the step is +0.24 (+0.15 to +0.33; 566 albums), on albums from 1990 to 2009 it is +0.04 (−0.03 to
++0.11; 919 albums). The fall is 0.21 (0.10 to 0.32). The places beside it show no such step in the 1980s. Heavy metal
+alone, the one style with enough albums in every span, shows the same fall, so newer styles are not the reason. What
+is not shown is that bands changed their habit: for the 140 bands with such albums in both spans the step is +0.16
+before and +0.11 after, a fall of 0.05 with a range from a fall of 0.24 to a rise of 0.14. Newer bands may simply have
+had another habit. Since 2010 a small step is back (+0.10, +0.02 to +0.17); no reason is offered for it.
+
+**The first two songs.** Which of the two is the harder one, on albums that do not open with an intro, and how often an
+album does:
+
+| Style | Albums | First song | Second song | First minus second | Open with an intro, of 100 | Last song | Longest song is last, of 100 | Last song and the others, minutes |
+|---|---|---|---|---|---|---|---|---|
+| Rock | 128 | +0.27 | −0.04 | +0.31 (+0.12 to +0.49) | 1.6 | −0.06 (−0.22 to +0.12) | 25.0 | 4.39 and 3.91 |
+| Proto-metal and hard rock | 75 | +0.26 | +0.07 | +0.18 (+0.01 to +0.34) | 1.3 | −0.22 (−0.37 to −0.06) | 17.3 | 4.92 and 4.47 |
+| Heavy metal | 1,961 | +0.20 | +0.18 | +0.01 (−0.03 to +0.06) | 6.4 | −0.28 (−0.33 to −0.24) | 23.8 | 4.73 and 4.34 |
+| Doom | 385 | +0.16 | +0.16 | 0.00 (−0.11 to +0.11) | 5.7 | −0.30 (−0.39 to −0.21) | 32.5 | 6.60 and 5.41 |
+| Progressive | 202 | +0.16 | +0.21 | −0.05 (−0.20 to +0.10) | 5.9 | −0.27 (−0.41 to −0.14) | 27.7 | 5.71 and 5.02 |
+| Thrash and speed | 398 | +0.12 | +0.19 | −0.07 (−0.17 to +0.03) | 4.0 | −0.09 (−0.17 to −0.02) | 21.6 | 4.63 and 4.39 |
+| Death | 164 | +0.01 | +0.13 | −0.12 (−0.34 to +0.10) | 9.1 | −0.35 (−0.51 to −0.17) | 22.6 | 4.49 and 4.25 |
+| Power | 432 | +0.03 | +0.29 | −0.26 (−0.38 to −0.15) | 11.3 | −0.29 (−0.38 to −0.20) | 26.6 | 5.15 and 4.67 |
+| Black, folk, Viking | 258 | −0.07 | +0.23 | −0.30 (−0.47 to −0.15) | 8.9 | −0.36 (−0.45 to −0.27) | 22.9 | 5.03 and 4.76 |
+| Other | 61 | −0.13 | +0.35 | −0.48 (−0.73 to −0.24) | 4.9 | −0.34 (−0.61 to −0.09) | 23.0 | 4.83 and 4.50 |
+
+| Years | Albums | First song | Second song | First minus second | Open with an intro, of 100 | Last song longer than the others by, seconds |
+|---|---|---|---|---|---|---|
+| To 1979 | 241 | +0.22 | +0.03 | +0.19 (+0.08 to +0.29) | 1.2 | 36 |
+| 1980s | 830 | +0.22 | +0.17 | +0.05 (−0.01 to +0.11) | 3.3 | 25 |
+| 1990s | 774 | +0.10 | +0.22 | −0.12 (−0.20 to −0.04) | 7.6 | 13 |
+| 2000s | 882 | +0.10 | +0.20 | −0.10 (−0.17 to −0.02) | 8.6 | 25 |
+| Since 2010 | 1,337 | +0.13 | +0.20 | −0.08 (−0.14 to −0.02) | 7.7 | 35 |
+
+In rock and in proto-metal and hard rock the first song is the harder one. In power metal and in black, folk and
+Viking metal it is the second, and these are also the styles of intros. In heavy metal, doom, thrash, progressive and
+death metal no difference can be measured. Before 1980 the first song leads the second by 0.19; since 1990 it trails by
+0.09. That looks like a change of habit and mostly is not one. With every album given the mean of its style, the mix of
+styles alone makes a lead of 0.14 before 1980 and a deficit of 0.07 since 1990: about three quarters of the
+difference. And for the 269 bands with albums on both sides of 1990 the lead moved by +0.03 (−0.07 to +0.13).
+
+Nearly every style ends softly. Thrash ends only a little softer than it runs, and for rock no softer end can be
+measured. Doom keeps the long last song most: it is the longest of the album in a third of the albums.
+
+**Can a model order an album?** A model learns, from four fifths of the bands, three things about a song from how it
+stands inside its album: whether it is the first, whether it is the last, and where among the others it stands. It
+knows seven measures of a song against its album (the four above, tempo, the peaks above the mean level and the
+length), the figure of hardness, whether the song is the album's hardest, softest, longest or shortest, and whether it
+is shorter than two minutes. All of it is given a second time for albums up to 1989, so that the years of the record
+can have habits of their own. For an album of a band it has not seen, it takes the pair of songs it likes best as
+first and last, and orders the others by the place it expects.
+
+| Years | Albums | Names the first song, of 100 | Names the last song, of 100 | Agreement of the order |
+|---|---|---|---|---|
+| To 1979 | 241 | 13.7 | 22.8 | 0.09 |
+| 1980s | 830 | 17.2 | 23.6 | 0.12 |
+| 1990s | 774 | 15.0 | 22.5 | 0.13 |
+| 2000s | 882 | 18.6 | 26.1 | 0.17 |
+| Since 2010 | 1,337 | 17.8 | 28.3 | 0.17 |
+| All | 4,064 | 17.1 (15.8 to 18.5) | 25.4 (23.8 to 27.1) | 0.15 (0.14 to 0.16) |
+
+It names the last song in 25.4 of 100 albums and the first in 17.1, both in 4.4; a blind pick names one in 10.4. Its
+order agrees with the album's with a rank correlation of 0.15, and it puts 34.1 of 100 songs within one place of where
+they stand, where shuffling puts 28.7. The end of an album can be heard in its songs, the beginning a little, and the
+order in between hardly at all. By style, the last song of a doom album is found most often (31.9 of 100) and the order
+of a thrash album least (0.07).
+
+**Albums many know.** Among the 770 albums of eight songs or more that at least 500 people have played on ListenBrainz
+(bands filed under rock or under no metal style left aside), the model's order comes closest to Voivod, War and Pain
+(+0.87), Ulver, Liminal Animals (+0.82), Powerwolf, Return in Bloodred (+0.82), Korpiklaani, Ukon wacka (+0.81),
+Coroner, Mental Vortex (+0.79) and Deep Purple, Come Taste the Band (+0.78). It runs most against AC/DC, Flick of the
+Switch (−0.82), Electric Wizard, Time to Die (−0.78), Saxon, Destiny (−0.77), Destruction, Eternal Devastation (−0.76),
+Iron Maiden, Iron Maiden (−0.74) and Enslaved, Utgard (−0.70). The page shows twelve of each. The second list is no
+list of faults: those albums are put together differently.
+
+**The page.** The page is an album sequencer. It draws one album as bars along its playing time, each as wide as the
+song is long and as high as it is hard against the others, in the order of the album or in the order the model gives
+its shuffled songs, for every album of every band.
+
+**What to keep in mind.**
+
+- The orders are those of the copies in the collection. A later edition can add songs at the end or change the order.
+  Songs at the end that are marked as bonus tracks, live or demo recordings were cut off; others cannot be told from
+  the album's own.
+- An intro is taken to be a first song under two minutes. A longer intro is not recognised, and a short first song that
+  is no intro is taken for one.
+- A song is heard through two windows of thirty seconds, so a short intro is heard whole and a long song is sampled.
+- The second half of the songs stands in for the second side of a record.
+- A difference between spans of years is first of all a difference between other bands and other styles. Where a
+  change is claimed here, it was looked for inside heavy metal alone and inside the same bands, and the text says where
+  it could not be shown.
+- Five spans of years, ten styles and several places make many comparisons. A single row near its limit proves little.
 
 ## Private part
 
