@@ -43,7 +43,7 @@ about 550 earlier candidates each):
 
 ## Further analyses
 
-Seven more results from the same measurements, each with its own page on the site and its method in
+Eight more results from the same measurements, each with its own page on the site and its method in
 [`docs/11-further-analyses.md`](docs/11-further-analyses.md):
 
 - **What would your dream band sound like?** Pick a singer, and a band for the guitars, the bass, the drums and the
@@ -65,6 +65,13 @@ Seven more results from the same measurements, each with its own page on the sit
   the separated recordings singing falls from 60 % of the first window to 36 % of the second and lead guitar rises from
   22 % to 30 %; the lead guitar dipped in the 1990s and came back. Tested against changes known from the separated
   instruments (right in 79 of 100 pairs) and on 40 well-known songs written down beforehand, misses included.
+- **When a band changes its sound, do listeners follow?** Every studio album is described by the mix of styles a model
+  hears in it and set against the band's first two albums, for 4,380 albums by 627 bands. Inside a band, an album that
+  stands further from the early sound has no fewer listeners today (+2 % for 20 points of 100, between 4 % fewer and 9 %
+  more). What decides is the album's place in the catalogue: the first three have a quarter to a third more listeners
+  than the band's average album. A large step from the album before goes with about 6 % fewer. Tested against the styles
+  that people give the albums (right in 66 of 100 pairs) and on 18 well-known albums written down beforehand, misses
+  included.
 - **How the sound changed.** Across 5,029 studio releases, the typical release of the 2000s is about 5 dB louder than
   one of the 1970s; high singing tripled in the 1980s; clean singing fell from 76 % to 52 % by the 1990s; lead guitar
   dipped in the 1990s and came back.

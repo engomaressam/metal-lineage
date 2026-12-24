@@ -32,8 +32,10 @@
 - Wikipedia, English edition: band and genre articles. Text is CC BY-SA 4.0; every documented influence keeps the URL
   of the article it came from.
 - Cover Art Archive: https://coverartarchive.org , for album covers by MusicBrainz release group.
-- ListenBrainz: https://listenbrainz.org . Similar artists, and how many people have played an album (read on 23 December
-  2026). CC0.
+- ListenBrainz: https://listenbrainz.org . Similar artists, and how many people have played an album (read on 23 and 24
+  December 2026). CC0.
+- Discogs data dumps: https://www.discogs.com/data/ . Line-ups, name variants, and the styles that its users give a
+  release. CC0.
 
 ## Lists of the greatest metal albums
 
@@ -49,3 +51,35 @@ Compared with the essential collection in [document 11](11-further-analyses.md).
 What [document 11](11-further-analyses.md) says about the form of three songs follows the English Wikipedia, read on
 24 December 2026: "Bohemian Rhapsody" (a ballad, a guitar solo, then the opera section from 3:03) and "Welcome Home
 (Sanitarium)" (clean verses and a heavy finale, a pattern that the article says Metallica set with "Fade to Black").
+
+## Albums named in the risk penalty
+
+For the test with well-known albums in [document 11](11-further-analyses.md), twenty albums were written down beforehand
+as "said to leave the band's sound" or "said to stay". Afterwards the English Wikipedia article of each album was read (24
+December 2026). What it says about the sound:
+
+| Album | Written down as | The article |
+|---|---|---|
+| Metallica, Load | leaves | "strayed away from their thrash metal roots in favor of a hard rock sound" |
+| Metallica, St. Anger | leaves | "departed from Metallica's signature style" |
+| Megadeth, Risk | leaves | "the great deviation from the band's traditional sound" |
+| Judas Priest, Turbo | leaves | "the band's change to a commercial glam metal sound", with synthesisers for the first time |
+| Black Sabbath, Seventh Star | leaves | "a drastic, and intentional, departure from the trademark Sabbath sound"; planned as a solo album of Tony Iommi |
+| Queensrÿche, Hear in the Now Frontier | leaves | "Many listeners criticized the band's shift to a more mainstream sound" |
+| Paradise Lost, Host | leaves | "moving further away from their previous metal sound", towards synth-pop (not in the data set) |
+| Sepultura, Roots | leaves | Brazilian percussion, and riffs that draw on the nu metal of the time |
+| Bathory, Hammerheart | leaves | continues the "transition away from black metal to what became recognized as Viking metal" |
+| Ulver, Perdition City | leaves | "elements of trip hop, jazz, ambient music, spoken word and electronica" |
+| Darkthrone, A Blaze in the Northern Sky | leaves | "Darkthrone's abrupt transition from death metal to black metal" (not in the data set) |
+| Slayer, Diabolus in Musica | leaves | "described as Slayer's most experimental" |
+| Helloween, Chameleon | leaves | "their most musically adventurous release" |
+| Kreator, Endorama | leaves | "The gothic metal influences were the most prominent on this release" |
+| Iron Maiden, The X Factor | leaves | "a darker tone than the band's first nine releases"; a new singer |
+| Celtic Frost, Cold Lake | leaves | marketed as glam metal, but "the album has more of a traditional heavy metal sound" |
+| Anathema, Judgement | leaves | the article says nothing about the sound; the band's article describes a turn to atmospheric sounds and clean vocals from 1996 on |
+| Motörhead, 1916 | stays | a review quoted there: "the band's sound hadn't changed much"; two songs are called stylistic departures |
+| AC/DC, Black Ice | stays | reviews praised "its resemblance to the classic AC/DC sound" |
+| Running Wild, Victory | stays | the article says nothing about the sound |
+
+For Judgement and Victory the label is my own reading of the band's history. For Cold Lake the article and the measure agree
+with each other and not with the album's reputation.

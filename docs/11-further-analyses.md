@@ -1,6 +1,6 @@
 # 11. Further analyses
 
-Seven analyses added after the main run. They use the measurements and the public knowledge that were already
+Eight analyses added after the main run. They use the measurements and the public knowledge that were already
 collected; no recording was analysed again. Each was designed around the two traps the main run fell into (a number
 that grows with the size of a catalogue or of an era, and a cue that only says who is famous), and each was read
 critically before it was published. What did not hold up is said here.
@@ -484,6 +484,130 @@ the same test gives 0.34 and 0.27: too little to say much about one band, so the
   depend on that choice.
 - Recordings are measured as they are held, some of them remasters. A remaster treats both windows alike, so it matters
   less here than for the trends over the years.
+
+## The risk penalty
+
+**The question.** When a band leaves the sound of its first albums, do its listeners follow? Fans say no, and name the
+albums: Turbo, Cold Lake, Load, Risk. Here it is measured for 4,873 studio albums by 978 bands. 627 bands have three
+studio albums or more, 4,380 albums together, and those are shown on the page.
+
+**The measure.** An audio model (the classifier of 400 styles of Discogs, [document 3](03-full-mix-analysis.md)) names the styles it
+hears in every song. Of a song the six strongest are kept, and an album is the mean of its songs: a mix such as "Hard
+Rock 28, Heavy Metal 19, Arena Rock 17". A band's *early sound* is the mean of its first two studio albums. From the
+third album on, the *distance* of an album is the Hellinger distance between its mix and the early one: 0 for the same
+mix, 100 for nothing in common. The *step* is the same distance from the album before. 3,126 albums have a distance.
+
+Two figures give the scale. Two albums by different bands of the same style stand 67 points apart (the middle value).
+When the songs of one album are split into two halves, the halves stand 33 apart, so a third of the scale is the noise
+of measuring an album through ten songs. The middle later album stands 50 from its band's early sound, and 44 from the
+album before it.
+
+**Is it a measure of a change of sound?** Three tests.
+
+- *Two halves of every album.* The distance was computed twice, each time from one half of the songs of every album.
+  The two agree with a correlation of 0.82.
+- *The styles people give.* The users of Discogs put an album under styles of their own choosing. Of 1,898 later albums
+  whose styles all appear on the band's first two albums, and 149 of whose styles none does, the measure gives the
+  second kind the larger distance in 66 of 100 pairs (50 would be luck). The styles that the people give an album get 27 %
+  of the mix the model hears in it, against 15 % of the mix of another album drawn by chance. It is a coarse
+  measure, and it hears the same change that people name.
+- *Albums many know.* 20 albums were written down before the result of any album was looked at: 17 that are said to
+  leave their band's sound and 3 that are said to stay. 18 are in the data set (Host by Paradise Lost and A Blaze in the
+  Northern Sky by Darkthrone are not), and all of them are shown. Their places among all later albums, from the furthest
+  (100) to the nearest (0); said to leave: Perdition City 99, Turbo 98, St. Anger 94, Seventh Star 94, Roots 93,
+  Hammerheart 91, Risk 85, Load 78, Hear in the Now Frontier 75, Endorama 72, Judgement 59, The X Factor 50, Cold Lake
+  41, Diabolus in Musica 41, Chameleon 39; said to stay: 1916 48, Black Ice 43, Victory 10. Eleven of the fifteen stand
+  above the middle and nine in the top quarter; the three that stay are all below the middle. Cold Lake, Diabolus in
+  Musica and Chameleon are misses. What the Wikipedia article of each album says about its sound is listed in
+  [document 10](10-references.md); for Cold Lake it says that the album was sold as glam metal and sounds more like
+  traditional heavy metal, which is what the model hears as well.
+
+**What is usual for an album.** Listeners are the people who have played an album on ListenBrainz, read on 23 and 24
+December 2026. They cannot be compared between bands, and inside a band not without care, because an early album has had
+more years to be found and stands first wherever the band is introduced. So an album is compared with what is usual:
+from the logarithm of its listeners the band's own mean is taken out, then the mean of all albums at the same place in
+a catalogue (first to ninth, tenth and later), then the mean of all albums of the same years of release, in turn until
+nothing moves. This is done for the 382 bands with four studio albums or more whose middle album has 20 listeners or
+more: 3,287 albums.
+
+| Place in the catalogue | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 and later |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Listeners against the band's average album | +32 % | +34 % | +25 % | +7 % | -6 % | -4 % | -20 % | -12 % | -14 % | -28 % |
+
+The place decides far more than the sound. With place and years taken out, the albums of one band still spread by a
+factor of 1.95 up or down (one standard deviation).
+
+**The result: no penalty.** For 2,523 later albums, what is left of the listeners was set against the distance from the
+early sound. Because every band drifts with the years (below), the distance is counted against the mean of the albums as
+many years after the band's first one. An album that stands 20 points further than the band's other albums has 2.2 %
+more listeners (between 4.3 % fewer and 8.8 % more when the bands are drawn again); the correlation is 0.02.
+
+| Fifth of the albums, by the distance from the early sound | 38 | 46 | 51 | 56 | 64 |
+|---|---|---|---|---|---|
+| Listeners against the usual | -2 % | -5 % | 0 % | +4 % | +3 % |
+| Where 95 of 100 values lie | -7 to +3 | -10 to 0 | -5 to +5 | -1 to +9 | -2 to +8 |
+
+Asked in other ways, the answer is the same: with plays instead of listeners +5.2 % for 20 points, for the 154 bands whose
+middle album has 200 listeners or more +0.4 %, and without counting against the years since the first album +0.2 %.
+
+**The step from the album before.** For 2,905 albums the same was done with the step. 20 points more go with 5.6 %
+fewer listeners (between 10.5 % and 1.0 % fewer). With the distance from the early sound counted beside it, the figure is
+the same and the range reaches zero (11.1 % to 0.0 % fewer). The correlation is -0.05: a sudden turn costs a little, and
+explains almost nothing of how many people play an album.
+
+| Fifth of the albums, by the step from the album before | 31 | 38 | 43 | 49 | 61 |
+|---|---|---|---|---|---|
+| Listeners against the usual | +3 % | +5 % | +1 % | -3 % | -5 % |
+| Where 95 of 100 values lie | -2 to +9 | 0 to +9 | -4 to +5 | -8 to +2 | -9 to -1 |
+
+**Bands drift.** The middle distance from the early sound, by the years since the band's first album:
+
+| Years since the first album | 0 to 4 | 5 to 7 | 8 to 10 | 11 to 15 | 16 to 20 | 21 to 30 | 31 and more |
+|---|---|---|---|---|---|---|---|
+| Albums | 459 | 497 | 341 | 465 | 391 | 566 | 407 |
+| Distance | 39 | 43 | 47 | 49 | 54 | 56 | 61 |
+
+After thirty years a band stands nearly as far from its own beginning (61) as two bands of one style stand from each
+other (67). Part of this is the recording and not the writing: the model takes a modern production for a modern style.
+
+**With the times or against them.** For every later album the move of its band (from the early sound to the album) was
+compared with the move of its style over the same years: the mean mix of the albums of the style within two years of
+the album, against the same around the band's first albums, in both cases from other bands only (eight albums or more).
+The cosine between the two moves is above 0.2 for 70 of 100 albums ("with its style") and below -0.2 for 4 of 100
+("against it"); 2,434 albums could be compared. 44 of 100 albums are closer to the sound of their style at the time than
+the band's early sound is. Listeners do not tell the two kinds apart: among the albums that moved with their style a
+distance 20 points longer goes with 2.8 % more listeners (-5.1 to +10.8), among the rest with 1.4 % fewer (-16.5 to
++12.7).
+
+The step from the album before, for albums that came at most three years after it, by the years of release:
+
+| Years of release | to 1979 | 1980-84 | 1985-89 | 1990-94 | 1995-99 | 2000-04 | 2005-09 | 2010-14 | 2015-19 | 2020 on |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Albums | 109 | 170 | 402 | 319 | 309 | 310 | 328 | 357 | 243 | 202 |
+| Step | 47 | 41 | 34 | 40 | 43 | 42 | 44 | 44 | 44 | 44 |
+
+Bands changed least from one album to the next in the late 1980s. The steps of the mid-1990s (43) are larger than those
+of the late 1980s and no larger than those of the years since.
+
+**Far and still heard.** Of the fifth of the albums that stands furthest from its band's early sound (64 points or
+more; bands whose middle album has 300 listeners or more), the page lists the twelve with the most listeners against
+the usual and the twelve with the fewest. Crazy World by Scorpions has 8.0 times the usual, Roots by Sepultura 5.0, Love
+at First Sting 4.2; at the other end stand Ave Maria – En plein air by Tarja Turunen (0.07), Acoustic Adventures, Vol. 1
+by Sonata Arctica (0.12), and Seventh Star (0.48) and Born Again (0.49) by Black Sabbath. Several of the albums at the
+low end are special projects, an album of sacred songs or an acoustic one, that MusicBrainz lists as studio albums.
+
+**What to keep in mind.**
+
+- Listeners are those of today on one open service, a small and uneven sample. They say nothing about what an album
+  sold when it was new, and a band's listeners of today are not the ones it had then: those who left and those who came
+  cannot be told apart.
+- A band may change its sound because its audience was already leaving. Nothing here says what causes what.
+- The measure is coarse (66 of 100 against the styles people give, a third of the scale is noise), and noise in a
+  measure pulls every slope towards zero. A small penalty could hide in it. A large one could not: the fifth of the
+  albums that moved furthest has no fewer listeners than the fifth that moved least.
+- The early sound is the first two studio albums in the collection. For 602 of the 627 bands they include the band's
+  real first album by MusicBrainz.
+- Only studio albums of the eight styles count, as in the essential collection, with three songs or more measured.
 
 ## Private part
 
