@@ -1,6 +1,6 @@
 # 11. Further analyses
 
-Six analyses added after the main run. They use the measurements and the public knowledge that were already
+Seven analyses added after the main run. They use the measurements and the public knowledge that were already
 collected; no recording was analysed again. Each was designed around the two traps the main run fell into (a number
 that grows with the size of a catalogue or of an era, and a cue that only says who is famous), and each was read
 critically before it was published. What did not hold up is said here.
@@ -374,6 +374,116 @@ changes, because others are close behind it: the second by about one point at mo
 - "Metal" is the data set. Bands that belong in any such list are missing from it, among them Death, Morbid Angel, Opeth and
   Pantera, and nu metal, metalcore and grindcore hardly appear.
 - How well known an album is comes from one service, read on 23 December 2026. Its users are not a cross-section of all listeners.
+
+## The two halves of a song
+
+**The question.** How much does a song change on its way? Every track is measured in two windows of 30 seconds, one near
+30 % of its length, where the first verse usually sits, and one near 65 %, where bridges and solos usually sit. Everywhere
+else in this project the two are averaged. Here they are compared, for 58,244 songs by 1,304 bands: studio recordings of two
+minutes or more. Live recordings, demos and other versions of a song are left out.
+
+**The measure.** The two windows are compared in the 51 descriptors of the timbre of the full recording: how the energy
+is spread over the frequency bands, the centre, width and roll-off of the spectrum, its flatness, contrast and flux, and
+the cepstral coefficients with their spread. Each descriptor is put on the scale of its usual spread over all windows, no
+single one counts for more than four spreads, and the distance is the root mean square of the differences. The
+descriptors of rhythm, harmony and production were tried as well. In the second test below they did worse, alone (0.63
+to 0.65) and together with the timbre (0.71 to 0.74), against 0.79 for the timbre alone.
+
+**Long songs travel further.** The windows of a long song lie further apart in time, and they differ more. The distance
+is given here as a share of the way to another song: the middle distance between a window of one song and a window of
+another song of the same release.
+
+| Length in minutes | Songs | Seconds between the windows | Of the way to another song |
+|---|---|---|---|
+| 2 to 3 | 4,302 | 56 | 66 % |
+| 3 to 4 | 15,115 | 76 | 70 % |
+| 4 to 5 | 18,726 | 94 | 76 % |
+| 5 to 6 | 10,687 | 113 | 82 % |
+| 6 to 8 | 6,806 | 139 | 91 % |
+| 8 to 10 | 1,597 | 183 | 99 % |
+| 10 and more | 1,011 | 247 | 116 % |
+
+From about eight minutes on, the two windows of a song are as far apart as two different songs of its album. So a song is
+never compared with all songs. It is placed among the twentieth of the songs whose windows are as far apart as its own:
+0 for the least change, 100 for the most. A band's place is the mean of its songs, and 50 is the middle.
+
+**Is it a measure of change?** Three tests.
+
+- *A song against its neighbours.* In 80 of 100 songs (80 to 81 when the bands are drawn again) the second window is closer to the first window of
+  its own song than to the first window of another song of the same release.
+- *Known changes.* For the songs whose instruments were separated, the share of each window with singing and with lead
+  guitar is known (next paragraph). 1,283 songs in which both stay nearly the same, singing within 10 points and lead
+  guitar within 5, were set against 5,767 in which one changes much, singing by more than 40 points or lead guitar by
+  more than 30. Of a changed song and an unchanged one, the measure gives the changed one the larger distance in 79 of
+  100 cases (50 would be luck), in every style between 71 (doom) and 83 (thrash and speed).
+- *Songs many know.* 45 songs were written down before the result of any song was looked at; 40 of them are in the data set.
+  Their places, from the most change: Bohemian Rhapsody 96, Gutter Ballet 95, Victim of Changes 94, War Pigs 90, Black
+  Sabbath 89, Beyond The Realms of Death 88, Solitude 87, Black Metal 85, One 80, Orion (Instrumental) 78, Stairway To
+  Heaven 77, Thunderstruck 76, Holy Diver 72, Halloween 67, Raining Blood 64, Hangar 18 53, The Trooper 50, Highway Star 50,
+  Battle Hymn 47, Master of Puppets 46, Painkiller 43, Ace of Spades 37, One Rode To Asa Bay 37, Heaven And Hell 36, Rime of
+  The Ancient Mariner 31, Angel of Death 29, 2112 28, Keeper of The Seven Keys 26, Satan's Fall 25, Holy Wars...The
+  Punishment Due 24, Pleasure To Kill 24, Paranoid 15, Fade To Black 14, Welcome Home (Sanitarium) 14, Forever My Queen 12,
+  Born Too Late 6, Hallowed Be Thy Name 5, Stargazer 5, Xanadu 2, Funeralopolis 2.
+  The first window of Bohemian Rhapsody falls
+  in the ballad and the second in the opera; the second window of Victim of Changes is 12 dB quieter than the first. Fade
+  to Black and Welcome Home (Sanitarium) are misses: both go from clean verses to a heavy finale, and both stand at 14. A
+  clean guitar and a distorted one, played by the same band at the same loudness, are close in timbre.
+
+**Singing and lead guitar.** For up to three songs of a release the instruments were separated ([document 4](04-instrument-separation.md)). The
+share of singing is the share of a window in which the separated voice is louder than 15 % of its loudest moments. The
+share of lead guitar is the share of a window in which more than 35 % of the energy of the part with the guitars lies at
+E4 or above and one pitch stands out. Keyboards are in the same part. *The voice leaves* means: it sang for 30 % of the
+first window or more and for less than 10 % of the second. *The lead guitar comes in* means: its share rises by 20
+points or more. A voice that seems to sing for 99 % of a window is nearly always an instrument that leaked into the
+separated voice (736 songs): those are left out of the figures for the voice, and 13,282 songs remain.
+
+**By style and by decade.** Every band counts once, with the mean of its songs, so a large catalogue weighs no more than a
+small one. The ranges say where 95 of 100 means lie when the bands are drawn again.
+
+| Style | Bands | Place (50 is the middle) | Singing, first to second window, % | Lead guitar, first to second, % | The voice leaves, in 100 songs | The lead guitar comes in, in 100 songs |
+|---|---|---|---|---|---|---|
+| Progressive | 48 | 59.2 (56.4 to 62.0) | 58 to 40 | 25 to 32 | 21 (16 to 27) | 24 (20 to 28) |
+| Power | 87 | 52.6 (50.7 to 54.4) | 67 to 37 | 21 to 32 | 27 (23 to 32) | 28 (24 to 32) |
+| Proto-metal and hard rock | 25 | 50.9 (47.0 to 55.2) | 50 to 36 | 32 to 36 | 16 (10 to 22) | 18 (11 to 25) |
+| Heavy metal | 634 | 50.0 (49.1 to 50.7) | 63 to 35 | 24 to 34 | 26 (24 to 28) | 24 (22 to 25) |
+| Black, folk, Viking | 53 | 49.8 (46.4 to 53.2) | 55 to 46 | 21 to 23 | 11 (8 to 14) | 14 (11 to 17) |
+| Doom | 111 | 49.1 (47.0 to 51.1) | 51 to 35 | 20 to 24 | 22 (20 to 25) | 17 (15 to 20) |
+| Thrash and speed | 114 | 47.0 (45.1 to 49.0) | 55 to 32 | 14 to 21 | 26 (22 to 30) | 15 (12 to 18) |
+| Death | 48 | 46.0 (42.7 to 49.4) | 51 to 35 | 14 to 17 | 18 (14 to 23) | 10 (7 to 14) |
+| **All eight** | 1,120 | 50.0 | 60 to 36 | 22 to 30 | 24 (23 to 26) | 21 (20 to 23) |
+
+| Decade of the record | Bands | Lead guitar in the second window, % | The same, heavy metal alone | Place |
+|---|---|---|---|---|
+| 1970s | 65 | 39 (36 to 43) | 42 (39 to 46) | 54.5 (51.4 to 57.6) |
+| 1980s | 574 | 34 (33 to 35) | 37 (36 to 38) | 49.6 (48.5 to 50.5) |
+| 1990s | 467 | 25 (23 to 26) | 29 (27 to 31) | 51.8 (50.8 to 52.9) |
+| 2000s | 521 | 27 (26 to 28) | 31 (29 to 32) | 50.2 (49.1 to 51.3) |
+| 2010s | 559 | 30 (29 to 32) | 33 (31 to 35) | 49.3 (48.3 to 50.3) |
+| 2020s | 362 | 31 (29 to 33) | 36 (33 to 38) | 46.6 (45.1 to 47.9) |
+
+The lead guitar's dip in the 1990s is there within heavy metal alone, so it is not only the arrival of styles that use it
+less. The place of the songs falls a little from the 1970s to the 2020s. That may be the writing, and it may be the
+mastering: a recording pressed to one loudness leaves less room for two windows to differ in timbre.
+
+Between the two windows the loudness itself hardly moves: in 67 of 100 songs it differs by less than 1 dB, and in
+8 of 100 by 3 dB or more.
+
+**A band's place.** Bands with ten songs or more are placed. Is the place a trait of the band? Its releases were put in
+order and every second one set aside: across 810 bands with six songs or more on each side the two halves agree with a
+correlation of 0.48 (0.45 when each band is compared with its own style only). That separates the ends, Motörhead or
+Electric Wizard from Pink Floyd or Queen, and does not rank neighbours. For "the voice leaves" and "the lead guitar comes in"
+the same test gives 0.34 and 0.27: too little to say much about one band, so the page shows them as plain counts.
+
+**What to keep in mind.**
+
+- Two windows are a sample. What happens outside them is not heard, and a song that is back where it began by two thirds
+  counts as unchanged.
+- The place rests on timbre alone. A new riff, key or tempo in the same timbre is missed.
+- The styles differ in how steady their descriptors are, not only in their songs: with the groups of descriptors that were
+  not chosen the order of the styles comes out differently. The comparison of styles by singing and lead guitar does not
+  depend on that choice.
+- Recordings are measured as they are held, some of them remasters. A remaster treats both windows alike, so it matters
+  less here than for the trends over the years.
 
 ## Private part
 

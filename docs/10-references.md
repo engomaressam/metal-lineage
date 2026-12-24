@@ -43,3 +43,9 @@ Compared with the essential collection in [document 11](11-further-analyses.md).
   https://www.rollingstone.com/music/music-lists/the-100-greatest-metal-albums-of-all-time-113614/
 - Consequence, "75 Best Metal Albums of All Time", 2025. https://consequence.net/list/best-metal-albums-of-all-time/
 - SPIN, "The 40 Greatest Metal Albums of All Time", 2002. https://www.spin.com/2019/10/best-metal-albums/
+
+## Songs named in the two halves of a song
+
+What [document 11](11-further-analyses.md) says about the form of three songs follows the English Wikipedia, read on
+24 December 2026: "Bohemian Rhapsody" (a ballad, a guitar solo, then the opera section from 3:03) and "Welcome Home
+(Sanitarium)" (clean verses and a heavy finale, a pattern that the article says Metallica set with "Fade to Black").

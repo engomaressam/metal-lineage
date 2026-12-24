@@ -43,7 +43,7 @@ about 550 earlier candidates each):
 
 ## Further analyses
 
-Six more results from the same measurements, each with its own page on the site and its method in
+Seven more results from the same measurements, each with its own page on the site and its method in
 [`docs/11-further-analyses.md`](docs/11-further-analyses.md):
 
 - **What would your dream band sound like?** Pick a singer, and a band for the guitars, the bass, the drums and the
@@ -59,6 +59,12 @@ Six more results from the same measurements, each with its own page on the site 
   from each of eight styles; a song counts when an album on the shelf sounds as close to it as the songs of one album do to
   each other. 25 chosen albums cover about half, 25 drawn at random 31 %, the 25 best known 15 %. The page builds the shelf,
   takes in the albums you own, and names the one that would add the most.
+- **Do the two halves of a song sound alike?** Every track is measured in two windows, near one third and near two thirds
+  of its length; here the two are compared, for 58,244 songs. In four songs of five they are closer to each other than to
+  another song of the same album, and from about eight minutes on a song is as far from itself as from its neighbours. In
+  the separated recordings singing falls from 60 % of the first window to 36 % of the second and lead guitar rises from
+  22 % to 30 %; the lead guitar dipped in the 1990s and came back. Tested against changes known from the separated
+  instruments (right in 79 of 100 pairs) and on 40 well-known songs written down beforehand, misses included.
 - **How the sound changed.** Across 5,029 studio releases, the typical release of the 2000s is about 5 dB louder than
   one of the 1970s; high singing tripled in the 1980s; clean singing fell from 76 % to 52 % by the 1990s; lead guitar
   dipped in the 1990s and came back.
