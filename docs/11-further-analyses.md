@@ -1,6 +1,6 @@
 # 11. Further analyses
 
-Eleven analyses added after the main run. They use the measurements and the public knowledge that were already
+Twelve analyses added after the main run. They use the measurements and the public knowledge that were already
 collected; no recording was analysed again. Each was designed around the two traps the main run fell into (a number
 that grows with the size of a catalogue or of an era, and a cue that only says who is famous), and each was read
 critically before it was published. What did not hold up is said here.
@@ -1027,6 +1027,126 @@ for 345 of them.
 - A year holds everything that changes with time: the people grow older, and so do the studio, the producer and the
   fashion. A new member often comes with a new producer, and the two cannot be told apart here.
 - The measure was taught to tell bands apart. What a band changes without becoming less itself, it does not see.
+
+
+## The genre DNA test
+
+**The question.** How much of each style lives inside a band? Not in someone's opinion, but by ear, and with a test of
+how far the ear can be trusted.
+
+**The albums.** 5,215 studio albums of 1,025 bands, each with three songs or more in the collection, 54,257 songs. An
+album is the mean of its songs, and a song the mean of its two windows, on the two embeddings of the whole recording.
+
+**The words.** What people call an album is the list of styles on its Discogs page: 1.69 on average, for 4,548 of the
+albums (913 bands). Fifteen styles are kept by name, each carried by 25 bands of the collection or more, with their
+close relatives; every other word is counted as "other". An album's words are shared out evenly: filed under Heavy
+Metal and Speed Metal, it is half one and half the other.
+
+**The model.** A softmax on the two embeddings gives every album a share-out over the sixteen, and is taught to come as
+close as it can to the people's. The bands are dealt into five parts, and the albums of one part are always heard by a
+model that was taught on the other four: no band is judged by a model that has seen it. The penalty was chosen among
+three on the bands left out. The loss is 1.342, against 2.165 for giving every album the same share-out without hearing
+it. A band's mix is the mean over its albums.
+
+**Is the strongest style right?** For 77.4 of 100 albums (75.4 to 79.4 when the bands are drawn again) the style the
+model hears most is one that people gave. Always saying heavy metal: 53.6 (50.1 to 57.2). One of the two strongest:
+91.6 (90.4 to 92.8).
+
+**Is a share a share?** Every album and every style, sorted by the share the model gives:
+
+| The model says, per cent | Cases | Model, on average | People, on average |
+|---|---:|---:|---:|
+| 0 to 2 | 47,083 | 0.7 | 0.4 |
+| 2 to 5 | 10,917 | 3.1 | 3.0 |
+| 5 to 10 | 5,119 | 7.1 | 7.9 |
+| 10 to 20 | 3,429 | 14.2 | 16.6 |
+| 20 to 30 | 1,601 | 24.5 | 27.5 |
+| 30 to 40 | 1,015 | 34.7 | 38.1 |
+| 40 to 50 | 834 | 45.0 | 46.9 |
+| 50 to 60 | 766 | 54.8 | 55.0 |
+| 60 to 70 | 736 | 65.0 | 63.5 |
+| 70 to 80 | 683 | 75.0 | 72.1 |
+| 80 to 100 | 585 | 86.4 | 80.5 |
+
+The two differ by 0.6 points on average. The model says a little too little between 10 and 50 per cent and a little too
+much from 60 on.
+
+**What can be heard.** For every style, the albums that people call so against those they do not. "Picked out" is the
+chance that the model hears more of the style in an album of the first kind than in one of the second: 0.5 is luck, 1
+is always. Then the share it hears where people say the word and where they do not, and the share of the style over all
+albums, by the people and by the model.
+
+| Style | Words counted | Albums | Bands | Picked out | Heard where people say it | Where they do not | People | Model |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Death metal | Death Metal, Melodic Death Metal, Technical Death Metal | 254 | 68 | 0.965 | 34.3 | 1.6 | 3.8 | 3.5 |
+| Black metal | Black Metal, Atmospheric Black Metal, Depressive Black Metal | 196 | 49 | 0.958 | 28.2 | 1.1 | 2.3 | 2.2 |
+| Doom metal | Doom Metal, Funeral Doom Metal | 412 | 129 | 0.957 | 39.4 | 2.6 | 6.1 | 5.9 |
+| Stoner rock | Stoner Rock | 96 | 32 | 0.953 | 10.3 | 0.8 | 1.0 | 1.0 |
+| Psychedelic rock | Psychedelic Rock, Acid Rock, Space Rock | 178 | 70 | 0.937 | 16.8 | 1.0 | 1.7 | 1.6 |
+| Thrash metal | Thrash, Crossover Thrash | 633 | 167 | 0.936 | 38.8 | 4.0 | 8.8 | 8.9 |
+| Folk metal | Folk Metal, Viking Metal | 167 | 38 | 0.936 | 19.9 | 1.5 | 2.3 | 2.1 |
+| Progressive rock | Prog Rock | 277 | 90 | 0.926 | 21.8 | 1.8 | 3.2 | 3.0 |
+| Symphonic metal | Symphonic Metal | 104 | 41 | 0.924 | 12.9 | 1.0 | 1.4 | 1.2 |
+| Blues rock | Blues Rock | 88 | 33 | 0.907 | 7.4 | 0.6 | 0.8 | 0.8 |
+| Heavy metal | Heavy Metal | 2,440 | 624 | 0.884 | 57.6 | 20.0 | 39.1 | 40.2 |
+| Hard rock | Hard Rock | 824 | 247 | 0.868 | 26.3 | 6.6 | 10.0 | 10.2 |
+| Power metal | Power Metal | 433 | 166 | 0.845 | 16.1 | 3.8 | 4.9 | 5.0 |
+| Speed metal | Speed Metal | 305 | 144 | 0.809 | 9.0 | 2.7 | 3.0 | 3.1 |
+| Progressive metal | Progressive Metal | 211 | 84 | 0.804 | 7.3 | 2.1 | 2.4 | 2.4 |
+
+**What is mixed up.** Albums that people file under one style and no other:
+
+| Called only | Albums | That style | Heavy metal | What else is heard most |
+|---|---:|---:|---:|---|
+| Heavy metal | 1,233 | 64.3 |  | hard rock 9.7, power metal 5.4 |
+| Doom metal | 169 | 52.9 | 19.7 | heavy metal 19.7, other styles 5.4 |
+| Thrash metal | 216 | 51.2 | 19.2 | heavy metal 19.2, speed metal 7.8 |
+| Black metal | 39 | 51.0 | 5.5 | other styles 14.8, folk metal 7.6 |
+| Death metal | 105 | 47.1 | 10.1 | thrash metal 13.8, heavy metal 10.1 |
+| Progressive rock | 59 | 40.8 | 7.5 | other styles 23.1, hard rock 10.0 |
+| Hard rock | 163 | 33.0 | 38.4 | heavy metal 38.4, other styles 10.7 |
+| Power metal | 57 | 25.0 | 44.4 | heavy metal 44.4, progressive metal 4.6 |
+| Folk metal | 51 | 23.1 | 22.9 | heavy metal 22.9, other styles 11.5 |
+| Symphonic metal | 30 | 22.1 | 17.3 | other styles 29.7, heavy metal 17.3 |
+| Speed metal | 16 | 10.5 | 36.3 | heavy metal 36.3, thrash metal 27.3 |
+| Progressive metal | 34 | 9.8 | 46.6 | heavy metal 46.6, hard rock 8.6 |
+
+Progressive metal, speed metal and power metal are the three that the sound carries least; what the model hears in
+their place is heavy metal. The groups are small for speed metal (16 albums), symphonic metal (30) and progressive
+metal (34).
+
+**How far a mix can be trusted.** An album heard twice, each time through every other song of it, gives two mixes that
+stand 0.148 apart in the middle case (5,210 albums; the distance is Hellinger's: 0 is the same mix, 1 nothing in
+common), and the strongest style is the same for 80.5 of 100.
+
+**The ear and the word, for bands.** Of a band's mix and of what people call its albums, 61.0 of 100 parts lie on the
+same styles (59.8 to 62.2); with the words of another band drawn at random, 30.2 (28.5 to 31.7). The band's own words
+are the closer ones for 84.3 of 100 bands (82.0 to 86.4).
+
+**Of one piece, or of many.** The distance of a band's albums from the band's own mix, for the 515 bands with four
+albums or more: 0.176 in the middle, under 0.114 for one band in ten and over 0.259 for one in ten. Since one album
+stands 0.148 from itself, most bands are of one piece within what can be measured here. Made twice from halves of the
+songs, the measure agrees with itself at 0.79. The page lists both ends among the 177 bands with an album that at least
+500 people have played on ListenBrainz.
+
+**Between two styles.** 417 albums (8 of 100) hold 30 per cent or more of two named styles: heavy metal and hard rock
+201, heavy metal and power metal 62, heavy metal and thrash metal 52, heavy metal and doom metal 37, thrash metal and
+death metal 25, thrash metal and speed metal 9. The page lists twelve well-known albums of the pairs after the first
+four.
+
+**The page.** A report for any of the 1,025 bands and for each of its albums: every style as a bar (by ear), a ring
+(what people call it) and a small stroke (usual in the collection), with the numbers beside them.
+
+**What to keep in mind.**
+
+- A share is a statement about words. 40 per cent thrash means: of the style words that people give albums which sound
+  like this one, 40 in 100 are Thrash. It does not say which bars of the music are thrash.
+- The words are often one user's choice, and they follow the habits of Discogs: the plain "Heavy Metal" is given to
+  almost anything. Part of what looks like a mistake of the ear is a habit of the word.
+- The model was taught on a collection that is mostly heavy metal and knows heavy metal best.
+- It never learned from the band it is asked about, but it learned from bands like it. A band unlike all others is heard as
+  a mix of what is there.
+- 217 bands have one album here; their mix is that album's.
 
 
 ## Private part

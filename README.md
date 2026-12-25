@@ -45,7 +45,7 @@ Tested on bands the model never saw (five folds grouped by the later band; 410 b
 
 ## Further analyses
 
-Eleven more results from the same measurements, each with its own page on the site and its method in
+Twelve more results from the same measurements, each with its own page on the site and its method in
 [`docs/11-further-analyses.md`](docs/11-further-analyses.md):
 
 - **What would your dream band sound like?** Pick a singer, and a band for the guitars, the bass, the drums and the
@@ -99,6 +99,13 @@ Eleven more results from the same measurements, each with its own page on the si
   years a band stands at about 94, whoever plays. Only a change of singer is clearly heard on its own separated part (31
   points more than the instruments of those who stayed, 16 to 45). The page lays a band out along its years: its albums
   as dots, its members as bars.
+- **How much of each style lives inside a band?** A model learned from the sound of an album which style words the users
+  of Discogs give it, and was then asked about 1,025 bands it had never heard. For 77 of 100 albums the style it hears
+  most is one that people gave; always saying heavy metal would be right for 54. Its shares can be taken at their word:
+  where it says 25 per cent, people say 28. Of an album that people call death, black or doom metal and one they do not,
+  it picks the right one in 96 or 97 of 100 pairs; for progressive metal in 80 and for speed metal in 81, because by ear
+  both are mostly heavy metal. The page is a report for every band and each of its albums: by ear, by the people's word,
+  and what is usual.
 - **How the sound changed.** Across 5,900 studio releases, the typical release of the 2000s is about 5 dB louder than
   one of the 1970s; high singing tripled in the 1980s; clean singing fell from 75 % to 52 % by the 1990s; lead guitar
   dipped in the 1990s and came back.
