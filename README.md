@@ -45,7 +45,7 @@ Tested on bands the model never saw (five folds grouped by the later band; 410 b
 
 ## Further analyses
 
-Twelve more results from the same measurements, each with its own page on the site and its method in
+Thirteen more results from the same measurements, each with its own page on the site and its method in
 [`docs/11-further-analyses.md`](docs/11-further-analyses.md):
 
 - **What would your dream band sound like?** Pick a singer, and a band for the guitars, the bass, the drums and the
@@ -106,6 +106,13 @@ Twelve more results from the same measurements, each with its own page on the si
   it picks the right one in 96 or 97 of 100 pairs; for progressive metal in 80 and for speed metal in 81, because by ear
   both are mostly heavy metal. The page is a report for every band and each of its albums: by ear, by the people's word,
   and what is usual.
+- **When did metal lose the blues?** A blues shuffle has a beat that divides in three, and a blues riff stands on the
+  notes of the blues scale. A small model learned to hear the first from made-up drum parts and well-known songs, and
+  was right for 123 of 132 songs it had not learned from; the second is read from the separated bass and guitars. The
+  beat went first: from 25 of 100 rock and heavy metal songs in the early seventies to 10 in the late eighties, with
+  half of the fall over by 1975. The notes stayed: a heavy metal riff still spends 58 per cent of its time away from
+  home on them, and only thrash and death metal moved to darker ones. The shuffle found a new home in stoner doom,
+  with 32 of 100 songs. The page draws the riffs of every band on the neck of a guitar.
 - **How the sound changed.** Across 5,900 studio releases, the typical release of the 2000s is about 5 dB louder than
   one of the 1970s; high singing tripled in the 1980s; clean singing fell from 75 % to 52 % by the 1990s; lead guitar
   dipped in the 1990s and came back.

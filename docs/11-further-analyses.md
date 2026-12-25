@@ -1,9 +1,9 @@
 # 11. Further analyses
 
-Twelve analyses added after the main run. They use the measurements and the public knowledge that were already
-collected; no recording was analysed again. Each was designed around the two traps the main run fell into (a number
-that grows with the size of a catalogue or of an era, and a cue that only says who is famous), and each was read
-critically before it was published. What did not hold up is said here.
+Thirteen analyses added after the main run. Twelve of them use the measurements and the public knowledge that were
+already collected; for the blues shuffle the beat and the riffs were measured anew. Each was designed around the two
+traps the main run fell into (a number that grows with the size of a catalogue or of an era, and a cue that only says
+who is famous), and each was read critically before it was published. What did not hold up is said here.
 
 ## How the sound changed over the years
 
@@ -1147,6 +1147,172 @@ four.
 - It never learned from the band it is asked about, but it learned from bands like it. A band unlike all others is heard as
   a mix of what is there.
 - 217 bands have one album here; their mix is that album's.
+
+
+## The blues shuffle
+
+**The question.** Heavy metal grew out of blues rock. Two things of the blues can be measured: a beat that divides in
+three, as a shuffle does, and riffs that stand on the notes of the blues scale. When did metal lose them, and did it
+lose both?
+
+**The songs.** 53,219 songs of studio albums, each through two windows of thirty seconds; 51,041 of them, by 1,016
+bands, have a beat clear enough to judge. The riffs are read in the 13,892 songs whose instruments were separated
+(1,016 bands). A song counts for the year in which its album first came out.
+
+**Hearing the beat.** A rhythm repeats itself after certain delays. When a beat lasts a second, straight music also
+repeats after half a second and a quarter, a shuffle after a third and two thirds. For every ten seconds of a song I
+measure how strongly the strokes in four registers repeat after every delay up to 2.5 seconds. A small model with 54
+numbers lays these delays over 87 possible tempos, from 45 to 240 beats a minute, and weighs "in three" against "in
+two" over all of them; nobody tells it the tempo. A song goes in three when the average of its pieces is over 0.55. A
+song that hardly repeats at all has no clear beat and is left out.
+
+**What the model learned from.** 2,400 made-up drum parts, straight and in three, clean and muddy, among them parts
+without any beat, and half of 280 well-known songs. I had written down how the beat of these songs goes before I
+measured any of them. They come in two lists: a first one, and a second one of slow songs, written because the first
+model took some slow made-up parts for shuffles.
+
+**The other half of the songs,** which it had never heard:
+
+| List | Written down as | Songs | Heard so |
+|---|---|---:|---:|
+| First list | straight | 78 | 76 |
+| First list | shuffle or swing | 22 | 19 |
+| First list | slow, in three | 10 | 10 |
+| Slow songs | straight | 19 | 16 |
+| Slow songs | slow, in three | 3 | 2 |
+
+Together 92 of 97 straight songs and 31 of 35 songs in three. The page lists all 132 with the answer, the wrong ones
+first. The chance that the model gives a song in three the higher value of a pair is 0.964 in the first list and 0.860
+among the slow songs; on 2,400 new made-up parts 0.916.
+
+**Is the ear kinder to old recordings?** If it heard thirds more easily in the sound of 1970, the fall below would be
+made by it. All 280 songs, each judged by a model that had not heard it: of 44 straight songs from albums up to 1974
+it takes 1 for a song in three, of 159 from later albums 8. Of the songs in three it finds 26 of 31 and 34 of 46.
+
+**Reading the riff.** The separated bass and guitars are asked, forty times a second, which note they share. A power
+chord repeats with the period of its root, so the name of the note is right even through distortion. The home note is
+the one the riff spends most of its time on, and every other note is counted in frets from it. I call the frets 3, 5,
+7 and 10 blues notes, the four that the blues scale has beside its home note and its blue note, and 1, 6 and 11 dark
+notes: the two neighbours of the home note and the tritone. The shares are of the time the riff spends away from home.
+
+**A test on known notes.** 100 made-up riffs with distortion, palm muting, leaking drums and a solo on top: the home
+note is right for 95, and 4.8 per cent of the time goes to a wrong note on average (1.2 in the middle case).
+
+**The years.** Rock, proto-metal and heavy metal together, of 100 songs. "Without the ear's errors" takes out what the test above says the model gets
+wrong. "With a blues riff" counts only songs in three whose riff spends half of its time away from home, or more, on blues notes.
+
+| Years | In three | Range | Without the ear's errors | With a blues riff | Songs | Bands | All styles |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 1960 to 1969 | 31.8 | 28.1 to 35.3 | 31.9 | 26.1 | 719 | 26 | 32.2 |
+| 1970 to 1974 | 25.3 | 20.9 to 29.3 | 24.2 | 19.5 | 1,089 | 47 | 25.0 |
+| 1975 to 1979 | 20.9 | 17.1 to 24.7 | 18.9 | 12.6 | 890 | 44 | 21.0 |
+| 1980 to 1984 | 12.8 | 11.2 to 14.4 | 9.2 | 9.4 | 3,075 | 172 | 13.1 |
+| 1985 to 1989 | 9.7 | 8.5 to 11.0 | 5.4 | 7.5 | 3,980 | 238 | 9.3 |
+| 1990 to 1994 | 11.0 | 9.3 to 12.5 | 7.0 | 7.7 | 2,281 | 140 | 10.0 |
+| 1995 to 1999 | 10.8 | 9.4 to 12.4 | 6.8 | 4.6 | 2,351 | 136 | 11.7 |
+| 2000 to 2004 | 14.5 | 12.4 to 16.6 | 11.2 | 8.5 | 2,402 | 140 | 14.2 |
+| 2005 to 2009 | 11.2 | 9.6 to 12.9 | 7.2 | 8.3 | 2,723 | 177 | 13.3 |
+| 2010 to 2014 | 12.1 | 10.6 to 13.7 | 8.3 | 7.4 | 3,062 | 203 | 14.4 |
+| 2015 to 2019 | 12.7 | 11.0 to 14.5 | 9.0 | 8.2 | 2,359 | 162 | 14.1 |
+| 2020 to now | 12.3 | 10.4 to 14.3 | 8.6 | 10.9 | 2,413 | 151 | 13.9 |
+
+A soft step fitted to the songs of 1964 to 1995 falls from 35.7 to 9.1, and half of the fall is behind in 1975 (1972
+to 1979 when the bands are drawn again). With a blues riff: from 27.2 to 7.3, half in 1974 (1969 to 1978).
+
+**The same bands.** 22 bands have four songs or more until 1975 and four or more between 1980 and 1995. Their share in
+three goes from 25.1 (21.3 to 29.2) to 12.1 (9.6 to 15.0), a change of 13.0 points (8.1 to 17.9); it fell for 20 and
+rose for 2. Between 1980 and 1995, bands founded until 1975 have 11.4 (9.5 to 13.7) of 100 songs in three (955 songs),
+and bands founded later 10.8 (9.9 to 11.8) (8,919).
+
+**The styles,** all years together. The notes are per cent of the riff's time away from home; the frets 2, 8, 4 and 9 make up the rest. The last column
+counts the tritone, the blue note itself, among the blues notes.
+
+| Style | Songs | In three | Range | Riffs | Time at home | Blues notes | Dark notes | Blues notes with the tritone |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Rock | 1,951 | 27.1 | 23.6 to 31.2 | 477 | 36.8 | 62.7 | 11.2 | 65.2 |
+| Proto-metal | 898 | 18.0 | 15.3 to 21.3 | 280 | 40.4 | 61.6 | 12.4 | 64.6 |
+| Heavy metal | 24,495 | 11.8 | 11.0 to 12.7 | 6,369 | 40.6 | 58.4 | 12.3 | 61.2 |
+| Power metal | 6,376 | 12.4 | 10.8 to 14.2 | 1,585 | 37.6 | 55.4 | 12.7 | 58.0 |
+| Thrash metal | 5,719 | 6.1 | 5.2 to 7.1 | 1,477 | 42.9 | 45.5 | 28.0 | 53.7 |
+| Death metal | 2,084 | 7.3 | 5.3 to 10.0 | 612 | 40.0 | 43.0 | 26.1 | 49.2 |
+| Black, folk and Viking metal | 3,061 | 18.3 | 15.1 to 21.9 | 939 | 42.9 | 52.0 | 18.4 | 55.7 |
+| Doom metal | 3,709 | 25.6 | 22.8 to 28.4 | 1,377 | 41.6 | 52.4 | 20.8 | 58.3 |
+| Progressive metal | 2,748 | 16.0 | 13.1 to 18.8 | 776 | 36.6 | 51.8 | 16.2 | 55.7 |
+
+**Each style over time,** of 100 songs in three, with the range. A dash stands for fewer than forty songs or eight bands.
+
+| Style | 1964 to 1975 | 1976 to 1984 | 1985 to 1994 | 1995 to 2004 | 2005 to 2014 | 2015 to now |
+|---|---:|---:|---:|---:|---:|---:|
+| Rock | 30.4 (25.8 to 35.8) | 23.5 (16.8 to 28.9) | – | – | – | – |
+| Proto-metal | 20.7 (16.6 to 26.5) | 14.6 (8.5 to 18.8) | – | – | 11.0 (6.7 to 17.6) | – |
+| Heavy metal | 26.8 (21.4 to 30.4) | 13.1 (11.6 to 14.6) | 9.9 (8.9 to 10.9) | 12.4 (11.1 to 14.1) | 11.3 (10.0 to 12.5) | 12.1 (10.7 to 13.6) |
+| Power metal | – | – | 13.0 (9.1 to 18.4) | 10.7 (8.7 to 12.9) | 11.9 (10.1 to 14.2) | 14.0 (12.1 to 16.0) |
+| Thrash metal | – | 8.2 (2.9 to 14.5) | 5.1 (4.1 to 6.2) | 7.0 (5.2 to 9.1) | 7.3 (5.5 to 9.3) | 6.3 (4.7 to 8.1) |
+| Death metal | – | – | 5.1 (3.2 to 7.4) | 6.5 (3.6 to 10.2) | 8.7 (5.4 to 12.4) | 8.7 (4.7 to 13.4) |
+| Black, folk and Viking metal | – | – | 14.3 (8.5 to 22.6) | 19.7 (15.0 to 24.6) | 20.4 (16.3 to 25.0) | 15.9 (12.6 to 19.5) |
+| of it, folk and Viking | – | – | – | 23.4 (17.2 to 28.5) | 22.3 (17.2 to 28.6) | 18.4 (13.4 to 23.6) |
+| of it, black metal | – | – | – | 13.4 (8.7 to 18.8) | 13.5 (6.1 to 21.7) | 10.2 (6.1 to 14.0) |
+| Doom metal | – | – | 17.5 (13.4 to 22.5) | 21.7 (16.8 to 26.6) | 28.3 (24.9 to 31.9) | 29.1 (25.2 to 33.6) |
+| of it, with stoner rock | – | – | – | 28.7 (21.5 to 35.4) | 33.8 (26.3 to 40.7) | 32.8 (26.9 to 39.2) |
+| of it, the others | – | – | 14.8 (11.0 to 19.2) | 17.5 (12.3 to 24.0) | 25.5 (21.6 to 29.2) | 27.0 (22.0 to 32.5) |
+| Progressive metal | – | 17.8 (12.0 to 24.6) | 13.7 (9.9 to 18.1) | 15.9 (12.0 to 20.3) | 15.1 (11.2 to 19.9) | 13.7 (8.9 to 19.9) |
+
+**Inside doom and black metal.** Doom bands with stoner rock in their style: 31.6 (27.0 to 36.9) of 100 songs in three
+(1,247 songs), the other doom bands 22.5 (19.8 to 25.8) (2,462). Folk and Viking bands: 21.5 (17.3 to 26.5) (1,857),
+black metal itself 13.1 (8.6 to 17.3) (693).
+
+**Did it come back?** Of all styles together, 10.3 (9.6 to 11.1) of 100 songs go in three from 1985 to 1999, 13.9
+(12.8 to 15.0) from 2005 to 2014 and 14.0 (12.9 to 15.1) since 2015. The difference between the first two is 3.6 (2.4
+to 4.8). In doom metal: 19.0 (15.0 to 23.8), 28.3 (24.6 to 32.0) and 29.1 (25.0 to 33.6). Without doom: 9.8 (9.1 to
+10.5), 12.2 (11.2 to 13.2) and 12.2 (11.3 to 13.2).
+
+**The notes of heavy metal over time.** Heavy metal alone, per cent of the time away from home:
+
+| Years | Blues notes | Range | Dark notes | Range | Riffs |
+|---|---:|---:|---:|---:|---:|
+| 1964 to 1975 | 63.2 | 60.4 to 66.8 | 10.9 | 8.3 to 13.0 | 139 |
+| 1976 to 1984 | 64.2 | 62.5 to 65.9 | 8.5 | 7.7 to 9.4 | 987 |
+| 1985 to 1994 | 57.2 | 55.9 to 58.5 | 12.2 | 11.2 to 13.2 | 1,652 |
+| 1995 to 2004 | 56.7 | 55.0 to 58.4 | 14.4 | 13.0 to 15.8 | 1,057 |
+| 2005 to 2014 | 56.5 | 55.2 to 57.8 | 13.5 | 12.4 to 14.6 | 1,403 |
+| 2015 to now | 58.4 | 56.9 to 60.0 | 12.4 | 11.4 to 13.5 | 1,131 |
+
+**Is the division into blues and dark notes a real one?** I chose it, but the bands can be asked. For the 506 bands
+with ten riffs or more, take the share of each of the eleven notes away from home and look for the one line along
+which the bands differ most (a principal component of the logarithms of the shares). It holds 39 per cent of all
+differences, and a band's place on it follows its dark notes minus its blues notes at 0.91, where 1 would be the same
+order.
+
+**Beat and notes together.** Songs in three spend 1.3 points more of their time away from home on blues notes than the
+others, and 1.5 points less on dark ones. Compared inside each style, 0.4 more and 0.8 less.
+
+**With other rules.** Of 100 songs in three:
+
+| Rule | Rock and heavy metal until 1974 | 1985 to 1999 | All styles, 1985 to 1999 | 2005 to 2014 | Stoner doom | Other doom | Songs |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| As above, in three from 0.55 on | 28.1 | 10.3 | 10.3 | 13.9 | 31.6 | 22.5 | 51,041 |
+| Only songs with a clearer beat | 26.7 | 9.6 | 9.6 | 12.5 | 30.2 | 20.8 | 44,612 |
+| In three from 0.45 on | 43.9 | 18.8 | 20.6 | 25.0 | 55.0 | 50.1 | 51,041 |
+| In three from 0.65 on | 16.8 | 6.3 | 5.6 | 7.3 | 15.0 | 7.8 | 51,041 |
+| Only songs with separated instruments | 27.5 | 10.6 | 10.2 | 15.1 | 33.5 | 22.6 | 13,447 |
+| Without symphonic, gothic and folk bands | 28.1 | 10.3 | 10.1 | 13.6 | 31.6 | 23.1 | 49,134 |
+
+**How far a band's numbers can be trusted.** Made twice, from every second song: the share in three agrees with itself
+at 0.65 (702 bands with 20 songs or more), the blues notes at 0.64 and the dark notes at 0.76 (373 bands with 12 riffs
+or more). The page places the 786 bands with ten songs and six riffs or more.
+
+**What to keep in mind.**
+
+- In three is more than the shuffle: a swing, a slow blues, a waltz and a jig divide the beat the same way. The folk
+  bands of black metal are high for that reason.
+- Slow and sparse music often has nothing between its beats. If no third is played, none can be heard, and such a song
+  counts as straight. The numbers for doom metal are a lower limit, and they move most when the line is moved.
+- The songs are heard through two windows of thirty seconds. A shuffle in the bridge can be missed.
+- The home note is the note most played, not the key of the song.
+- The collection is mine: mostly heavy metal, with the rock bands that metal grew out of and not all rock bands. The
+  years before 1970 rest on few bands.
+- The model says nothing about why the shuffle went. It shows when, in which styles, and that the notes did not go
+  with it.
 
 
 ## Private part

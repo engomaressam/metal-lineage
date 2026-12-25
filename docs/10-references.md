@@ -108,3 +108,11 @@ comes from, in the copy of the articles that the project read in December 2026. 
 4.0. A quotation is at most 250 characters long and is cut at whole words, with a mark where it is cut. What each
 sentence was taken to say (heavier, softer, the heaviest) is my reading, and the table of all 111 readings is in the
 repository beside the code.
+
+## Facts named with the blues shuffle
+
+That heavy metal grew out of blues rock follows the English Wikipedia, "Heavy metal music", and so do the dates of two
+first albums, in the articles "Kill 'Em All" (Metallica, 25 July 1983) and "Show No Mercy" (Slayer, 3 December 1983). All
+three were looked up on 25 December 2026. How the beat of the 280 songs of the test goes is not taken from a source: the
+list was written down from general knowledge of the songs, before any of them was measured, and has not been checked
+against sheet music.
