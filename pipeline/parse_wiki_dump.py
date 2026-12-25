@@ -6,6 +6,8 @@ compared to early Black Sabbath", "a cover of ...", "inspired by ..."), and ther
 taken from the public database dump instead of the API: one streaming pass, no requests to Wikipedia.
 
 Usage: parse_wiki_dump.py <enwiki-...-pages-articles-multistream.xml.bz2> <labels dir>
+       parse_wiki_dump.py --index <labels dir>      only the index, from the articles that are there: after new ones came
+                                                    from local/fetch_wiki_local.py, or after the bands changed
 Writes: labels/wikidump/<title>.json  {title, band_title, band_id, kind, wikitext}  and labels/wikidump_index.csv
 """
 import bz2
@@ -29,6 +31,19 @@ def norm(s):
     return re.sub(r"\s+", " ", re.sub(r"[\W_]+", " ", s, flags=re.UNICODE)).strip()
 
 
+def page_name(link):
+    """The article a link leads to: "[[the Beatles]]" is "The Beatles"."""
+    t = link.strip().replace("_", " ")
+    return t[:1].upper() + t[1:]
+
+
+def write_index(lab, rows):
+    with open(lab / "wikidump_index.csv", "w", newline="", encoding="utf-8") as fh:
+        w = csv.writer(fh)
+        w.writerow(["title", "band", "band_id", "kind", "chars"])
+        w.writerows(rows)
+
+
 def main():
     dump, lab = Path(sys.argv[1]), Path(sys.argv[2])
     out = lab / "wikidump"
@@ -37,8 +52,19 @@ def main():
     by_title = {}
     for e in ents:
         if e.get("enwiki"):
-            by_title[e["enwiki"].replace("_", " ")] = e
+            by_title[page_name(e["enwiki"])] = e
     print(f"bands with an article: {len(by_title)}", flush=True)
+    if sys.argv[1] == "--index":
+        rows, nobody = [], 0
+        for f in sorted(out.glob("*.json")):
+            o = json.load(open(f, encoding="utf-8"))
+            e = by_title.get(page_name(o["band_title"]))
+            nobody += e is None
+            if e:
+                rows.append((o["title"], e["band"], e["band_id"], o["kind"], len(o["wikitext"])))
+        write_index(lab, rows)
+        print(f"INDEX-DONE {len(rows):,} articles of {len({r[2] for r in rows})} bands; {nobody} belong to no band of today")
+        return
     t0 = time.time()
     n_pages = n_kept = 0
     index = []
@@ -69,7 +95,7 @@ def main():
                     if m:
                         hit = None
                         for lk in LINK.finditer(m.group(1)):
-                            hit = by_title.get(lk.group(1).strip().replace("_", " "))
+                            hit = by_title.get(page_name(lk.group(1)))
                             if hit:
                                 break
                         if hit:
@@ -81,10 +107,7 @@ def main():
                             n_kept += 1
                 if n_pages % 1_000_000 == 0:
                     print(f"{n_pages / 1e6:.0f}M pages, kept {n_kept:,}, {(time.time() - t0) / 60:.0f} min", flush=True)
-    with open(lab / "wikidump_index.csv", "w", newline="", encoding="utf-8") as fh:
-        w = csv.writer(fh)
-        w.writerow(["title", "band", "band_id", "kind", "chars"])
-        w.writerows(index)
+    write_index(lab, index)
     print(f"DUMP-PARSED pages {n_pages:,}; release and song articles of our bands {n_kept:,} in {(time.time() - t0) / 60:.0f} min", flush=True)
 
 

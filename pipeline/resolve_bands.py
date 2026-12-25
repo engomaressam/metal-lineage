@@ -4,7 +4,10 @@
 Only band names and years leave the machine (as search queries to public APIs). Results are cached on disk, so
 the script is resumable and polite: MusicBrainz at one request a second, Wikimedia in batches.
 
-Usage: resolve_bands.py <bands.csv> <out_dir>
+Identities settled by hand go into <out_dir>/identity_fixes.csv and overrule every search. Columns: band_id, band, mbid (empty:
+MusicBrainz does not know the band), mb_name, country, begin, first (year of the first release), wikidata, matched, owned, note.
+
+Usage: resolve_bands.py <bands.csv> <out_dir> [--mb-only]      (--mb-only: without the Wikimedia part, see fetch_wiki_local.py)
 Writes: mb_search.jsonl, mb_artist.jsonl, wikidata.jsonl, wikipedia/<title>.json, band_entities.csv
 """
 import csv
@@ -13,6 +16,7 @@ import re
 import sys
 import time
 import unicodedata
+from collections import Counter
 from pathlib import Path
 
 import requests
@@ -29,6 +33,20 @@ try:      # the collection's own layout (private) says which top-level category 
 except Exception:
     _CFG = {}
 CATCH_ALL = _CFG.get("catch_all_category", "")
+
+# the country in the name of a genre ("Greek heavy metal", "NWOBHM"); words that name no single country of today are left out
+COUNTRY = {
+    "albania": "AL", "argentina": "AR", "australia": "AU", "australian": "AU", "austria": "AT", "belgium": "BE", "bosnia": "BA", "brazil": "BR",
+    "british": "GB", "bulgaria": "BG", "canada": "CA", "canadian": "CA", "chile": "CL", "colombia": "CO", "croatia": "HR", "cyprus": "CY",
+    "czech": "CZ", "danish": "DK", "denmark": "DK", "dutch": "NL", "estonia": "EE", "finland": "FI", "finnish": "FI", "france": "FR", "french": "FR",
+    "german": "DE", "germany": "DE", "greece": "GR", "greek": "GR", "hungary": "HU", "iceland": "IS", "ireland": "IE", "israel": "IL", "italian": "IT",
+    "italy": "IT", "japan": "JP", "japanese": "JP", "korea": "KR", "luxembourg": "LU", "malta": "MT", "mexican": "MX", "mexico": "MX",
+    "netherlands": "NL", "new zealand": "NZ", "norway": "NO", "norwegian": "NO", "nwobhm": "GB", "peru": "PE", "poland": "PL", "polish": "PL",
+    "portugal": "PT", "romania": "RO", "russia": "RU", "russian": "RU", "serbia": "RS", "singapore": "SG", "slovakia": "SK", "slovenia": "SI",
+    "south africa": "ZA", "spain": "ES", "spanish": "ES", "sweden": "SE", "swedish": "SE", "swiss": "CH", "switzerland": "CH", "turkey": "TR",
+    "uk": "GB", "ukraine": "UA", "uruguay": "UY", "us": "US", "venezuela": "VE",
+}
+NOWHERE = {"XE", "XW", "XX"}                              # MusicBrainz: Europe, worldwide, unknown
 
 METALISH = re.compile(r"metal|rock|doom|thrash|punk|prog|psychedel|blues|hardcore|grind|sludge|stoner|goth|folk|pop|"
                       r"new wave|soul|funk|country|jazz|electronic|disco|singer", re.I)
@@ -78,6 +96,27 @@ def load_jsonl(p):
 def year_of(s):
     m = re.match(r"(\d{4})", s or "")
     return int(m.group(1)) if m else None
+
+
+def studio(groups):
+    """The releases that say when a band recorded: no compilations, concerts or remixes."""
+    return [g for g in groups if g["p"] in ("Album", "EP", "Single") and not set(g["s"]) & {"Compilation", "Live", "Remix", "DJ-mix"}]
+
+
+def genre_country(b):
+    """The country the genre of a band names, if it names one."""
+    for part in (b.get("subgenre"), b.get("genre")):
+        for w in re.findall(r"new zealand|south africa|[a-z]+", (part or "").lower()):
+            if w in COUNTRY:
+                return COUNTRY[w]
+    return ""
+
+
+def iso(area):
+    """The country code of a MusicBrainz area: its own, or the beginning of its region's code ("US-VA")."""
+    one = [c for c in area.get("iso-3166-1-codes") or [] if c not in NOWHERE]
+    two = area.get("iso-3166-2-codes") or []
+    return one[0] if one else two[0].split("-")[0] if two else ""
 
 
 def score_candidate(c, name_n, first_year, metal_ctx):
@@ -163,14 +202,25 @@ def main():
                                        mb_disamb=best[1].get("disambiguation", ""))
 
     # identities checked by hand (identity_fixes.csv in the labels folder): a band whose public name is written in another
-    # script, or whose folder name carries a country, is not found by a search for its name
+    # script or differs from ours is not found by a search for its name, and a namesake may be found in its place.
+    # A row without an mbid says that MusicBrainz does not know the band: it keeps its name and gets no public identity.
     p_fix = out / "identity_fixes.csv"
     ids = {b["band_id"]: b["band"] for b in bands}
+    known_country, country_of, known_first, known_item = {}, {}, {}, {}
     for r in csv.DictReader(open(p_fix, encoding="utf-8")) if p_fix.exists() else []:
         if ids.get(r["band_id"]) == r["band"]:
+            if r["country"]:
+                known_country[r["band_id"]] = r["country"]
+            if r.get("first"):                           # MusicBrainz counts a demo or a home recording as the first release
+                known_first[r["band_id"]] = int(r["first"])
+            if r.get("wikidata"):                        # neither database names the other, the article is about the band all the same
+                known_item[r["band_id"]] = r["wikidata"]
+            if not r["mbid"]:
+                picks.pop(r["band_id"], None)
+                continue
             picks[r["band_id"]] = dict(mbid=r["mbid"], mb_name=r["mb_name"], mb_score=100.0, mb_margin=99, mb_candidates=1,
-                                       mb_titles_matched=int(r["matched"]), mb_titles_owned=int(r["owned"]), mb_identity_note="checked by hand",
-                                       mb_type="Group", mb_country=r["country"], mb_begin=r["begin"], mb_disamb=r["note"])
+                                       mb_titles_matched=int(r["matched"] or 0), mb_titles_owned=int(r["owned"] or 0), mb_identity_note="checked by hand",
+                                       mb_type="Group", mb_country=r["country"], mb_begin=r["begin"], mb_disamb="")
         else:
             print(f"identity fix for {r['band']!r} skipped: no such band id now", flush=True)
 
@@ -191,6 +241,9 @@ def main():
 
     for bid, v in picks.items():
         a = (acache.get(v["mbid"]) or {}).get("artist") or {}
+        if v["mb_identity_note"] == "checked by hand":    # the list names the artist, MusicBrainz knows the rest
+            v.update(mb_name=v["mb_name"] or a.get("name", ""), mb_type=a.get("type") or v["mb_type"], mb_disamb=a.get("disambiguation") or "",
+                     mb_country=v["mb_country"] or a.get("country") or "", mb_begin=v["mb_begin"] or (a.get("life-span") or {}).get("begin") or "")
         urls = {}
         for r in a.get("relations", []) or []:
             u = (r.get("url") or {}).get("resource", "")
@@ -208,9 +261,54 @@ def main():
             elif t == "wikipedia":
                 urls["wikipedia_url"] = u
         v.update(urls)
+        if bid in known_item:
+            v["wikidata"] = known_item[bid]
         v["mb_tags"] = "; ".join(f"{t['name']}:{t.get('count', 0)}" for t in sorted(a.get("tags", []) or [], key=lambda t: -t.get("count", 0))[:12])
         v["mb_genres"] = "; ".join(g["name"] for g in sorted(a.get("genres", []) or [], key=lambda t: -t.get("count", 0))[:8])
         v["mb_area"] = (a.get("area") or {}).get("name", "")
+
+    # ---- 2a. the country ---------------------------------------------------------------------------------
+    # MusicBrainz names it for an artist whose area is a country. For a city or a state it is the code of the region, or of
+    # the region the city is part of; the name of the genre fills the rest.
+    p_area = out / "mb_area.jsonl"
+    areas = load_jsonl(p_area)
+    with open(p_area, "a", encoding="utf-8") as fh:
+        def area_country(area):
+            for _ in range(6):
+                if not area or area.get("iso-3166-1-codes") or iso(area):
+                    return iso(area or {})
+                if area["id"] not in areas:
+                    js = get(f"{MB}/area/{area['id']}", {"inc": "area-rels", "fmt": "json"}, 1.05)
+                    if js is None:
+                        return ""
+                    up = [{k: r["area"].get(k) for k in ("id", "name", "iso-3166-1-codes", "iso-3166-2-codes")}
+                          for r in js.get("relations", []) or [] if r.get("type") == "part of" and r.get("direction") == "backward" and r.get("area")]
+                    areas[area["id"]] = {"key": area["id"], "name": area.get("name", ""), "up": up}
+                    fh.write(json.dumps(areas[area["id"]], ensure_ascii=False) + "\n")
+                    fh.flush()
+                up = areas[area["id"]]["up"]
+                area = next((u for u in up if iso(u)), up[0] if up else None)
+            return ""
+
+        n_country = Counter()
+        for b in bands:
+            v = picks.get(b["band_id"], {})
+            a = (acache.get(v.get("mbid")) or {}).get("artist") or {}
+            genre_says = genre_country(b)
+            c, how = known_country.get(b["band_id"], ""), "by hand"
+            if not c:
+                c, how = (v.get("mb_country") or "") if v.get("mb_country") not in NOWHERE else "", "MusicBrainz"
+            if not c and v:
+                c, how = area_country(a.get("area")) or area_country(a.get("begin-area")), "MusicBrainz, from the area"
+            if v and c and genre_says and c != genre_says and not int(v.get("mb_titles_matched") or 0) and v["mb_identity_note"] != "checked by hand":
+                print(f"no public identity for {b['band']!r}: no title of ours confirms {v['mb_name']!r} ({c}), and the genre says {genre_says}", flush=True)
+                picks.pop(b["band_id"])                  # a namesake from another country
+                c = ""
+            if not c:
+                c, how = genre_says, "the genre's name"
+            country_of[b["band_id"]] = c
+            n_country[how if c else "unknown"] += 1
+        print("countries:", dict(n_country), flush=True)
 
     # ---- 2b. MusicBrainz release groups: the band's real first release year and its discography ---------
     p_rg = out / "mb_rgroups_v2.jsonl"          # v2 keeps the release-group ids (cover art, cross-references)
@@ -228,11 +326,42 @@ def main():
                 rcache[mbid] = o
             if i % 100 == 0:
                 print(f"mb release groups {i}/{len(todo)}", flush=True)
+    # The list above holds a hundred releases at most. For the bands with more, one search asks for what came out before the
+    # first year in it: without that, Elvis Presley begins in 1956 and the Beatles in 1963. Official releases only (no home
+    # recording of 1956 for Bob Dylan), and none from before the band was founded or the singer was fourteen.
+    p_early = out / "mb_early.jsonl"
+    early = load_jsonl(p_early)
+    first_of = {m: min((y for y in map(year_of, (g["d"] for g in studio(r["groups"]))) if y), default=0) for m, r in rcache.items()}
+    with open(p_early, "a", encoding="utf-8") as fh:
+        todo = [m for m in dict.fromkeys(v["mbid"] for v in picks.values())
+                if m in rcache and rcache[m]["n"] > len(rcache[m]["groups"]) and first_of[m] and m not in early]
+        for i, mbid in enumerate(todo):
+            js = get(f"{MB}/release-group", {"query": f"arid:{mbid} AND firstreleasedate:[1900 TO {first_of[mbid] - 1}] AND primarytype:(album OR ep OR single) AND status:official",
+                                             "limit": 100, "fmt": "json"}, 1.05)
+            if js is not None:
+                groups = [{"id": g.get("id", ""), "t": g.get("title", ""), "d": g.get("first-release-date", ""), "p": g.get("primary-type") or "",
+                           "s": g.get("secondary-types") or [], "by": "".join(c.get("name", "") + c.get("joinphrase", "") for c in g.get("artist-credit") or [])}
+                          for g in js.get("release-groups", [])]
+                early[mbid] = {"key": mbid, "before": first_of[mbid], "groups": groups}
+                fh.write(json.dumps(early[mbid], ensure_ascii=False) + "\n")
+                fh.flush()
+            if i % 50 == 0:
+                print(f"mb early releases {i}/{len(todo)}", flush=True)
+    mine = {}
+    p_albums = bands_csv.parent / "albums.csv"
+    for a in csv.DictReader(open(p_albums, encoding="utf-8")) if p_albums.exists() else []:
+        mine.setdefault(a["band_id"], set()).add(norm(re.sub(r"\s*[\(\[].*?[\)\]]", "", a["album"])) or norm(a["album"]))
     for bid, v in picks.items():
         gs = (rcache.get(v["mbid"]) or {}).get("groups", [])
-        own = [g for g in gs if g["p"] in ("Album", "EP", "Single") and not set(g["s"]) & {"Compilation", "Live", "Remix", "DJ-mix"}]
-        ys = sorted(y for y in (year_of(g["d"]) for g in own) if y)
-        v["mb_first_release"] = ys[0] if ys else ""
+        if v["mb_identity_note"] == "checked by hand":
+            titles = {norm(g["t"]) for g in gs}
+            v["mb_titles_owned"] = len(mine.get(bid, ()))
+            v["mb_titles_matched"] = max(v["mb_titles_matched"], sum(t in titles for t in mine.get(bid, ())))
+        own = studio(gs)
+        since = (year_of(v["mb_begin"]) or 0) + (14 if v["mb_type"] == "Person" else 0)
+        before = [g for g in studio((early.get(v["mbid"]) or {}).get("groups", [])) if (year_of(g["d"]) or 0) >= since]
+        ys = sorted(y for y in (year_of(g["d"]) for g in own + before) if y)
+        v["mb_first_release"] = known_first.get(bid) or (ys[0] if ys else "")
         v["mb_last_release"] = ys[-1] if ys else ""
         v["mb_albums"] = sum(1 for g in own if g["p"] == "Album")
 
@@ -247,7 +376,8 @@ def main():
             w.writeheader()
             for b in bands:
                 row = dict(b)
-                row.update(picks.get(b["band_id"], {}))
+                row.update(picks.get(b["band_id"], {}), mb_country=country_of[b["band_id"]])
+                row["wikidata"] = row.get("wikidata") or known_item.get(b["band_id"], "")
                 w.writerow(row)
         print(f"MB-DONE bands {len(bands)}  musicbrainz {len(picks)}  wikidata {sum(1 for v in picks.values() if v.get('wikidata'))}  "
               f"metal-archives {sum(1 for v in picks.values() if v.get('metal_archives'))}", flush=True)
@@ -332,7 +462,7 @@ def main():
         w.writeheader()
         for b in bands:
             row = dict(b)
-            row.update(picks.get(b["band_id"], {}))
+            row.update(picks.get(b["band_id"], {}), mb_country=country_of[b["band_id"]])
             w.writerow(row)
     n = len(bands)
     print(f"RESOLVE-DONE bands {n}  musicbrainz {len(picks)}  wikidata {sum(1 for v in picks.values() if v.get('wikidata'))}  "

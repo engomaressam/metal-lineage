@@ -3,18 +3,18 @@
   "status": "in_progress",
   "title": "Metal lineage",
   "subtitle": "Which bands influenced which, measured from the audio",
-  "summary": "Audio analysis and machine learning on a data set of about 1,300 metal bands and 5,500 releases, from the 1960s to the 2020s, drawn from my own collection. Riffs, rhythm, solos, guitars, bass, drums and vocals are measured for every band; a model is trained on influences that are documented in public sources, tested on bands it has never seen, and then used to propose links that nobody has written down. The starting example: Black Sabbath set down the sound of traditional doom around 1970, so a 1984 band with the same sound counts as influenced by them.",
+  "summary": "Audio analysis and machine learning on a data set of about 1,300 metal bands and 6,400 releases, from the 1960s to the 2020s, drawn from my own collection. Riffs, rhythm, solos, guitars, bass, drums and vocals are measured for every band; a model is trained on influences that are documented in public sources, tested on bands it has never seen, and then used to propose links that nobody has written down. The starting example: Black Sabbath set down the sound of traditional doom around 1970, so a 1984 band with the same sound counts as influenced by them.",
   "figures": [
     {
-      "value": "1,300",
+      "value": "1,305",
       "label": "bands analysed"
     },
     {
-      "value": "52,138",
+      "value": "62,498",
       "label": "tracks analysed"
     },
     {
-      "value": "1,565",
+      "value": "1,562",
       "label": "documented influences"
     }
   ],
@@ -41,6 +41,6 @@
       "url": "https://omaressam.web.app/metal-lineage/"
     }
   ],
-  "caveats": "The main run finished on 18 November 2026; in December the albums added since then were analysed, their instruments separated, and the model trained again. For a band the model has never seen, it places a documented influence above an undocumented earlier band 82 times in 100; guessing by fame alone scores 86, and the two together 89. With fame taken out of the test, the audio still scores 74. The proposed links are weaker: of thirty checked by hand, eight had written support and thirteen were probably wrong. Similar sound is evidence of influence, not proof, so every proposed link is shown as a proposal.",
-  "generated": "2026-12-22T13:27:04+02:00"
+  "caveats": "The main run finished on 18 November 2026; in December the albums added since then were analysed, their instruments separated, the documented influences read and corrected, and the model trained again, the last time on 25 December. For a band the model has never seen, it places a documented influence above an undocumented earlier band 83 times in 100; guessing by fame alone scores 86, and the two together 90. With fame taken out of the test, the audio still scores 74. The proposed links are weaker: of thirty checked by hand on 22 December, eight had written support and thirteen were probably wrong. Similar sound is evidence of influence, not proof, so every proposed link is shown as a proposal.",
+  "generated": "2026-12-25T06:30:00+02:00"
 }

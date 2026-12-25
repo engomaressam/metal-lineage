@@ -1,10 +1,10 @@
 {
-  "generated": "2026-12-22T13:27:04+02:00",
+  "generated": "2026-12-25T06:30:00+02:00",
   "projects": [
     {
       "id": "sound-fingerprints",
       "title": "The sound of a band, in numbers",
-      "subtitle": "Audio fingerprints for 1,300 bands across six decades",
+      "subtitle": "Audio fingerprints for 1,305 bands across six decades",
       "summary": "Every band in the data set gets a measured profile of its sound: a pretrained music embedding plus about 130 named descriptors per recording, such as tempo and pulse, how the riff roots move (tritones, semitone steps, minor thirds), register and tuning, brightness and dynamics. Two 30-second windows of each track are measured, one where the first riff and verse usually sit and one where the solo usually sits. The profiles are kept per band and per era, so a band's 1984 sound can be compared with everything recorded before 1984.",
       "status": "done",
       "stages": [
@@ -13,11 +13,11 @@
       ],
       "figures": [
         {
-          "value": "1,300",
+          "value": "1,305",
           "label": "bands analysed"
         },
         {
-          "value": "52,138",
+          "value": "62,498",
           "label": "tracks analysed"
         },
         {
@@ -44,7 +44,7 @@
       ],
       "figures": [
         {
-          "value": "14,991",
+          "value": "17,294",
           "label": "tracks separated into instruments"
         },
         {
@@ -74,11 +74,11 @@
           "label": "bands identified"
         },
         {
-          "value": "2,734",
+          "value": "2,954",
           "label": "cited statements"
         },
         {
-          "value": "1,565",
+          "value": "1,562",
           "label": "documented pairs"
         }
       ],
@@ -113,7 +113,7 @@
       "id": "influence-model",
       "title": "The influence model and the links it proposes",
       "subtitle": "Learning what an influence sounds like, then looking for undocumented ones",
-      "summary": "A model scores ordered pairs, earlier band to later band, from the audio measurements. It is trained on the documented influences, tested on bands it has never seen against simple baselines (same genre and era, or fame alone), and only then used to rank the pairs no source documents. Direct candidates are separated from inherited ones, where a link runs through an intermediate band. In a hand check of thirty proposed links against interviews and reviews, eight had written support, nine were believable but unverified and thirteen were probably wrong.",
+      "summary": "A model scores ordered pairs, earlier band to later band, from the audio measurements. It is trained on the documented influences, tested on bands it has never seen against simple baselines (same genre and era, or fame alone), and only then used to rank the pairs no source documents. Direct candidates are separated from inherited ones, where a link runs through an intermediate band. In a hand check of thirty links proposed on 22 December against interviews and reviews, eight had written support, nine were believable but unverified and thirteen were probably wrong.",
       "status": "done",
       "stages": [
         "model",
@@ -122,7 +122,7 @@
       ],
       "figures": [
         {
-          "value": "0.82",
+          "value": "0.83",
           "label": "AUC on bands never seen"
         },
         {
@@ -130,7 +130,7 @@
           "label": "audio, with fame taken out"
         },
         {
-          "value": "1,167",
+          "value": "1,300",
           "label": "proposed links"
         }
       ],
@@ -154,7 +154,7 @@
       ],
       "figures": [
         {
-          "value": "5,029",
+          "value": "5,900",
           "label": "studio releases"
         },
         {
@@ -185,11 +185,11 @@
       ],
       "figures": [
         {
-          "value": "1,100",
+          "value": "1,120",
           "label": "bands placed"
         },
         {
-          "value": "0.20",
+          "value": "0.17",
           "label": "rank correlation of legacy with being cited"
         }
       ],
@@ -204,7 +204,7 @@
       "id": "musicians",
       "title": "Does the sound follow the musician?",
       "subtitle": "Line-ups with years, set against the separated instruments",
-      "summary": "When a singer, guitarist or drummer moves to another band, how much of the sound moves too? Inside one band, its recordings made with a musician are compared with its recordings made without, both against the musician's other band. A small, measurable part of the sound does move with the musician, clearest for singers and guitarists; for drummers it is too small to be sure of, and for bassists there is nothing to see. The same line-ups join 550 bands into a family tree.",
+      "summary": "When a singer, guitarist or drummer moves to another band, how much of the sound moves too? Inside one band, its recordings made with a musician are compared with its recordings made without, both against the musician's other band. A small, measurable part of the sound does move with the musician, clearest for guitarists; for singers it is nearly as large but not certain, for drummers too small to be sure of, and for bassists there is nothing to see. The same line-ups join 579 bands into a family tree.",
       "status": "done",
       "stages": [
         "stems",
@@ -212,7 +212,7 @@
       ],
       "figures": [
         {
-          "value": "560",
+          "value": "612",
           "label": "cases inside one band"
         },
         {
@@ -220,7 +220,7 @@
           "label": "go the expected way"
         },
         {
-          "value": "973",
+          "value": "1,054",
           "label": "pairs of bands sharing a musician"
         }
       ],

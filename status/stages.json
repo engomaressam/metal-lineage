@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-22T13:27:04+02:00",
+  "generated": "2026-12-25T06:30:00+02:00",
   "commit": "92dac22",
   "stages": [
     {
@@ -7,15 +7,15 @@
       "title": "Build the data set",
       "status": "done",
       "started": "2026-11-17",
-      "finished": "2026-12-10",
-      "summary": "The data set was defined: 1,314 bands and 5,507 releases from the 1960s to the 2020s, after the albums added to the collection by 10 December 2026. Live albums, compilations, bonus discs and split releases are left out, because they repeat material or sound different for reasons unrelated to a band's style. Each release counts once, and bands that share a name are kept apart.",
+      "finished": "2026-12-25",
+      "summary": "The data set was defined: 1,305 bands and 6,434 releases from the 1960s to the 2020s, after the albums added to the collection by 22 December 2026. Live albums, compilations, bonus discs and split releases are left out, because they repeat material or sound different for reasons unrelated to a band's style. Each release counts once, and bands that share a name are kept apart.",
       "figures": [
         {
-          "value": "1,314",
+          "value": "1,305",
           "label": "bands"
         },
         {
-          "value": "5,507",
+          "value": "6,434",
           "label": "releases"
         },
         {
@@ -29,19 +29,19 @@
       "title": "Collect documented influences",
       "status": "done",
       "started": "2026-11-17",
-      "finished": "2026-12-10",
-      "summary": "Each band is matched to its public identity on MusicBrainz, and the match is checked against the release titles in the data set, which corrected 61 namesakes. Statements of influence are collected from Wikidata, from the Wikipedia articles of the bands and of their albums and songs (12,701 articles), and from the cover versions the bands recorded, each with its source. A hand check of random samples found about nine in ten statements right. Lists of similar artists, line-ups and the genres' own written histories are collected alongside, as checks rather than as labels.",
+      "finished": "2026-12-25",
+      "summary": "Each band is matched to its public identity on MusicBrainz, and the match is checked against the release titles in the data set, which corrected the namesakes. Statements of influence are collected from Wikidata, from the Wikipedia articles of the bands and of their albums and songs (15,030 articles), and from the cover versions the bands recorded, each with its source. In December 2026 I read all 2,285 firm statements that come from a sentence, and corrected the 8 in 100 that were wrong or of the wrong kind. Lists of similar artists, line-ups and the genres' own written histories are collected alongside, as checks rather than as labels.",
       "figures": [
         {
           "value": "1,260",
           "label": "bands identified"
         },
         {
-          "value": "2,734",
+          "value": "2,954",
           "label": "cited statements"
         },
         {
-          "value": "1,565",
+          "value": "1,562",
           "label": "documented pairs with strong evidence"
         }
       ]
@@ -51,15 +51,15 @@
       "title": "Analyse the full recordings",
       "status": "done",
       "started": "2026-11-17",
-      "finished": "2026-12-10",
+      "finished": "2026-12-25",
       "summary": "Two 30-second windows of every track are analysed: one where the first riff and verse usually sit, one where the solo usually sits. Each gets a pretrained music embedding and about 130 named descriptors: tempo and pulse, how the riff roots move (tritones, semitone steps, minor thirds), register and tuning, brightness and dynamics.",
       "figures": [
         {
-          "value": "52,138",
+          "value": "62,498",
           "label": "tracks measured"
         },
         {
-          "value": "1,300",
+          "value": "1,305",
           "label": "bands with measured audio"
         }
       ]
@@ -69,11 +69,11 @@
       "title": "Separate the instruments",
       "status": "done",
       "started": "2026-11-17",
-      "finished": "2026-12-17",
-      "summary": "For up to three tracks of a release, and at most twelve releases of a band, the recording is separated into drums, bass, guitars and vocals. Each instrument then gets its own measurements: kick-drum density and double-bass runs, bass register, riff movement and picking rate, lead-guitar activity in the solo window, vocal register and how pitched or harsh the voice is. In December the recordings added since November were separated as well; the instrument measurements now cover 92% of the studio releases of the metal styles.",
+      "finished": "2026-12-25",
+      "summary": "For up to three tracks of a release, and at most twelve releases of a band, the recording is separated into drums, bass, guitars and vocals. Each instrument then gets its own measurements: kick-drum density and double-bass runs, bass register, riff movement and picking rate, lead-guitar activity in the solo window, vocal register and how pitched or harsh the voice is. In December the recordings added since November were separated as well; the instrument measurements now cover 91% of the studio releases of the metal styles.",
       "figures": [
         {
-          "value": "14,991",
+          "value": "17,294",
           "label": "tracks separated into instruments"
         }
       ]
@@ -83,11 +83,11 @@
       "title": "Train and test against documented influences",
       "status": "done",
       "started": "2026-11-18",
-      "finished": "2026-12-17",
-      "summary": "A model scores ordered pairs, earlier band to later band, from the audio measurements. It is trained on the documented influences and tested on bands it has never seen, against simple baselines. Result: it places a documented influence above an undocumented earlier band 82 times in 100. Fame alone (the most-cited earlier bands) scores 86, and fame with audio 89, so the audio adds to what fame already says. With fame taken out of the test, the audio scores 74; guitars and drums carry the most signal, then vocals and bass.",
+      "finished": "2026-12-25",
+      "summary": "A model scores ordered pairs, earlier band to later band, from the audio measurements. It is trained on the documented influences and tested on bands it has never seen, against simple baselines. Result: it places a documented influence above an undocumented earlier band 83 times in 100. Fame alone (the most-cited earlier bands) scores 86, and fame with audio 90, so the audio adds to what fame already says. With fame taken out of the test, the audio scores 74; guitars and drums carry the most signal, then vocals and bass.",
       "figures": [
         {
-          "value": "0.82",
+          "value": "0.83",
           "label": "AUC on bands never seen"
         },
         {
@@ -95,7 +95,7 @@
           "label": "fame alone"
         },
         {
-          "value": "0.89",
+          "value": "0.90",
           "label": "fame and audio together"
         },
         {
@@ -109,15 +109,15 @@
       "title": "Propose new links",
       "status": "done",
       "started": "2026-11-18",
-      "finished": "2026-12-22",
-      "summary": "The tested model ranks the pairs no source documents. A link is proposed only when it scores like the stronger documented ones and the two bands are also close by plain similarity of sound; direct candidates are separated from inherited ones, where the link runs through a band in between. Each score is now the average of ten training runs. That makes the list steadier: after an update of the data, 52% of the links stay, against 35% before. It does not make it more accurate: of thirty links checked by hand against interviews and reviews, eight had written support, nine were believable but unverified and thirteen were probably wrong. They are places to listen, not findings.",
+      "finished": "2026-12-25",
+      "summary": "The tested model ranks the pairs no source documents. A link is proposed only when it scores like the stronger documented ones and the two bands are also close by plain similarity of sound; direct candidates are separated from inherited ones, where the link runs through a band in between. Each score is now the average of ten training runs. That makes the list steadier: after a small update of the data 52% of the links stayed, against 35% before; after the larger one of 25 December, with new albums and corrected sources, 41%. It does not make it more accurate: of thirty links of the list of 22 December, checked by hand against interviews and reviews, eight had written support, nine were believable but unverified and thirteen were probably wrong. They are places to listen, not findings.",
       "figures": [
         {
-          "value": "1,167",
+          "value": "1,300",
           "label": "proposed links"
         },
         {
-          "value": "606",
+          "value": "637",
           "label": "bands with at least one proposal"
         },
         {
@@ -131,15 +131,15 @@
       "title": "Publish the map",
       "status": "done",
       "started": "2026-11-18",
-      "finished": "2026-12-22",
-      "summary": "The lineage map, a page for every band, the test results and the code are published. In December 2026 they were updated with the albums added since November and the last separated recordings, and on 22 December with a steadier list of proposed links. Only derived numbers are published; no audio.",
+      "finished": "2026-12-25",
+      "summary": "The lineage map, a page for every band, the test results and the code are published. In December 2026 they were updated three times, the last time on 25 December: with the albums added since November, with corrected identities, years and documented influences, and with a steadier list of proposed links. Only derived numbers are published; no audio.",
       "figures": [
         {
-          "value": "1,206",
+          "value": "1,234",
           "label": "bands on the map"
         },
         {
-          "value": "1,414",
+          "value": "1,462",
           "label": "documented links shown"
         }
       ]

@@ -59,12 +59,11 @@ and a single pitch dominates it.
 
 ## Why a sample and not everything
 
-Separation costs about three seconds of computing for every second of audio, more than every other
-stage together. Up to three tracks per release and at most twelve releases per band (always the first six), 40 seconds
-each, come to 13,038 tracks and about 145 hours of audio in the first run. After the December update, completed on
-17 December, 14,991 tracks of the data set have separated instruments, which covers 4,625 of the 5,029 studio
-releases of the metal families (92 %).
-The separated stems are kept, so new descriptors can be added later without separating again.
+Separation costs about three seconds of computing for every second of audio, more than every other stage together. Up to
+three tracks per release and at most twelve releases per band (always the first six), 40 seconds each, come to 13,038
+tracks and about 145 hours of audio in the first run. After the December updates, the last of them on 25 December,
+17,294 tracks of the data set have separated instruments, which covers 5,387 of the 5,900 studio releases of the metal
+families (91 %). The separated stems are kept, so new descriptors can be added later without separating again.
 
 ## Known weaknesses
 

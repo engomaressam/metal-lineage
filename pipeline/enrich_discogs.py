@@ -70,7 +70,7 @@ def clean_name(n):
 
 def main():
     artists_p, masters_p, cat, lab = Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3]), Path(sys.argv[4])
-    ents = pd.read_csv(lab / "band_entities.csv", dtype=str).fillna("")
+    ents = pd.read_csv(lab / "band_entities_mb.csv", dtype=str).fillna("")      # as the other steps of that stage: band_entities.csv is renewed after them
     did_of = {}
     for r in ents.itertuples():
         m = re.search(r"discogs\.com/artist/(\d+)", r.discogs)

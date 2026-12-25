@@ -4,27 +4,25 @@
 
 | | |
 |---|---|
-| Bands | 1,314 |
-| Releases selected for analysis | 5,507 |
-| Bands with measured audio | 1,300 |
-| Tracks measured | 52,138, from 5,482 releases |
-| Tracks separated into instruments | 14,991 |
+| Bands with measured audio | 1,305 |
+| Tracks measured | 62,498, from 6,434 releases |
+| Tracks separated into instruments | 17,294 |
 | First releases span | 1960s to 2020s (most bands start in the 1980s) |
-| Bands matched to MusicBrainz | 1,260 (96 %) |
-| ... of which on Wikidata | 835 |
-| ... of which with an English Wikipedia article | 690 |
+| Bands matched to MusicBrainz | 1,260 (97 %) |
+| ... of which on Wikidata | 935 |
+| ... of which with an English Wikipedia article | 739 |
 
-*Updated 11 December 2026 with the albums added to the collection since the first run (17 November: 1,248 bands,
-4,642 releases, 42,154 tracks, 13,038 of them separated). Recordings that changed since then, for example a better
-copy of an album, were analysed again. Their instruments were first separated for at least three tracks of every band,
-and by 17 December for the whole planned sample: up to three tracks of a release and at most twelve releases of a
-band. The instrument measurements cover 4,625 of the 5,029 studio releases of the metal families (92 %). The rest of
+*Updated 25 December 2026 with the albums added to the collection since the first run (17 November: 1,248 bands, 4,642
+releases, 42,154 tracks, 13,038 of them separated) and the first update (11 December: 1,300 bands, 5,482 releases,
+52,138 tracks). Recordings that changed since then, for example a better copy of an album, were analysed again.
+Instruments were separated for the whole planned sample: up to three tracks of a release and at most twelve releases of
+a band. The instrument measurements cover 5,387 of the 5,900 studio releases of the metal families (91 %). The rest of
 this page describes the first run.*
 
-The data set comes from one private collection, so it reflects one listener's taste: strong on traditional heavy
-metal, the New Wave of British Heavy Metal, doom, thrash and power metal, lighter on death metal and on the down-tuned
-modern styles. By decade it is even from the 1980s to the 2000s (about a thousand studio releases each) and thinner
-before and after. That bias is discussed in [8. Limitations](08-limitations.md).
+The data set comes from one private collection, so it reflects one listener's taste: strong on traditional heavy metal,
+the New Wave of British Heavy Metal, doom, thrash and power metal, lighter on death metal and on the down-tuned modern
+styles. By decade it is even from the 1980s to the 2010s (between 1,150 and 1,400 studio releases each) and thinner
+before. That bias is discussed in [8. Limitations](08-limitations.md).
 
 ## What counts as a release
 

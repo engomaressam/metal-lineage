@@ -7,7 +7,7 @@ critically before it was published. What did not hold up is said here.
 
 ## How the sound changed over the years
 
-**What is counted.** Studio releases (albums, EPs, singles, demos) of the eight metal families: 5,029 of them. The
+**What is counted.** Studio releases (albums, EPs, singles, demos) of the eight metal families: 5,900 of them. The
 background artists are left out, since most are held as best-of collections whose year says nothing.
 
 **One value per release.** A measurement is averaged over the analysed tracks of a release first. A band with thirty
@@ -23,14 +23,14 @@ present at least 15 % of the time, so instrumental passages say nothing about ho
 
 **What to keep in mind.**
 
-- Recordings are measured as held. A 1975 album in a 2010 remaster is louder and brighter than its first pressing,
-  which makes the measured loudness gap between decades smaller than the real one.
-- The measures separate styles the way a listener would (around 2006: death metal sings with a clear pitch 10 % of the
-  time, doom 68 %; thrash plays about 4.7 notes a second, doom just over three), which is the evidence that they measure
-  something. As absolute values they are rougher: double-bass drumming reads about 33 % in the 1970s, which is too
-  high, so that chart is useful for comparing styles and not for dating the technique.
-- The tuning result is weak. One semitone for the guitars and three for the bass is all the data shows, because the
-  data set holds little of the down-tuned modern styles.
+- Recordings are measured as held. A 1975 album in a 2010 remaster is louder and brighter than its first pressing, which
+  makes the measured loudness gap between decades smaller than the real one.
+- The measures separate styles the way a listener would (around 2006: death metal sings with a clear pitch 9 % of the
+  time, doom 64 %; thrash plays about 4.6 notes a second, doom just over three), which is the evidence that they measure
+  something. As absolute values they are rougher: double-bass drumming reads about 33 % in the 1970s, which is too high,
+  so that chart is useful for comparing styles and not for dating the technique.
+- The tuning result is weak. One semitone for the guitars and three for the bass is all the data shows, because the data
+  set holds little of the down-tuned modern styles.
 
 ## Novelty and legacy
 
@@ -52,34 +52,34 @@ Two numbers per band, both from the overall sound of the recordings (the style a
 - At least forty earlier bands are needed for novelty and forty later ones for legacy, so the very first and the most
   recent bands have only one of the two.
 
-**The check.** There is one outside yardstick, the number of bands that name a band as an influence. Among the 845
-bands that started before 2001, legacy and that count have a rank correlation of 0.20, novelty 0.18. The 38 bands
-named by five or more others sit at a median of 74 for legacy and 68 for novelty. So the numbers carry signal, and
-not much.
+**The check.** There is one outside yardstick, the number of bands that name a band as an influence. Among the 856 bands
+that started before 2001, legacy and that count have a rank correlation of 0.17, novelty 0.21. The 37 bands named by
+five or more others sit at a median of 67 for legacy and 70 for novelty. So the numbers carry signal, and not much.
 
-**Where it is wrong.** Black Sabbath comes out at 54 for novelty and 63 for legacy, in the middle. Candlemass (98 and
-20) and Pentagram (99 and 3) come out as new but not followed. Anyone who knows doom metal knows better. Two reasons: the embeddings hear a
-whole recording, where the voice and the production weigh as much as the riffs, so the closest later bands to
-Candlemass are power metal bands and not doom bands; and a follower counts only if it is in the data set.
+**Where it is wrong.** Black Sabbath comes out at 67 for novelty and 66 for legacy, only a little above the middle.
+Candlemass (98 and 19) and Pentagram (99 and 3) come out as new but not followed. Anyone who knows doom metal knows
+better. Two reasons: the embeddings hear a whole recording, where the voice and the production weigh as much as the
+riffs, so the closest later bands to Candlemass are traditional heavy metal bands and not doom bands; and a follower
+counts only if it is in the data set.
 
 **What holds.** Grouped by style and starting year the picture is steadier than any single band: the thrash bands of
-1981 to 1984 are the most novel group in the data set (median 91), power metal breaks away in 1982 and 1983, doom
-is at its most novel twice (its first bands in the early 1980s, the stoner sound around 1990), black metal around
-1989 to 1991. That is the finding. A single
-band's position is a reason to listen.
+1981 to 1984 are the most novel group in the data set (median above 90), power metal breaks away in 1982 and 1983, doom
+is at its most novel twice (its first bands in the early 1980s, the stoner sound around 1990), and so is black metal
+(its Norwegian bands in the early 1990s, folk metal at the end of the decade). That is the finding. A single band's
+position is a reason to listen.
 
 ## Does the sound follow the musician?
 
-**Line-ups.** MusicBrainz lists who played in a band, in which role and in which years: 6,922 memberships of 4,936
-musicians in the November data, with a starting year for four fifths of them. A solo artist of the data set counts as that person, in the
-role the person holds in other bands. Roles are reduced to four: lead vocals, guitar, bass, drums.
+**Line-ups.** MusicBrainz lists who played in a band, in which role and in which years: 7,188 memberships of 5,210
+musicians, with a starting year for nearly four fifths of them. A solo artist of the data set counts as that person, in
+the role the person holds in other bands. Roles are reduced to four: lead vocals, guitar, bass, drums.
 
 **Two bands that share a musician.** For every such pair the closeness on each separated instrument is expressed in
-standard deviations above the average pair of bands. Pairs that share only one kind of musician (426 of 555) are
-compared: is the shared instrument closer than the other three? Clearly only for drummers (0.16, interval 0.01 to
-0.30); guitarists come close (0.16, interval -0.02 to 0.34). The
-larger fact is that such pairs are closer on nearly every instrument, by half to one standard deviation: bands that
-exchange members come from the same time, place and style.
+standard deviations above the average pair of bands. Pairs that share only one kind of musician (443 of them) are
+compared: is the shared instrument closer than the other three? Yes for drummers (0.18, interval 0.05 to 0.32) and for
+guitarists (0.19, 0.01 to 0.36); for singers the interval includes none (0.18, −0.03 to 0.41), and for bassists there is
+nothing. The larger fact is that such pairs are closer on nearly every instrument, by half to one standard deviation:
+bands that exchange members come from the same time, place and style.
 
 **Inside one band.** The cleaner test. For a musician who played in bands A and B with known years in B, B's
 separated tracks are split into those recorded while the musician was a member and those recorded otherwise (at
@@ -91,29 +91,32 @@ records do, whoever plays on them.
 
 | Musician's role | Cases | With minus without, own instrument | Other instruments | Difference (95 % interval) | Cases the expected way |
 |---|---:|---:|---:|---:|---:|
-| Singer | 87 | 0.058 | -0.041 | 0.10 (0.02 to 0.17) | 60 % |
-| Guitarist | 122 | 0.124 | 0.044 | 0.08 (0.02 to 0.14) | 64 % |
-| Drummer | 251 | 0.024 | 0.004 | 0.02 (-0.02 to 0.05) | 52 % |
-| Bassist | 100 | -0.058 | -0.032 | -0.03 (-0.09 to 0.03) | 45 % |
-| All with one role | 560 | 0.036 | -0.001 | 0.04 (0.01 to 0.06) | 55 % |
+| Singer | 98 | 0.025 | -0.042 | 0.07 (-0.01 to 0.14) | 54 % |
+| Guitarist | 134 | 0.104 | 0.027 | 0.08 (0.02 to 0.13) | 66 % |
+| Drummer | 263 | 0.028 | 0.010 | 0.02 (-0.02 to 0.05) | 54 % |
+| Bassist | 117 | -0.045 | 0.012 | -0.06 (-0.12 to 0.00) | 44 % |
+| All with one role | 612 | 0.030 | 0.006 | 0.02 (0.00 to 0.05) | 55 % |
 
 Similarities are cosines between band profiles of the reduced stem embeddings, so they run from -1 to 1. The
 intervals come from resampling the cases 2,000 times.
 
-**What it says.** A measurable part of a guitarist's and a singer's sound moves with them. It is small, and single
-cases go either way: it holds for Ronnie James Dio between Dio and Black Sabbath (0.46 with him, 0.04 without) and
-fails for Cozy Powell between Rainbow and Black Sabbath (0.13 with him, 0.71 without). For drummers as a group the
-shift is too small to be sure of, and for bassists there is none. A band's half "with the
-musician" is often one release, three tracks in the sample, so no single case should be read as a result.
+**What it says.** A measurable part of a guitarist's sound moves with the guitarist. It is small, and single cases go
+either way: it holds for Ronnie James Dio between Dio and Black Sabbath (0.45 with him, 0.07 without) and fails for Cozy
+Powell between Rainbow and Black Sabbath (0.14 with him, 0.73 without). For singers the shift is nearly as large, but
+its interval includes none. Until December 2026 this page called it certain, on 87 cases; with 98 it is not. For
+drummers as a group it is too small to be sure of, and for bassists there is none. For all cases together the lower end
+of the interval lies a hair below zero (-0.0003). The last section, on the ship of Theseus, asks the question the other
+way round, with more albums for each case, and there a new singer is clearly heard. A band's half "with the musician" is
+often one release, three tracks in the sample, so no single case should be read as a result.
 
-**The family tree.** Bands are joined when MusicBrainz or Discogs lists the same musician in both: 973 links among
-550 bands. The page finds the shortest chain between two bands; it is a lookup, not a statistic.
+**The family tree.** Bands are joined when MusicBrainz or Discogs lists the same musician in both: 1,054 links among 579
+bands. The page finds the shortest chain between two bands; it is a lookup, not a statistic.
 
 ## The dream band search
 
-**The question.** A line-up names someone for each of five parts: vocals, guitars, bass, drums, and the atmosphere, which
-is the whole recording. Which real bands come closest to the combination, and with which songs should one start? The
-measurements are those of the separated tracks: 14,979 songs of the 1,210 bands that have at least three.
+**The question.** A line-up names someone for each of five parts: vocals, guitars, bass, drums, and the atmosphere,
+which is the whole recording. Which real bands come closest to the combination, and with which songs should one start?
+The measurements are those of the separated tracks: 17,145 songs of the 1,232 bands that have at least three.
 
 **One measure for each part.** An instrument is described by the embedding of its separated track and by its own named
 descriptors, equal in weight; the atmosphere by those of the whole recording. Such a description mixes what belongs to
@@ -134,51 +137,54 @@ five rounds, each leaving out a fifth of the bands, and bands that share a music
 
 | Part | Bands | Middle place of the other half, among 1,210 | First | Among the first ten |
 |---|---:|---:|---:|---:|
-| Vocals | 727 | 5 | 35 % | 59 % |
-| Guitars | 776 | 11 | 25 % | 49 % |
-| Bass | 776 | 26 | 16 % | 37 % |
-| Drums | 776 | 20.5 | 17 % | 42 % |
-| Atmosphere | 776 | 6 | 31 % | 59 % |
+| Vocals | 831 | 6 | 32 % | 58 % |
+| Guitars | 872 | 13 | 24 % | 47 % |
+| Bass | 872 | 31 | 15 % | 37 % |
+| Drums | 872 | 18 | 17 % | 42 % |
+| Atmosphere | 872 | 6 | 31 % | 58 % |
 
-By luck the middle place would be about 605.
+By luck the middle place would be about 616.
 
 **Test 2: does it follow the musician?** Pairs of bands that share one musician and nobody else, again unseen while
 learning. The number is the share of all other bands that are less close; luck gives 50 %.
 
 | Shared musician | Pairs | On the own instrument | On the other three | Difference (95 % interval) |
 |---|---:|---:|---:|---:|
-| Singer | 43 | 81 % | 67 % | 14 points (6 to 22) |
-| Drummer | 75 | 76 % | 63 % | 12 points (7 to 16) |
-| Guitarist | 43 | 74 % | 70 % | 4 points (-4 to 12) |
-| Bassist | 24 | 66 % | 66 % | 0.5 points (-11 to 10) |
+| Singer | 68 | 83 % | 68 % | 15 points (8 to 21) |
+| Drummer | 81 | 75 % | 63 % | 12 points (8 to 16) |
+| Guitarist | 50 | 73 % | 70 % | 4 points (-3 to 11) |
+| Bassist | 30 | 64 % | 63 % | 1.4 points (-6 to 9) |
 
-The test inside one band, in the section above, asks the same in another way. Singers pass both. Drummers and guitarists
-pass one each, bassists neither. That is why the page offers singers by name and, for every other part, bands only: the
-drums of Slayer, not Dave Lombardo.
+Two other tests ask the same inside one band. When a band changes its singer, its voice moves further than the
+instruments of those who stay (the last section, on the ship of Theseus); no other role passes that one. In the
+section above, guitarists pass, and the singers' interval just includes none. So the singer has the strongest case,
+drummers and guitarists pass one test each, bassists none. That is why the page offers singers by name and, for every
+other part, bands only: the drums of Slayer, not Dave Lombardo.
 
-**Test 3: dream bands that exist.** Metal has many line-ups with a known answer. For 57 bands, musicians of at least two
+**Test 3: dream bands that exist.** Metal has many line-ups with a known answer. For 71 bands, musicians of at least two
 parts also recorded with at least two other bands of the data. The search was given only the recordings of those other
 bands, from the years in which the musician was a member, and had to find the real band.
 
 | What the search was given | Middle place of the real band | Among the first ten | Among the first fifty |
 |---|---:|---:|---:|
-| All known parts together | 38 (95 % interval 14 to 70) | 33 % (19 of 57) | 60 % |
-| One part alone | 121 | 14 % | |
-| The whole sound of the same bands | 36 | 21 % (12 of 57) | 53 % |
-| Luck | 605 | under 1 % | 4 % |
+| All known parts together | 42 (95 % interval 19 to 72) | 31 % (22 of 71) | 52 % |
+| One part alone | 117 | 14 % | |
+| The whole sound of the same bands | 36 | 18 % (13 of 71) | 61 % |
+| Luck | 616 | under 1 % | 4 % |
 
-Combining parts is clearly better than one part. Taking the bands apart, rather than averaging their whole sound, helps at
-the top of the list and not in the middle, and 19 against 12 of 57 is too few cases to be sure of it. Rainbow, Armored
-Saint, Anthrax and Helloween came out first. Metallica came 84th and Motörhead 1,157th: the guitars of Fastway and the
-drums of King Diamond do not lead there.
+Combining parts is clearly better than one part. Taking the bands apart, rather than averaging their whole sound, helps
+at the top of the list and not in the middle, and 22 against 13 of 71 is too few cases to be sure of it. Emperor,
+Running Wild, Chastain, Possessed and Armored Saint came out first. Metallica came 71st and Motörhead 831st: the guitars
+of Fastway and the drums of King Diamond do not lead there.
 
 **What to keep in mind.**
 
-- The parts overlap. The closeness of two bands on the guitars and on the atmosphere correlates at 0.70, on the drums and
-  the atmosphere at 0.60, the other pairs between 0.28 and 0.49. A line-up with one band on the guitars and another on the
-  atmosphere asks for a compromise.
+- The parts overlap. The closeness of two bands on the guitars and on the atmosphere correlates at 0.73, on the drums
+  and the atmosphere at 0.63, the other pairs between 0.31 and 0.51. A line-up with one band on the guitars and another
+  on the atmosphere asks for a compromise.
 - Production is part of what is measured. Bands recorded in the same years come out closer than their playing alone.
-- No band comes out for everything. In 5,000 random line-ups the most frequent band was among the first ten in 2.4 % of them.
+- No band comes out for everything. In 5,000 random line-ups the most frequent band was among the first ten in 2.8 % of
+  them.
 - The public line-ups have gaps. Lead singers that they lack or have wrong were corrected by hand for the better known
   bands. In years with two lead singers the songs count for neither, because the data does not say who sings which.
 - The year beside a song is that of the record the recording was taken from. A compilation or a concert gives no year,
@@ -186,88 +192,91 @@ drums of King Diamond do not lead there.
 
 ## Musical fingerprints
 
-**The question.** Can a band be recognised without its singer, or from its bass alone? 4,382 albums of 799 bands were each
-played once to a recogniser that knew the band only from its other albums. It had to find the right band among 1,110 to
-1,129. In the middle an album is three songs, one minute of each.
+**The question.** Can a band be recognised without its singer, or from its bass alone? 5,291 albums of 903 bands were
+each played once to a recogniser that knew the band only from its other albums. It had to find the right band among
+1,153 to 1,177. In the middle an album is three songs, one minute of each.
 
 **What is one album.** Records of a band that share a song, or nearly the same sound, or a name count as one. Otherwise a
 song could be known from a compilation when its album is heard. The albums of each band, in the order of their years, are
 dealt in turn into five rounds; in each round everything is learned again without that round's albums. Every band with at
 least three known songs is a possible answer.
 
-**The recogniser.** One each for the voice, the guitars, the bass and the drums, built like the measure of the dream band
-search above: the separated track's embedding and its named descriptors, and the directions in which bands differ most,
-compared with how much the songs and albums of one band differ. Here all directions are kept. A band is the average
-direction of its known songs, an album that of its songs. How close an album is to each band is expressed in standard
-deviations over all bands, and for a combination of parts these values are added with fixed weights: voice 1.05, guitars
-0.81, drums 0.53, bass 0.46. The weights were learned on the other rounds and came out the same, within 0.01, in all five.
-Keyboards are on the same track as the guitars.
+**The recogniser.** One each for the voice, the guitars, the bass and the drums, built like the measure of the dream
+band search above: the separated track's embedding and its named descriptors, and the directions in which bands differ
+most, compared with how much the songs and albums of one band differ. Here all directions are kept. A band is the
+average direction of its known songs, an album that of its songs. How close an album is to each band is expressed in
+standard deviations over all bands, and for a combination of parts these values are added with fixed weights: voice
+1.05, guitars 0.81, drums 0.53, bass 0.46. The weights were learned on the other rounds, on the data of 17 December,
+came out the same, within 0.01, in all five, and were kept. Keyboards are on the same track as the guitars.
 
 | What is heard | Named at once (95 % interval) | Among the first ten | Middle place |
 |---|---:|---:|---:|
-| All four parts | 44.0 % (41.6 to 46.4) | 69.8 % | 2 |
-| Without the bass | 42.1 % (39.7 to 44.5) | 68.1 % | 3 |
-| Without the drums | 40.9 % (38.5 to 43.4) | 67.2 % | 3 |
-| Without the guitars | 37.4 % (35.0 to 39.7) | 64.0 % | 4 |
-| Without the singer | 31.1 % (28.8 to 33.6) | 57.8 % | 6 |
-| Voice alone | 24.0 % (21.9 to 26.1) | 49.7 % | 11 |
-| Guitars alone | 18.3 % (16.4 to 20.1) | 44.0 % | 16 |
-| Drums alone | 11.7 % (10.2 to 13.4) | 31.3 % | 36 |
-| Bass alone | 7.9 % (6.8 to 9.2) | 26.7 % | 47.5 |
-| The whole recording, not separated | 27.3 % (25.1 to 29.6) | 54.7 % | 8 |
+| All four parts | 43.0 % (40.7 to 45.3) | 68.8 % | 2 |
+| Without the bass | 40.9 % (38.7 to 43.5) | 67.3 % | 3 |
+| Without the drums | 40.1 % (37.7 to 42.6) | 66.6 % | 3 |
+| Without the guitars | 36.3 % (34.0 to 38.7) | 63.3 % | 4 |
+| Without the singer | 29.7 % (27.5 to 31.8) | 56.9 % | 6 |
+| Voice alone | 23.1 % (21.2 to 25.1) | 49.4 % | 11 |
+| Guitars alone | 17.8 % (16.1 to 19.7) | 42.9 % | 17 |
+| Drums alone | 11.0 % (9.7 to 12.3) | 30.9 % | 37 |
+| Bass alone | 7.5 % (6.4 to 8.6) | 25.6 % | 50 |
+| The whole recording, not separated | 26.0 % (23.8 to 28.2) | 53.7 % | 8 |
 
 Luck names 0.1 % at once and has 0.9 % among the first ten. The intervals come from resampling whole bands 1,000 times.
 
-**Is it the band, or its style and its years?** The right band was placed once more among the bands of the same style only,
-as far as they have known songs from within five years of the album: 81 bands in the middle, so luck names 2.1 % at once.
-The voice names 40 %, the guitars 31 %, the drums 23 %, the bass 20 %, everything but the singer 42 %, all four parts 54 %.
-Style and years explain a part, not the result.
+**Is it the band, or its style and its years?** The right band was placed once more among the bands of the same style
+only, as far as they have known songs from within five years of the album: 81 bands in the middle, so luck names 2.0 %
+at once. The voice names 40 %, the guitars 30 %, the drums 22 %, the bass 19 %, everything but the singer 41 %, all four
+parts 53 %. Style and years explain a part, not the result.
 
-**Does the voice leak into the other tracks?** No separation is perfect. 244 albums have both sung songs and songs without
-singing. If a leaking voice gave the band away, the instruments would do worse on the songs without singing. Together they
-do not: the typical place is 1.15 times as far back, with an interval from 0.91 to 1.45. The bass alone does a little worse
-there (1.35 times, 1.07 to 1.7).
+**Does the voice leak into the other tracks?** No separation is perfect. 270 albums have both sung songs and songs
+without singing. If a leaking voice gave the band away, the instruments would do worse on the songs without singing.
+Together they do so by a little at most: the typical place is 1.23 times as far back, with an interval from 0.98 to
+1.55. The bass alone does worse there (1.38 times, 1.10 to 1.74), the guitars not at all.
 
-**After a change of singer.** 74 bands were learned from the albums with one singer only, the one with the most albums, and
-then heard on 210 albums with others. An album from other years is harder in any case, so the comparison is 197 bands that
-kept one singer, their careers cut in two at a random point, at the same distance in years. Among the first ten:
+**After a change of singer.** 91 bands were learned from the albums with one singer only, the one with the most albums,
+and then heard on 275 albums with others. An album from other years is harder in any case, so the comparison is 229
+bands that kept one singer, their careers cut in two at a random point, at the same distance in years. Among the first
+ten:
 
 | What is heard | A new singer | The same singer | Difference (95 % interval) |
 |---|---:|---:|---:|
-| Voice | 11.9 % | 36.9 % | -25 points (-32 to -18) |
-| Guitars | 24.8 % | 24.9 % | 0 points (-9 to 9) |
-| Bass | 12.4 % | 14.9 % | -3 points (-9 to 5) |
-| Drums | 7.6 % | 16.5 % | -9 points (-15 to -2) |
-| Without the singer | 32.4 % | 32.9 % | -0.5 points (-10 to 9) |
-| All four parts | 28.6 % | 46.1 % | -17.5 points (-27 to -8) |
+| Voice | 14.5 % | 40.0 % | -25.5 points (-32 to -18) |
+| Guitars | 28.0 % | 25.7 % | 2 points (-6 to 11) |
+| Bass | 13.8 % | 15.0 % | -1 points (-7 to 5) |
+| Drums | 10.2 % | 18.4 % | -8 points (-14 to -2) |
+| Without the singer | 32.7 % | 33.2 % | -0.5 points (-9 to 9) |
+| All four parts | 32.0 % | 48.7 % | -17 points (-26 to -7) |
 
 Without the singer, the band is found as often as one that kept its singer. The drums lose something, perhaps because other
 members change with the singer; the test does not look at that.
 
-**Where the voice leads.** 30 singers are heard in two or more bands of the data. On an album of one of them, the singer's other band
-stands in place 83 (in the middle of 209 albums) by the voice, and in places 319 to 383 by the guitars, the drums and the bass.
+**Where the voice leads.** 34 singers are heard in two or more bands of the data. On an album of one of them, the
+singer's other band stands in place 75 (in the middle of 246 albums) by the voice, and in places 285 to 364 by the
+guitars, the drums and the bass.
 
 **Years.** The bands that kept one singer also show what time does. Share of albums with the band among the first ten, by the
 distance in years between the album and those the band was known from:
 
 | Years between | Albums | All four parts | Without the singer | Voice |
 |---|---:|---:|---:|---:|
-| 0 to 2 | 589 | 63 % | 50 % | 48 % |
-| 3 to 5 | 569 | 55 % | 38 % | 45 % |
-| 6 to 10 | 511 | 44 % | 31 % | 33 % |
-| 11 or more | 956 | 19 % | 11 % | 19 % |
+| 0 to 2 | 624 | 69 % | 53 % | 50 % |
+| 3 to 5 | 670 | 55 % | 36 % | 48 % |
+| 6 to 10 | 704 | 42 % | 27 % | 36 % |
+| 11 or more | 1,209 | 23 % | 11 % | 23 % |
 
-**Wrong answers.** Of the 2,455 wrong answers with all four parts, 62 name a band that shares a musician with the right one:
-2.5 % (1.8 to 3.3). A wrong answer taken from any other album would do so in 0.2 % of the cases, one from an album of the same
-style in 0.45 %, one from an album of the same style and within five years in 0.52 %. The recogniser was never told who played
-where.
+**Wrong answers.** Of the 3,018 wrong answers with all four parts, 59 name a band that shares a musician with the right
+one: 2.0 % (1.4 to 2.6). A wrong answer taken from any other album would do so in 0.17 % of the cases, one from an album
+of the same style in 0.39 %, one from an album of the same style and within five years in 0.46 %. The recogniser was
+never told who played where.
 
-**One band at a time.** The page gives each band a typical place for each part: the geometric mean of the places of its albums.
-That is a mean of few albums, so it was tested on two halves of a band's albums that never met, for the 310 bands with six or
-more. Both halves name the same best part for 45 % of these bands (luck: about a third). The page names a best part only
-where it stays the best in nearly all resampled sets of the band's albums (91 of 799 bands), and there the halves agree in 85 %.
-For the three lists: of the first 15 of one half, 93 % stand in the best third of the other half for the rhythm section, 73 % for
-the voice, 57 % for "everything but the voice" (luck: 33 %). The last list is the least certain one.
+**One band at a time.** The page gives each band a typical place for each part: the geometric mean of the places of its
+albums. That is a mean of few albums, so it was tested on two halves of a band's albums that never met, for the 391
+bands with six or more. Both halves name the same best part for 47 % of these bands (luck: about a third). The page
+names a best part only where it stays the best in nearly all resampled sets of the band's albums (109 of 903 bands), and
+there the halves agree in 80 %. For the three lists: of the first 15 of one half, 87 % stand in the best third of the
+other half for the rhythm section, 83 % for the voice, 63 % for "everything but the voice" (luck: 33 %). The last list
+is the least certain one.
 
 **What to keep in mind.**
 
@@ -279,12 +288,12 @@ the voice, 57 % for "everything but the voice" (luck: 33 %). The last list is th
 
 ## The essential collection
 
-**The question.** How few albums cover all of metal, as far as it can be heard? Any of 3,938 studio albums by 879 bands can
-be chosen: those of the metal styles that MusicBrainz lists as an album, not as a compilation or a concert, and of which at
-least three songs were measured. To be covered are 3,200 songs, 400 from each of eight styles: proto-metal, traditional
-heavy metal, doom, thrash, power, progressive, death, and black together with folk and Viking metal. Within a style every
-band gives the same number of songs, or all it has, so neither a large style nor a large catalogue counts more. Pieces under
-90 seconds, covers, live and demo versions are not asked for.
+**The question.** How few albums cover all of metal, as far as it can be heard? Any of 4,873 studio albums by 978 bands
+can be chosen: those of the metal styles that MusicBrainz lists as an album, not as a compilation or a concert, and of
+which at least three songs were measured. To be covered are 3,200 songs, 400 from each of eight styles: proto-metal,
+traditional heavy metal, doom, thrash, power, progressive, death, and black together with folk and Viking metal. Within
+a style every band gives the same number of songs, or all it has, so neither a large style nor a large catalogue counts
+more. Pieces under 90 seconds, covers, live and demo versions are not asked for.
 
 **When a song is covered.** The whole recording is compared, not the separated parts. The measure is built like that of the
 dream band search above, from two embeddings and the named descriptors, with the 24 directions in which bands differ most. A
@@ -293,87 +302,92 @@ middle value of all pairs of songs that share an album. That limit is taken for 
 percentage below, so the page offers two more: a loose one, which three quarters of the pairs of one album reach, and a fine
 one, which one quarter reaches.
 
-**Does "close" mean anything?** This was tested with songs of bands the measure had never seen. Of all pairs of songs by two
-different bands 0.63 % are close. Among those, pairs from the same scene, such as the American thrash of the eighties, are
-6.6 times as frequent as among all pairs, and pairs of bands that ListenBrainz or Deezer list as similar 3.2 times. With the
-loose limit it is 4.8 and 2.5 times, with the fine one 8.4 and 3.7.
+**Does "close" mean anything?** This was tested with songs of bands the measure had never seen. Of all pairs of songs by
+two different bands 0.60 % are close. Among those, pairs from the same scene, such as the American thrash of the
+eighties, are 6.4 times as frequent as among all pairs, and pairs of bands that ListenBrainz or Deezer list as similar
+5.0 times. With the loose limit it is 4.6 and 3.6 times, with the fine one 8.0 and 3.7.
 
 **Choosing.** The shelf grows one album at a time, in one of three ways.
 
-- *Essentials.* An album gets two points for each song it newly covers and five for each band that names the album's band as
-  an influence and has none of its influences on the shelf yet. Many albums add nearly the same, so of all that reach seven
-  tenths of the best score, the one that most people have played on ListenBrainz is taken.
+- *Essentials.* An album gets two points for each song it newly covers and five for each band that names the album's
+  band as an influence and has none of its influences on the shelf yet. Many albums add nearly the same, so of all that
+  reach seven tenths of the best score, the one that most people have played on ListenBrainz is taken.
 - *Most songs.* The album that adds the most songs, whoever made it.
-- *Hidden.* The same, among the 1,895 albums that fewer than 100 people have played there.
+- *Hidden.* The same, among the 2,489 albums that fewer than 100 people have played there.
 
 | Share of the songs covered by | 1 album | 10 | 25 | 50 | 100 | Albums for half |
 |---|---:|---:|---:|---:|---:|---:|
-| Essentials | 3.2 % | 32.4 % | 49.3 % | 63.8 % | 79.0 % | 26 |
-| Most songs | 11.4 % | 40.4 % | 56.4 % | 69.3 % | 82.2 % | 18 |
-| Hidden | 8.9 % | 36.6 % | 52.8 % | 66.7 % | 80.0 % | 22 |
-| The best known, one per band | 0.5 % | 8.3 % | 27.8 % | 47.4 % | 61.2 % | 58 |
-| The best known | 0.5 % | 10.4 % | 14.5 % | 32.4 % | 45.6 % | 131 |
-| Drawn at random | 2.2 % | 16.8 % | 31.4 % | 45.1 % | 59.0 % | 64 |
+| Essentials | 3.7 % | 35.0 % | 52.1 % | 67.4 % | 81.1 % | 23 |
+| Most songs | 11.3 % | 41.8 % | 58.8 % | 71.8 % | 84.7 % | 16 |
+| Hidden | 9.8 % | 40.0 % | 56.6 % | 69.5 % | 82.1 % | 18 |
+| The best known, one per band | 0.6 % | 8.8 % | 27.9 % | 50.1 % | 63.5 % | 50 |
+| The best known | 0.6 % | 10.2 % | 15.4 % | 33.6 % | 48.2 % | 114 |
+| Drawn at random | 2.1 % | 17.8 % | 33.4 % | 48.0 % | 62.4 % | 55 |
 
-The last line is the mean of 200 draws; nine in ten of them cover between 26.2 and 36.5 % with 25 albums. The 25 best known
-albums come from only 11 bands. All 3,938 albums together cover 98.8 %. With the loose limit 25 essentials cover 94.2 %, with
-the fine one 18.6 %; half takes 4 albums and 170.
+The last line is the mean of 200 draws; nine in ten of them cover between 28.6 and 38.1 % with 25 albums. The 25 best
+known albums come from only 11 bands. All 4,873 albums together cover 99.6 %. With the loose limit 25 essentials cover
+95.0 %, with the fine one 20.6 %; half takes 4 albums and 156.
 
-**History.** 225 bands of these styles name an influence that is among them too ([document 5](05-documented-influences.md)).
-With the 25 essentials 79 % of them find one of theirs on the shelf, with the 25 albums that add the most songs 19 %, with the
-25 hidden ones 0.4 %, a single band.
+**History.** 242 bands of these styles name an influence that is among them too ([document
+5](05-documented-influences.md)). With the 25 essentials 76 % of them find one of theirs on the shelf, with the 25
+albums that add the most songs 14 %, with the 25 hidden ones 4 %, nine bands.
 
 **Lists of the greatest albums.** Three published lists, as far as their albums are in the data:
 
 | List | Albums | In the data | They cover | As many essentials | As many at random |
 |---|---:|---:|---:|---:|---:|
-| Rolling Stone, 2017 | 100 | 45 | 39.3 % | 61.8 % | 43.1 % |
-| Consequence, 2025 | 76 | 30 | 27.1 % | 53.8 % | 35.1 % |
-| SPIN, 2002 | 40 | 17 | 15.4 % | 41.0 % | 24.4 % |
+| Rolling Stone, 2017 | 100 | 46 | 41.3 % | 65.6 % | 46.0 % |
+| Consequence, 2025 | 76 | 30 | 27.6 % | 55.8 % | 37.0 % |
+| SPIN, 2002 | 40 | 17 | 17.4 % | 44.2 % | 25.9 % |
 
 They were made to name the best albums, not to cover the most, so the comparison says nothing against them. It says that the
 greatest albums and the widest shelf are two different things.
 
-**Is it the songs that were drawn?** The share is not. 41,986 other songs had no say in the choice, and the 25 essentials cover
-46.6 % of them, every band of a style counting the same. When half of the bands chooses from its own albums and the songs of the
-other half are to be covered, 25 essentials reach 44.0 %, 25 random albums of the same bands 30.8 %. The names are another
-matter. In ten further draws two shelves of 25 share 43 % of their albums on average. Only Paranoid by Black Sabbath is on all
-ten, and 88 albums are on at least one.
+**Is it the songs that were drawn?** The share is not. 51,045 other songs had no say in the choice, and the 25
+essentials cover 50.1 % of them, every band of a style counting the same. When half of the bands chooses from its own
+albums and the songs of the other half are to be covered, 25 essentials reach 45.6 %, 25 random albums of the same bands
+32.2 %. The names are another matter. In ten further draws two shelves of 25 share 46 % of their albums on average.
+Three albums are on all ten: The Dethalbum by Dethklok, Bible of the Beast by Powerwolf and Ashes Against the Grain by
+Agalloch. 89 albums are on at least one.
 
-**Is it the measure?** The data hold far more heavy metal than death metal, and a measure tells best apart what it has heard
-most of. It was learned again, six times, from the same number of bands and songs of every style. Judged that way the 25
-essentials cover 40.5 %, its own best 25 cover 45.9 % and random ones 29.0 %; a quarter of the albums are the same. A first
-version of this analysis had one limit for all styles, and death metal came out as by far the most uniform one: 9.9 % of the
-pairs of songs by two of its bands were close, in no other style more than 5.8 %. With the evenly taught measure it was 2 %, and
-doom and proto-metal had more. The finding was dropped, and the limit is now taken for each style by itself.
+**Is it the measure?** The data hold far more heavy metal than death metal, and a measure tells best apart what it has
+heard most of. It was learned again, six times, from the same number of bands and songs of every style. Judged that way
+the 25 essentials cover 41.2 %, its own best 25 cover 46.0 % and random ones 28.5 %; a quarter of the albums are the
+same. A first version of this analysis had one limit for all styles, and death metal came out as by far the most uniform
+one: 9.9 % of the pairs of songs by two of its bands were close, in no other style more than 5.8 %. With the evenly
+taught measure it was 2 %, and doom and proto-metal had more. The finding was dropped, and the limit is now taken for
+each style by itself.
 
-**How good can a list be?** No 25 albums can cover more than 71.5 %; that is an upper bound, not a list that exists. The list by
-most songs covers 56.4 %, and exchanging single albums for as long as anything is gained adds 0.3 points.
+**How good can a list be?** No 25 albums can cover more than 73.7 %; that is an upper bound, not a list that exists. The
+list by most songs covers 58.8 %, and exchanging single albums for as long as anything is gained adds 0.6 points.
 
 **Style by style.** The number of albums that cover half of a style, and its widest album, counted over all its songs:
 
 | Style | Albums for half | In twelve other tests | Widest album | It covers |
 |---|---:|---:|---|---:|
-| Proto-metal | 3 | 3 to 4 | Captain Beyond, Captain Beyond | 37.6 % |
-| Traditional heavy metal | 13 | 8 to 14 | Wild Dogs, Wild Dogs | 6.6 % |
-| Doom metal | 7 | 6 to 8 | Apostle of Solitude, Of Woe and Wounds | 31.2 % |
-| Thrash metal | 9 | 8 to 17 | Excel, The Joke's on You | 14.9 % |
-| Power metal | 3 | 3 to 4 | Helloween, Rabbit Don't Come Easy | 35.0 % |
-| Progressive metal | 3 | 3 to 4 | Avantasia, The Metal Opera | 30.6 % |
-| Death metal | 11 | 11 to 19 | Bolt Thrower, War Master | 16.8 % |
-| Black, folk and Viking metal | 2 | 2 to 4 | Enslaved, Isa | 39.1 % |
+| Proto-metal | 3 | 3 | April Wine, April Wine | 38.1 % |
+| Traditional heavy metal | 10 | 7 to 12 | Burning Starr, Blaze of Glory | 7.6 % |
+| Doom metal | 5 | 4 to 7 | Mirror of Deception, A Smouldering Fire | 32.5 % |
+| Thrash metal | 9 | 8 to 24 | Hobbs' Angel of Death, Hobbs' Angel of Death | 13.6 % |
+| Power metal | 4 | 3 to 5 | Helloween, My God-Given Right | 31.9 % |
+| Progressive metal | 3 | 3 to 4 | Andre Matos, The Turn of the Lights | 29.2 % |
+| Death metal | 9 | 8 to 20 | Thanatos, Angelic Encounters | 21.4 % |
+| Black, folk and Viking metal | 3 | 2 to 4 | Cruachan, The Living and the Dead | 41.6 % |
 
-The other tests are eight more draws of songs and four measures taught evenly. What holds in all of them is the division: two to
-four albums for four of the styles, six to eight for doom, eight or more for the other three. The name of the widest album often
-changes, because others are close behind it: the second by about one point at most, in death metal by 2.4.
+The other tests are eight more draws of songs and four measures taught evenly. What holds in all of them is the
+division: two to five albums for four of the styles, four to seven for doom, seven or more for the other three. The name
+of the widest album often changes, because others are close behind it: the second by less than two points in every
+style.
 
 **What to keep in mind.**
 
 - This is about sound. It says nothing about how good an album is, nor about its lyrics.
-- An album stands for the songs that were measured: ten in the middle case and 27 at most, bonus tracks of the edition included.
-- "Metal" is the data set. Bands that belong in any such list are missing from it, among them Death, Morbid Angel, Opeth and
-  Pantera, and nu metal, metalcore and grindcore hardly appear.
-- How well known an album is comes from one service, read on 23 December 2026. Its users are not a cross-section of all listeners.
+- An album stands for the songs that were measured: ten in the middle case and 27 at most, bonus tracks of the edition
+  included.
+- "Metal" is the data set. Bands that belong in any such list are missing from it, among them Death, Morbid Angel, Opeth
+  and Pantera, and nu metal, metalcore and grindcore hardly appear.
+- How well known an album is comes from one service, read on 23 and 24 December 2026. Its users are not a cross-section
+  of all listeners.
 
 ## The two halves of a song
 
@@ -409,57 +423,58 @@ never compared with all songs. It is placed among the twentieth of the songs who
 
 **Is it a measure of change?** Three tests.
 
-- *A song against its neighbours.* In 80 of 100 songs (80 to 81 when the bands are drawn again) the second window is closer to the first window of
-  its own song than to the first window of another song of the same release.
+- *A song against its neighbours.* In 80 of 100 songs (80 to 81 when the bands are drawn again) the second window is
+  closer to the first window of its own song than to the first window of another song of the same release.
 - *Known changes.* For the songs whose instruments were separated, the share of each window with singing and with lead
-  guitar is known (next paragraph). 1,283 songs in which both stay nearly the same, singing within 10 points and lead
-  guitar within 5, were set against 5,767 in which one changes much, singing by more than 40 points or lead guitar by
+  guitar is known (next paragraph). 1,517 songs in which both stay nearly the same, singing within 10 points and lead
+  guitar within 5, were set against 6,998 in which one changes much, singing by more than 40 points or lead guitar by
   more than 30. Of a changed song and an unchanged one, the measure gives the changed one the larger distance in 79 of
-  100 cases (50 would be luck), in every style between 71 (doom) and 83 (thrash and speed).
-- *Songs many know.* 45 songs were written down before the result of any song was looked at; 40 of them are in the data set.
-  Their places, from the most change: Bohemian Rhapsody 96, Gutter Ballet 95, Victim of Changes 94, War Pigs 90, Black
-  Sabbath 89, Beyond The Realms of Death 88, Solitude 87, Black Metal 85, One 80, Orion (Instrumental) 78, Stairway To
-  Heaven 77, Thunderstruck 76, Holy Diver 72, Halloween 67, Raining Blood 64, Hangar 18 53, The Trooper 50, Highway Star 50,
-  Battle Hymn 47, Master of Puppets 46, Painkiller 43, Ace of Spades 37, One Rode To Asa Bay 37, Heaven And Hell 36, Rime of
-  The Ancient Mariner 31, Angel of Death 29, 2112 28, Keeper of The Seven Keys 26, Satan's Fall 25, Holy Wars...The
-  Punishment Due 24, Pleasure To Kill 24, Paranoid 15, Fade To Black 14, Welcome Home (Sanitarium) 14, Forever My Queen 12,
-  Born Too Late 6, Hallowed Be Thy Name 5, Stargazer 5, Xanadu 2, Funeralopolis 2.
-  The first window of Bohemian Rhapsody falls
-  in the ballad and the second in the opera; the second window of Victim of Changes is 12 dB quieter than the first. Fade
-  to Black and Welcome Home (Sanitarium) are misses: both go from clean verses to a heavy finale, and both stand at 14. A
-  clean guitar and a distorted one, played by the same band at the same loudness, are close in timbre.
+  100 cases (50 would be luck), in every style between 71 (doom) and 82 (heavy metal, thrash and speed).
+- *Songs many know.* 45 songs were written down before the result of any song was looked at; 40 of them are in the data
+  set. Their places, from the most change: Bohemian Rhapsody 96, Gutter Ballet 95, Victim of Changes 94, War Pigs 90,
+  Black Sabbath 89, Beyond The Realms of Death 88, Solitude 87, Black Metal 85, One 80, Orion (Instrumental) 78,
+  Stairway To Heaven 77, Thunderstruck 76, Holy Diver 72, Halloween 67, Raining Blood 64, Hangar 18 53, The Trooper 50,
+  Highway Star 50, Battle Hymn 47, Master of Puppets 46, Painkiller 43, Ace of Spades 37, One Rode To Asa Bay 37, Heaven
+  And Hell 36, Rime of The Ancient Mariner 31, Angel of Death 29, 2112 28, Keeper of The Seven Keys 26, Satan's Fall 25,
+  Holy Wars...The Punishment Due 24, Pleasure To Kill 24, Paranoid 15, Fade To Black 14, Welcome Home (Sanitarium) 14,
+  Forever My Queen 12, Born Too Late 6, Hallowed Be Thy Name 5, Stargazer 5, Xanadu 2, Funeralopolis 2. The first window
+  of Bohemian Rhapsody falls in the ballad and the second in the opera; the second window of Victim of Changes is 12 dB
+  quieter than the first. Fade to Black and Welcome Home (Sanitarium) are misses: both go from clean verses to a heavy
+  finale, and both stand at 14. A clean guitar and a distorted one, played by the same band at the same loudness, are
+  close in timbre.
 
-**Singing and lead guitar.** For up to three songs of a release the instruments were separated ([document 4](04-instrument-separation.md)). The
-share of singing is the share of a window in which the separated voice is louder than 15 % of its loudest moments. The
-share of lead guitar is the share of a window in which more than 35 % of the energy of the part with the guitars lies at
-E4 or above and one pitch stands out. Keyboards are in the same part. *The voice leaves* means: it sang for 30 % of the
-first window or more and for less than 10 % of the second. *The lead guitar comes in* means: its share rises by 20
-points or more. A voice that seems to sing for 99 % of a window is nearly always an instrument that leaked into the
-separated voice (736 songs): those are left out of the figures for the voice, and 13,282 songs remain.
+**Singing and lead guitar.** For up to three songs of a release the instruments were separated ([document
+4](04-instrument-separation.md)). The share of singing is the share of a window in which the separated voice is louder
+than 15 % of its loudest moments. The share of lead guitar is the share of a window in which more than 35 % of the
+energy of the part with the guitars lies at E4 or above and one pitch stands out. Keyboards are in the same part. *The
+voice leaves* means: it sang for 30 % of the first window or more and for less than 10 % of the second. *The lead guitar
+comes in* means: its share rises by 20 points or more. A voice that seems to sing for 99 % of a window is nearly always
+an instrument that leaked into the separated voice (848 songs): those are left out of the figures for the voice, and
+16,003 songs remain.
 
 **By style and by decade.** Every band counts once, with the mean of its songs, so a large catalogue weighs no more than a
 small one. The ranges say where 95 of 100 means lie when the bands are drawn again.
 
 | Style | Bands | Place (50 is the middle) | Singing, first to second window, % | Lead guitar, first to second, % | The voice leaves, in 100 songs | The lead guitar comes in, in 100 songs |
 |---|---|---|---|---|---|---|
-| Progressive | 48 | 59.2 (56.4 to 62.0) | 58 to 40 | 25 to 32 | 21 (16 to 27) | 24 (20 to 28) |
-| Power | 87 | 52.6 (50.7 to 54.4) | 67 to 37 | 21 to 32 | 27 (23 to 32) | 28 (24 to 32) |
-| Proto-metal and hard rock | 25 | 50.9 (47.0 to 55.2) | 50 to 36 | 32 to 36 | 16 (10 to 22) | 18 (11 to 25) |
-| Heavy metal | 634 | 50.0 (49.1 to 50.7) | 63 to 35 | 24 to 34 | 26 (24 to 28) | 24 (22 to 25) |
-| Black, folk, Viking | 53 | 49.8 (46.4 to 53.2) | 55 to 46 | 21 to 23 | 11 (8 to 14) | 14 (11 to 17) |
-| Doom | 111 | 49.1 (47.0 to 51.1) | 51 to 35 | 20 to 24 | 22 (20 to 25) | 17 (15 to 20) |
-| Thrash and speed | 114 | 47.0 (45.1 to 49.0) | 55 to 32 | 14 to 21 | 26 (22 to 30) | 15 (12 to 18) |
-| Death | 48 | 46.0 (42.7 to 49.4) | 51 to 35 | 14 to 17 | 18 (14 to 23) | 10 (7 to 14) |
-| **All eight** | 1,120 | 50.0 | 60 to 36 | 22 to 30 | 24 (23 to 26) | 21 (20 to 23) |
+| Progressive | 48 | 59.2 (56.4 to 62.0) | 58 to 38 | 24 to 32 | 22 (18 to 27) | 25 (21 to 30) |
+| Power | 87 | 52.6 (50.7 to 54.4) | 69 to 38 | 21 to 31 | 27 (23 to 31) | 29 (26 to 33) |
+| Proto-metal and hard rock | 25 | 50.9 (47.0 to 55.2) | 49 to 36 | 32 to 36 | 16 (10 to 22) | 18 (11 to 24) |
+| Heavy metal | 634 | 50.0 (49.1 to 50.7) | 64 to 36 | 24 to 34 | 26 (24 to 27) | 24 (23 to 26) |
+| Black, folk, Viking | 53 | 49.8 (46.4 to 53.2) | 55 to 45 | 21 to 23 | 12 (10 to 15) | 14 (11 to 16) |
+| Doom | 111 | 49.1 (47.0 to 51.1) | 51 to 35 | 20 to 25 | 22 (20 to 25) | 17 (15 to 20) |
+| Thrash and speed | 114 | 47.0 (45.1 to 49.0) | 55 to 32 | 14 to 21 | 25 (22 to 29) | 16 (14 to 19) |
+| Death | 48 | 46.0 (42.7 to 49.4) | 51 to 36 | 15 to 18 | 16 (12 to 21) | 10 (7 to 14) |
+| **All eight** | 1,120 | 50.0 | 60 to 36 | 22 to 30 | 24 (23 to 25) | 22 (21 to 23) |
 
 | Decade of the record | Bands | Lead guitar in the second window, % | The same, heavy metal alone | Place |
 |---|---|---|---|---|
 | 1970s | 65 | 39 (36 to 43) | 42 (39 to 46) | 54.5 (51.4 to 57.6) |
 | 1980s | 574 | 34 (33 to 35) | 37 (36 to 38) | 49.6 (48.5 to 50.5) |
-| 1990s | 467 | 25 (23 to 26) | 29 (27 to 31) | 51.8 (50.8 to 52.9) |
+| 1990s | 467 | 25 (24 to 26) | 30 (28 to 32) | 51.8 (50.8 to 52.9) |
 | 2000s | 521 | 27 (26 to 28) | 31 (29 to 32) | 50.2 (49.1 to 51.3) |
-| 2010s | 559 | 30 (29 to 32) | 33 (31 to 35) | 49.3 (48.3 to 50.3) |
-| 2020s | 362 | 31 (29 to 33) | 36 (33 to 38) | 46.6 (45.1 to 47.9) |
+| 2010s | 559 | 31 (30 to 32) | 34 (32 to 35) | 49.3 (48.3 to 50.3) |
+| 2020s | 362 | 32 (30 to 33) | 36 (34 to 38) | 46.6 (45.1 to 47.9) |
 
 The lead guitar's dip in the 1990s is there within heavy metal alone, so it is not only the arrival of styles that use it
 less. The place of the songs falls a little from the 1970s to the 2020s. That may be the writing, and it may be the
@@ -471,8 +486,9 @@ Between the two windows the loudness itself hardly moves: in 67 of 100 songs it 
 **A band's place.** Bands with ten songs or more are placed. Is the place a trait of the band? Its releases were put in
 order and every second one set aside: across 810 bands with six songs or more on each side the two halves agree with a
 correlation of 0.48 (0.45 when each band is compared with its own style only). That separates the ends, Motörhead or
-Electric Wizard from Pink Floyd or Queen, and does not rank neighbours. For "the voice leaves" and "the lead guitar comes in"
-the same test gives 0.34 and 0.27: too little to say much about one band, so the page shows them as plain counts.
+Electric Wizard from Pink Floyd or Queen, and does not rank neighbours. For "the voice leaves" and "the lead guitar
+comes in" the same test gives 0.36 and 0.29: too little to say much about one band, so the page shows them as plain
+counts.
 
 **What to keep in mind.**
 
@@ -640,9 +656,9 @@ follows the calendar gets 50.
 
 **Every suspect alone.** For each measure, the direction was set from the question before the judgments were compared
 (lower is heavier for the lowest note, more is heavier for loudness). The table gives the number of pairs of 100 in
-which the album called heavier has more of what was expected; 50 is luck. The ranges say where 95 of 100 values lie
-when the bands are drawn again. The measures of the last four groups come from the separated instruments, which 70 of
-the 107 judgments have for both albums.
+which the album called heavier has more of what was expected; 50 is luck. The ranges say where 95 of 100 values lie when
+the bands are drawn again. The measures of the last four groups come from the separated instruments, which 87 of the 107
+judgments have for both albums.
 
 | Group | Measure | Expected | Right of 100 |
 |---|---|---|---|
@@ -663,18 +679,18 @@ the 107 judgments have for both albums.
 |  | Loudness | more | 55.5 (45.8 to 65.4) |
 | Top end | Brightness | more | 61.1 (52.0 to 70.0) |
 |  | Energy in the highs | more | 59.4 (49.5 to 69.2) |
-| Guitars | Tremolo picking | more | 63.7 (55.2 to 72.3) |
-|  | Level in the mix | more | 56.5 (44.2 to 70.6) |
-|  | Lowest note | less | 55.4 (44.6 to 66.2) |
-|  | Notes a second | more | 55.2 (44.2 to 67.8) |
-| Bass | Lowest note | less | 54.7 (43.0 to 64.9) |
-|  | Level in the mix | more | 50.7 (40.1 to 62.5) |
-| Drums | Fast runs of the kick drum | more | 60.2 (49.7 to 70.4) |
-|  | Hits of the kick drum a second | more | 51.0 (40.0 to 63.1) |
-|  | Blast beats | more | 47.2 (36.4 to 57.9) |
-| Voice | Likeness to noise | more | 56.6 (44.1 to 69.6) |
-|  | Sung, not harsh | less | 49.3 (37.8 to 61.9) |
-|  | Pitch | less | 48.6 (37.1 to 61.4) |
+| Guitars | Tremolo picking | more | 59.6 (50.4 to 68.8) |
+|  | Level in the mix | more | 57.1 (46.3 to 69.2) |
+|  | Lowest note | less | 56.0 (45.1 to 66.1) |
+|  | Notes a second | more | 55.1 (45.8 to 65.9) |
+| Bass | Lowest note | less | 55.3 (44.3 to 65.0) |
+|  | Level in the mix | more | 52.5 (41.8 to 62.3) |
+| Drums | Fast runs of the kick drum | more | 57.1 (46.9 to 67.3) |
+|  | Hits of the kick drum a second | more | 52.9 (43.1 to 64.5) |
+|  | Blast beats | more | 47.4 (38.2 to 57.2) |
+| Voice | Likeness to noise | more | 56.7 (45.0 to 69.1) |
+|  | Sung, not harsh | less | 49.8 (40.3 to 60.6) |
+|  | Pitch | less | 47.6 (37.7 to 58.3) |
 
 An album called heavier has more notes a second, and its tempo is no higher: a band gets heavier by putting more notes
 into the bar. Its riffs move by a semitone more often, it has more bass and more top end at once, and its spectrum is
@@ -693,8 +709,8 @@ Two things were tried to improve on it, and neither did.
 
 - *Teaching the weights.* A logistic regression on the differences of the pairs, tested on bands it had not seen,
   reaches 64.2 of 100 (54.9 to 72.1). 107 judgments are too few to learn six weights from.
-- *The separated instruments.* On the 70 judgments whose albums both have them, the six characteristics reach 70.8 and
-  the six with the four instrument groups 65.4.
+- *The separated instruments.* On the 87 judgments whose albums both have them, the six characteristics reach 72.6 and
+  the six with the four instrument groups 66.4.
 
 **Albums many know.** 33 pairs of one band's albums, of which nearly every listener would name the same one as the
 heavier, were written down before the score of any album was looked at. Both albums of 20 pairs are in the collection
@@ -710,16 +726,16 @@ place of the sum among all albums (0 the lightest, 100 the heaviest).
 
 | Style | Albums | Low end | Notes and tempo | Wall of sound | Dark harmony | Loud and pressed | Top end | Guitars | Bass | Drums | Voice | Place |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Thrash and speed | 556 | +0.2 | +0.7 | +0.9 | +0.7 | +0.1 | +0.3 | +0.2 | -0.1 | +0.4 | +0.6 | 83 |
-| Death | 212 | +0.3 | +0.5 | +0.8 | +0.5 | +0.2 | +0.3 | +0.3 | +0.3 | +0.8 | +1.6 | 82 |
-| Power | 590 | +0.1 | +0.3 | 0.0 | +0.1 | 0.0 | +0.2 | +0.1 | -0.1 | +0.5 | +0.1 | 58 |
-| Heavy metal | 2,379 | -0.1 | 0.0 | 0.0 | 0.0 | 0.0 | +0.1 | -0.1 | -0.1 | -0.1 | -0.1 | 50 |
-| Black, folk, Viking | 339 | +0.1 | 0.0 | +0.1 | +0.1 | -0.1 | -0.1 | +0.2 | -0.2 | +0.6 | +0.6 | 49 |
-| Proto-metal and hard rock | 99 | -0.2 | -0.1 | -0.1 | -0.1 | +0.1 | 0.0 | -0.1 | -0.2 | -0.2 | +0.1 | 42 |
-| Rock | 184 | -0.2 | -0.2 | -0.2 | -0.2 | -0.7 | -0.1 | -0.3 | 0.0 | -0.2 | +0.2 | 31 |
-| Doom | 476 | 0.0 | -0.6 | -0.4 | -0.1 | -0.2 | -0.9 | -0.1 | +0.4 | -0.5 | -0.1 | 24 |
-| Progressive | 289 | 0.0 | -0.2 | -0.7 | -0.1 | -0.7 | -0.4 | -0.1 | +0.1 | -0.3 | 0.0 | 24 |
-| Other | 80 | -0.1 | -0.6 | -0.8 | -0.4 | -0.5 | -0.5 | -0.1 | +0.1 | -0.7 | -0.6 | 20 |
+| Thrash and speed | 556 | +0.2 | +0.7 | +0.9 | +0.7 | +0.1 | +0.3 | +0.1 | 0.0 | +0.5 | +0.6 | 83 |
+| Death | 212 | +0.3 | +0.5 | +0.8 | +0.5 | +0.2 | +0.3 | +0.2 | +0.2 | +0.7 | +1.6 | 82 |
+| Power | 590 | +0.1 | +0.3 | 0.0 | +0.1 | 0.0 | +0.2 | +0.1 | -0.1 | +0.4 | 0.0 | 58 |
+| Heavy metal | 2,379 | -0.1 | 0.0 | 0.0 | 0.0 | 0.0 | +0.1 | 0.0 | -0.1 | -0.1 | -0.1 | 50 |
+| Black, folk, Viking | 339 | +0.1 | 0.0 | +0.1 | +0.1 | -0.1 | -0.1 | +0.2 | -0.2 | +0.6 | +0.7 | 49 |
+| Proto-metal and hard rock | 99 | -0.2 | -0.1 | -0.1 | -0.1 | +0.1 | 0.0 | -0.1 | -0.2 | -0.1 | 0.0 | 42 |
+| Rock | 184 | -0.2 | -0.2 | -0.2 | -0.2 | -0.7 | -0.1 | -0.2 | 0.0 | -0.2 | +0.1 | 31 |
+| Doom | 476 | 0.0 | -0.6 | -0.4 | -0.1 | -0.2 | -0.9 | -0.1 | +0.4 | -0.6 | -0.1 | 24 |
+| Progressive | 289 | 0.0 | -0.2 | -0.7 | -0.1 | -0.7 | -0.4 | 0.0 | +0.1 | -0.3 | 0.0 | 24 |
+| Other | 80 | -0.1 | -0.6 | -0.8 | -0.4 | -0.5 | -0.5 | -0.1 | +0.3 | -0.7 | -0.6 | 20 |
 
 The styles are heavy in different ways: death metal by its voice and drums, thrash by its speed and its dense, dark
 riffs, doom by its bass and by what it leaves out, being the slowest style and the one with the least top end. The sum
@@ -904,114 +920,114 @@ its shuffled songs, for every album of every band.
 **The question.** A band replaces its members one by one. Is it still the same band? And what moves its sound further:
 new people, or the years?
 
-**The albums.** 3,911 studio albums of 978 bands that have separated songs: three songs an album in most cases, in the
-sample of 17 December. An album is the mean of its separated songs, two or more, on the whole recording and on each of
-four separated instruments (voice, guitars, bass, drums). Every two albums of one band are a pair: 11,250 pairs.
+**The albums.** 4,794 studio albums of 1,026 bands that have separated songs: three songs an album in most cases. An
+album is the mean of its separated songs, two or more, on the whole recording and on each of four separated instruments
+(voice, guitars, bass, drums). Every two albums of one band are a pair: 15,286 pairs.
 
 **The measure.** The measure of the dream band and of the fingerprints: on every part, the directions in which bands
 differ. It is always taught on other bands than the one it is used on (the bands are dealt into five parts, and bands
-that share a musician stay together). The distance between two albums is 1 minus the cosine of their vectors. It is
-read on a scale of its own for every part. 0 is where two albums of one band stand that came out a year apart at most
-with the same player (0.428 for the whole recording). 100 is where two albums of different bands of one style stand,
-from within three years of each other and measured with the same taught measure (0.750). Two albums of different bands
-sixteen years apart stand at 165 on this scale, so the 100 is a band of the same day.
+that share a musician stay together). The distance between two albums is 1 minus the cosine of their vectors. It is read
+on a scale of its own for every part. 0 is where two albums of one band stand that came out a year apart at most with
+the same player (0.412 for the whole recording). 100 is where two albums of different bands of one style stand, from
+within three years of each other and measured with the same taught measure (0.756). Two albums of different bands
+sixteen years apart stand at 156 on this scale, so the 100 is a band of the same day.
 
-**Who played.** MusicBrainz lists the members of a band with their instruments and years. 2,616 musicians in 492 of
-the bands hold one of four roles: lead vocals, guitar, bass, drums. A member belongs to an album when the album's year
-lies between the member's first and last year in the band. Between two albums a role *stayed* when the same people
-hold it on both and none of them joined or left in one of the two years; it *changed* when nobody holds it on both;
-everything between is *partly*, and counts half. A guest is no member. A member without an instrument gets the one the
-same person holds in other bands, when that is one only. All four roles are known for 4,136 pairs of 154 bands. As a
-stricter reading, only the 205 bands count in whose list every member has an instrument and a first year.
+**Who played.** MusicBrainz lists the members of a band with their instruments and years. 2,699 musicians in 515 of the
+bands hold one of four roles: lead vocals, guitar, bass, drums. A member belongs to an album when the album's year lies
+between the member's first and last year in the band. Between two albums a role *stayed* when the same people hold it on
+both and none of them joined or left in one of the two years; it *changed* when nobody holds it on both; everything
+between is *partly*, and counts half. A guest is no member. A member without an instrument gets the one the same person
+holds in other bands, when that is one only. All four roles are known for 5,180 pairs of 170 bands. As a stricter
+reading, only the 211 bands count in whose list every member has an instrument and a first year.
 
 **The years and the people.** How far two albums stand apart, by the years between them and by how many of the four
 roles were replaced (pairs in brackets; empty where there are fewer than 20):
 
 | Replaced | 0 to 1 years | 2 to 3 | 4 to 6 | 7 to 10 | 11 to 15 | 16 and more | Added at equal years apart |
 |---|---|---|---|---|---|---|---|
-| Nobody | 0.0 (127) | −0.7 (241) | 22.0 (201) | 24.9 (119) | 39.4 (61) | 110.9 (61) |  |
-| One role | 6.5 (116) | 19.0 (237) | 26.0 (238) | 41.1 (162) | 66.2 (150) | 98.8 (223) | +9.1 (−4.8 to +23.1) |
-| Two roles | 4.3 (46) | 37.1 (135) | 43.6 (196) | 55.9 (204) | 80.6 (207) | 112.5 (418) | +20.7 (+6.7 to +34.0) |
-| Three or four |  | 12.2 (49) | 35.1 (98) | 59.9 (139) | 83.7 (159) | 121.0 (494) | +19.8 (+3.9 to +35.0) |
+| Nobody | 0.0 (140) | 0.9 (278) | 19.8 (246) | 26.2 (153) | 35.9 (83) | 89.7 (73) | |
+| One role | 7.9 (135) | 16.4 (274) | 24.6 (291) | 33.2 (220) | 52.7 (200) | 87.0 (314) | +7.5 (−4.3 to +19.1) |
+| Two roles | 4.2 (50) | 32.2 (157) | 36.4 (228) | 45.1 (247) | 69.0 (270) | 93.9 (616) | +16.0 (+4.2 to +28.1) |
+| Three or four | | 23.5 (58) | 43.3 (110) | 58.2 (158) | 67.6 (197) | 104.6 (603) | +21.3 (+6.1 to +34.7) |
 
 The last column sets every pair against the pairs of the same span of years in which nobody was replaced. Two or more
-roles replaced, taken together: +20.3 (+7.5 to +31.5). With their ranges:
+roles replaced, taken together: +18.2 (+7.4 to +29.2). With their ranges:
 
 | Years apart | Pairs | Bands | Nobody replaced | Two or more replaced |
 |---|---|---|---|---|
-| 0 to 1 | 127 and 50 | 62 and 29 | 0.0 (−15.5 to 16.0) | 1.2 (−26.3 to 34.8) |
-| 2 to 3 | 241 and 184 | 94 and 77 | −0.7 (−13.8 to 13.1) | 30.5 (12.6 to 49.1) |
-| 4 to 6 | 201 and 294 | 62 and 90 | 22.0 (6.9 to 39.1) | 40.7 (27.1 to 53.8) |
-| 7 to 10 | 119 and 343 | 41 and 85 | 24.9 (−0.7 to 50.5) | 57.5 (45.2 to 70.9) |
-| 11 to 15 | 61 and 366 | 20 and 75 | 39.4 (−0.5 to 75.2) | 81.9 (66.5 to 97.4) |
-| 16 and more | 61 and 912 | 11 and 78 | 110.9 (53.8 to 144.9) | 117.1 (100.3 to 132.9) |
+| 0 to 1 | 140 and 55 | 68 and 33 | 0.0 (−13.5 to 14.0) | 1.6 (−20.6 to 29.5) |
+| 2 to 3 | 278 and 215 | 103 and 87 | 0.9 (−9.2 to 11.6) | 29.9 (15.3 to 44.0) |
+| 4 to 6 | 246 and 338 | 77 and 99 | 19.8 (8.3 to 32.3) | 38.6 (26.8 to 50.6) |
+| 7 to 10 | 153 and 405 | 57 and 95 | 26.2 (6.1 to 43.0) | 50.2 (37.4 to 62.3) |
+| 11 to 15 | 83 and 467 | 32 and 90 | 35.9 (9.9 to 60.2) | 68.4 (53.8 to 81.6) |
+| 16 and more | 73 and 1219 | 14 and 96 | 89.7 (45.9 to 121.1) | 99.2 (85.5 to 112.7) |
 
-A band that keeps its people does not move for three years, then moves slowly, and after sixteen years stands where
-another band of its old day stands. Replacing two or more of the four adds about 20 points at any of these distances,
-which is what four to ten years add to a band that replaced nobody. After sixteen years the rows no longer differ.
-Few bands keep all four for sixteen years (61 pairs of 11 bands), so that one figure is wide.
+A band that keeps its people does not move for three years, then moves slowly, and after sixteen years stands nearly
+where another band of its old day stands. Replacing two or more of the four adds about 18 points, which is what four to
+ten years add to a band that replaced nobody. After sixteen years the rows differ little. Few bands keep all four for
+sixteen years (73 pairs of 14 bands), so that one figure is wide.
 
 The same inside bands, with all pairs at once: the distance on the logarithm of the years and on the share of the four
-roles replaced, every band against its own mean. One unit of the logarithm is worth 36.9 points (31.0 to 42.6); all
-four replaced against none, 44.3 (23.2 to 66.3). With the lists read strictly: 37.4 and 48.4 (21.6 to 72.5).
+roles replaced, every band against its own mean. One unit of the logarithm is worth 30.1 points (25.7 to 34.8); all four
+replaced against none, 44.1 (25.5 to 61.0). With the lists read strictly: 31.0 and 48.9 (29.2 to 66.4).
 
-**Which change is heard.** Pairs between which the holders of one role changed while at least one other role stayed.
-The role's own separated instrument is set against the instruments of the roles that stayed, both against pairs of the
-same years apart in which the holders stayed. The four instruments are compared in the distances as they are (their
-spreads are the same, 0.255 to 0.257) and written in points of the role's own scale. The difference is taken against
-the same difference in pairs where the role stayed, which is what the two instruments differ by without any change.
+**Which change is heard.** Pairs between which the holders of one role changed while at least one other role stayed. The
+role's own separated instrument is set against the instruments of the roles that stayed, both against pairs of the same
+years apart in which the holders stayed. The four instruments are compared in the distances as they are (their spreads
+are the same, 0.253 to 0.256) and written in points of the role's own scale. The difference is taken against the same
+difference in pairs where the role stayed, which is what the two instruments differ by without any change.
 
 | Who changed | Pairs | Bands | Own instrument | Instruments of those who stayed | Difference | The same, lists read strictly | Bands, read strictly |
 |---|---|---|---|---|---|---|---|
-| Singer | 610 | 56 | +38.3 (+25.0 to +52.6) | +13.8 (−1.1 to +28.8) | +29.0 (+11.8 to +44.6) | +24.2 (+4.1 to +41.0) | 40 |
-| Guitarists | 515 | 42 | +14.7 (−8.0 to +33.2) | −0.7 (−13.2 to +13.0) | +11.3 (−5.8 to +26.8) | +11.7 (−8.8 to +29.4) | 30 |
-| Bassist | 936 | 70 | +23.6 (+9.2 to +37.4) | +13.2 (−2.8 to +27.9) | +7.1 (−6.5 to +20.9) | +9.5 (−5.8 to +25.7) | 49 |
-| Drummer | 1,461 | 89 | +21.1 (+8.6 to +32.3) | +11.3 (−1.0 to +22.2) | +10.9 (+0.4 to +20.9) | +6.3 (−4.3 to +16.4) | 65 |
+| Singer | 808 | 62 | +37.7 (+22.3 to +53.6) | +10.3 (−3.1 to +24.1) | +30.7 (+15.7 to +45.2) | +26.6 (+9.6 to +42.8) | 44 |
+| Guitarists | 639 | 46 | +11.1 (−9.9 to +28.7) | −0.8 (−12.0 to +11.8) | +9.8 (−4.0 to +23.2) | +12.2 (−4.1 to +26.6) | 32 |
+| Bassist | 1,209 | 82 | +16.9 (+5.1 to +27.8) | +10.0 (−2.8 to +22.5) | +6.1 (−6.4 to +17.5) | +10.3 (−2.7 to +24.7) | 56 |
+| Drummer | 1,892 | 103 | +18.4 (+8.0 to +29.0) | +7.5 (−4.7 to +19.2) | +9.2 (−0.8 to +20.0) | +8.2 (−3.2 to +20.9) | 76 |
 
-Only the singer's change is heard on the singer's own part beyond doubt. The drummer's passes by a hair and fails with
-the strict lists; the guitarists' and the bassist's do not pass. This agrees with the study of musicians above, which
-asked the opposite question (does the sound follow the musician into the next band?) and found it for singers and
-guitarists.
+Only the singer's change is heard on the singer's own part. The drummer's, the guitarists' and the bassist's do not
+pass. The study of musicians above asked the opposite question, whether the sound follows the musician into the next
+band, and found it for guitarists; there the singers came close. The two do not contradict each other: a singer can be
+missed at home without being recognised in the next band.
 
 **Those who stay.** The instrument of a role that stayed, in pairs where at least one other role changed, against pairs
 of the same years apart without that:
 
 | Who stayed | Pairs | Bands | Own instrument, beyond what the years do |
 |---|---|---|---|
-| Singer | 1,333 | 96 | +2.8 (−9.4 to +14.6) |
-| Guitarists | 867 | 86 | +3.6 (−12.0 to +19.4) |
-| Bassist | 1,191 | 82 | +6.1 (−10.8 to +22.4) |
-| Drummer | 767 | 84 | +8.9 (−5.2 to +21.4) |
+| Singer | 1,759 | 111 | +2.2 (−8.7 to +12.4) |
+| Guitarists | 1,122 | 102 | +1.2 (−12.5 to +15.1) |
+| Bassist | 1,588 | 93 | +4.0 (−9.8 to +15.9) |
+| Drummer | 1,020 | 96 | +6.2 (−4.7 to +15.6) |
 
 No range clears none: when somebody leaves, the instruments of the others stay where they were.
 
-**Single bands.** The page shows every album of a band against the band's first two albums. How far can one such
-value be trusted? An album was read twice, against the band's first album and against its second: the two readings
-agree with a correlation of 0.72 (2,215 albums), and their mean, which the page shows, is good to about 0.84. A band was
-read twice as well, its first against its last album and its second against the one before the last: 0.58 (394
-bands), and about 0.85 for the mean of the four pairs the page uses.
+**Single bands.** The page shows every album of a band against the band's first two albums. How far can one such value
+be trusted? An album was read twice, against the band's first album and against its second: the two readings agree with
+a correlation of 0.72 (2,900 albums), and their mean, which the page shows, is good to about 0.84. A band was read twice
+as well, its first against its last album and its second against the one before the last: 0.56 (500 bands), and about
+0.84 for the mean of the four pairs the page uses.
 
-70 bands with an album that at least 500 people have played on ListenBrainz have all four roles on record and eight
-years or more between their first and their last album. 23 of them replaced three or four of the four roles. Between
-their first two and their last two albums they stand 0.3 points further than is usual for their years (−29.3 to
-+27.8); the 11 that replaced one role at most, 2.6 points less (−45.3 to +34.1). AC/DC replaced three of four and
-stands at 37 where 108 is usual; Rush replaced its drummer only and stands at 153.
+76 bands with an album that at least 500 people have played on ListenBrainz have all four roles on record and eight
+years or more between their first and their last album. 25 of them replaced three or four of the four roles. Between
+their first two and their last two albums they stand 7.5 points less far than is usual for their years (−33.7 to +20.3);
+the 11 that replaced one role at most, 12.0 points further (−33.3 to +60.4). AC/DC replaced three of four and stands at
+37 where 94 is usual; Rush replaced its drummer only and stands at 125.
 
-**The page.** One band along its years: its albums as dots, how far each stands from the band's first two, on the
-whole recording or on one instrument; a dashed line of what is usual after that many years; and under them the members
-as bars on their years in the band, role by role. For 537 bands with three studio albums or more; the members' years
-are there for 298 of them.
+**The page.** One band along its years: its albums as dots, how far each stands from the band's first two, on the whole
+recording or on one instrument; a dashed line of what is usual after that many years; and under them the members as bars
+on their years in the band, role by role. For 659 bands with three studio albums or more; the members' years are there
+for 345 of them.
 
 **What to keep in mind.**
 
 - Who played is a list of members by years, not the credits of an album. A change in the year of an album can fall on
   the wrong side. The lists are complete for some bands only, and those are the better known ones.
 - Guests are left out, and so is every instrument but the four. Keyboards are heard in the part called guitars.
-- An album is heard through three songs. A single pair of albums has a spread of about 80 points on the scale.
+- An album is heard through three songs. A single pair of albums has a spread of about 70 points on the scale.
 - A year holds everything that changes with time: the people grow older, and so do the studio, the producer and the
   fashion. A new member often comes with a new producer, and the two cannot be told apart here.
 - The measure was taught to tell bands apart. What a band changes without becoming less itself, it does not see.
-- The separated instruments are those of 17 December; the albums added since then come with the next data update.
+
 
 ## Private part
 

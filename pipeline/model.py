@@ -599,6 +599,8 @@ def cmd_similar(args):
         s = pd.read_csv(f, dtype=str).fillna("")
         if src:
             s = s[s["source"] == src]
+        if "identity_ok" in s:                  # Last.fm mixes namesakes on one page: only pages that are surely the band's own
+            s = s[s["identity_ok"] == "1"]
         s = s[(s["similar_band_id"] != "") & s["band_id"].isin(bidx.index) & s["similar_band_id"].isin(bidx.index)]
         i, j = bidx[s["band_id"]].values, bidx[s["similar_band_id"]].values
         pos = set(np.minimum(i, j).astype(np.int64) * 100000 + np.maximum(i, j))

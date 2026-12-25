@@ -11,13 +11,19 @@ The stages, in the order they run. Each one is resumable and writes its results 
 | `stage_c_stems.py` | Demucs separation into drums, bass, guitars, vocals | `cache/stems` |
 | `stage_d_stemfeat.py` | Per-instrument descriptors | `features/handcrafted_stems` |
 | `audiofeat.py` | The descriptor definitions used by the two stages above | |
-| `resolve_bands.py` | MusicBrainz identity, links and discography of every band | `labels/band_entities_mb.csv` |
-| `verify_identities.py` | Checks each identity against the release titles held; fixes namesakes | `labels/mb_verify.json` |
-| `fetch_wiki_local.py` | Wikidata facts and English Wikipedia articles of the matched bands | `labels/wikidata.jsonl`, `labels/wikipedia/` |
+| `resolve_bands.py` | MusicBrainz identity, country, first release, links and discography of every band; takes over `labels/identity_fixes.csv`, the identities settled by hand | `labels/band_entities_mb.csv` |
+| `verify_identities.py` | Checks each identity against the release titles held; fixes namesakes. Then `resolve_bands.py` once more | `labels/mb_verify.json` |
+| `find_identities.py` | For the bands no title confirms: who released the titles we hold? The answers are read by a person and go into `identity_fixes.csv` | `labels/identity_search.jsonl` |
+| `fetch_wiki_local.py` | Wikidata facts and English Wikipedia articles of the matched bands; asks Wikidata by MusicBrainz number for the bands MusicBrainz does not link. `--releases` adds the articles about the records of a few bands | `labels/band_entities.csv`, `labels/wikidata.jsonl`, `labels/wikipedia/` |
+| `parse_wiki_dump.py` | The articles about the albums and songs of all bands, from the public Wikipedia dump in one pass | `labels/wikidump/` |
 | `fetch_genres.py` | Wikipedia genre articles: stated origins and pioneers | `labels/genres_raw.json` |
-| `extract_labels.py` | Documented influence pairs from Wikidata, Wikipedia sentences and cover versions, each with its citation | `labels/influence_edges.csv` |
-| `enrich_similar.py` | "Similar artists" from ListenBrainz and Deezer | `labels/similar_artists.csv` |
+| `extract_labels.py` | Documented influence pairs from Wikidata, Wikipedia sentences and cover versions, each with its citation; takes over `labels/statements_by_hand.csv`, the sentences read by hand | `labels/influence_edges.csv`, `influence_candidates.csv`, `statements_against_years.csv` |
+| `sample_labels.py` | A random sample of the statements, to be read by hand | |
+| `enrich_similar.py` | "Similar artists" from ListenBrainz (by MusicBrainz id) and Deezer (by name, checked against the titles and against ListenBrainz) | `labels/similar_artists.csv` |
+| `enrich_members.py`, `enrich_discogs.py` | Who played in which band, from MusicBrainz and from the Discogs data files | `labels/band_members.csv`, `labels/discogs_members.csv` |
+| `enrich_lastfm.py` | Similar artists and tags from Last.fm, which has one page for all artists of a name: each page goes to one band at most. Its API has answered free keys with an error since December 2026 | `labels/lastfm_similar.csv` |
 | `model.py` | Time-aware band profiles, pair features, grouped cross-validation with baselines, proposed links | `dataset/` |
+| `feature_auc.py` | What each single feature says about the documented influences, with and without fame | |
 | `dream_band.py` | The dream band search: a measure for each part of the sound, its three tests, the vectors of the page. The helper that cleans song titles is left out, like the catalogue step: it depends on how one library names its files | `dream/` |
 | `fingerprints.py` | Can a band be recognised without its singer? Every album is held out once and heard through its separated instruments, alone and in every combination; the checks (style and years, leaking voice, two halves of a band), the changes of singer, the numbers of the page. Uses the tables `dream_band.py prep` writes. The helper that cleans album titles is left out for the same reason | `fingerprints/` |
 | `two_halves.py` | Do the two halves of a song sound alike? Both analysis windows of every track kept apart: the distance between them in the timbre descriptors, placed among songs of the same length; singing and lead guitar in each window from the separated instruments; the choice of the descriptors, the tests (another song of the release, known changes, one half of a band's records against the other) and the figures by style and decade |
@@ -63,5 +69,9 @@ container recipe and a task script that take their shard from the task index.
   one batch at the cost of one overlapping track.
 - Start the descriptor workers with separate just-in-time caches (the stage does this): workers that start together
   on a cold shared cache can crash.
-- Wikimedia's APIs refuse anonymous clients from cloud addresses; run `fetch_wiki_local.py` from a normal connection
-  or give it a contact in the User-Agent.
+- Wikimedia's APIs refuse anonymous clients from cloud addresses, and give a client without a contact in its User-Agent ten
+  requests a minute. `fetch_wiki_local.py` keeps to that; run it from a normal connection.
+- MusicBrainz answers "503" when it is busy; the scripts wait and ask again. Ask it with one client at a time.
+- Read what `extract_labels.py` finds before you believe it. By rule alone about 8 in 100 firm statements are wrong or of the
+  wrong kind. `statements_by_hand.csv` corrects them; its columns are `article`, `source`, `target`, `verdict` (`drop` or
+  `keep`), `kind`, `words` (some words of the sentence) and `why`.
