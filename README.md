@@ -45,7 +45,7 @@ Tested on bands the model never saw (five folds grouped by the later band; 410 b
 
 ## Further analyses
 
-Thirteen more results from the same measurements, each with its own page on the site and its method in
+Fourteen more results from the same measurements, each with its own page on the site and its method in
 [`docs/11-further-analyses.md`](docs/11-further-analyses.md):
 
 - **What would your dream band sound like?** Pick a singer, and a band for the guitars, the bass, the drums and the
@@ -113,6 +113,12 @@ Thirteen more results from the same measurements, each with its own page on the 
   half of the fall over by 1975. The notes stayed: a heavy metal riff still spends 58 per cent of its time away from
   home on them, and only thrash and death metal moved to darker ones. The shuffle found a new home in stoner doom,
   with 32 of 100 songs. The page draws the riffs of every band on the neck of a guitar.
+- **Can you hear where a band comes from?** Two metal bands of one style and one time, from two countries, and a model
+  that has heard neither has to say which is which. A coin is right 50 times in 100. Around 1981 the model is right 82
+  times, around 1990 it is 63, and since 2015 it can no longer be told from the coin. It is not only that new bands
+  sound alike: the bands of the early eighties lost their own accent as well. Part of it was the singing, high in
+  America, and the drums, with a clearer beat in Germany. The page draws the US, the UK and Germany as a map with
+  borders as thick as they can be heard, and lets you follow 956 bands across it, album by album.
 - **How the sound changed.** Across 5,900 studio releases, the typical release of the 2000s is about 5 dB louder than
   one of the 1970s; high singing tripled in the 1980s; clean singing fell from 75 % to 52 % by the 1990s; lead guitar
   dipped in the 1990s and came back.

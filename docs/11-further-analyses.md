@@ -1,6 +1,6 @@
 # 11. Further analyses
 
-Thirteen analyses added after the main run. Twelve of them use the measurements and the public knowledge that were
+Fourteen analyses added after the main run. Thirteen of them use the measurements and the public knowledge that were
 already collected; for the blues shuffle the beat and the riffs were measured anew. Each was designed around the two
 traps the main run fell into (a number that grows with the size of a catalogue or of an era, and a cue that only says
 who is famous), and each was read critically before it was published. What did not hold up is said here.
@@ -1313,6 +1313,194 @@ or more). The page places the 786 bands with ten songs and six riffs or more.
   years before 1970 rest on few bands.
 - The model says nothing about why the shuffle went. It shows when, in which styles, and that the notes did not go
   with it.
+
+
+## Borders of steel
+
+**The question.** Until what year could you tell a metal band's country just by listening?
+
+**The albums.** 4,840 studio albums with three songs or more in the collection, by 959 metal bands from 42 countries:
+276 bands from the United States, 134 from the United Kingdom, 124 from Germany, 80 from Sweden, and fewer from every
+other. An album is the mean of its songs on the two embeddings of the whole recording, as in the DNA test above. The
+country is the one the band is listed under in public sources.
+
+**A pair is judged, not a band.** Two bands of one style, whose albums stand at most three years apart, one from each
+country, and the question which is which. A coin is right 50 times in 100. The model learns from the differences
+between the two bands of other pairs (a ridge regression without a constant). What the bands of a pair have in common,
+the style and the time, falls out of a difference, so it cannot be used. A draw is 18 pairs with every band in it once
+and no two bands that share a musician; each pair is judged by the model of the other pairs of its draw. The answer is
+the mean over 60 draws. Every year gets the same number of pairs, because a model that sees more bands gets better,
+and the collection has more bands in some years than in others.
+
+**Ranges and the test of the test.** The ranges come from drawing the judged bands again 1,000 times while the models
+stay as they are; they hold 95 of 100 values. With the countries shuffled inside the pairs nothing may be left: 50.0
+of 100 on average in 126 such tests, between 44.5 and 55.7. My first design had a leak: it "heard" the country from
+nothing but fame and year. It took the mean of every style from the bands that were asked about, and in small styles
+that gives the answer away. Judging pairs closed it.
+
+**Year by year.** Right answers of 100. A year takes in the albums from three years before it to three years after it.
+
+| Year | All three pairs | US and UK | US and Germany | UK and Germany |
+|---:|---:|---:|---:|---:|
+| 1981 | 82 (73 to 88) | 76 (64 to 86) | 87 (73 to 97) | 82 (72 to 90) |
+| 1985 | 75 (71 to 79) | 74 (67 to 81) | 70 (63 to 78) | 81 (74 to 87) |
+| 1990 | 63 (57 to 69) | 66 (57 to 74) | 62 (54 to 70) | 61 (51 to 71) |
+| 1995 | 66 (60 to 73) | 61 (50 to 72) | 68 (59 to 75) | 71 (59 to 82) |
+| 2000 | 66 (60 to 73) | 54 (44 to 63) | 75 (66 to 83) | 71 (58 to 81) |
+| 2005 | 65 (59 to 71) | 57 (49 to 66) | 73 (65 to 80) | 65 (53 to 76) |
+| 2010 | 62 (57 to 67) | 56 (48 to 64) | 65 (58 to 72) | 64 (55 to 73) |
+| 2015 | 54 (49 to 60) | 51 (44 to 59) | 56 (49 to 63) | 55 (46 to 66) |
+| 2020 | 55 (49 to 62) | 55 (46 to 63) | 61 (53 to 69) | 50 (41 to 62) |
+| 2022 | 51 (44 to 58) | 52 (45 to 60) | 50 (41 to 60) | 50 (38 to 63) |
+
+2014 is the last year in which the mean of the three pairs is over 50 in 95 of 100 drawings. For the US and Germany
+alone it is 2020, for the UK and Germany 2013 and for the US and the UK 2011, with single years before that already
+miss it. A curve that loses half of what is over 50 every so many years fits best with 17 years (12 to 25); by pair 10
+(6 to 16) for the US and UK, 32 (19 to 82) for the US and Germany, 16 (10 to 27) for the UK and Germany. The curve
+stands still between 1990 and 2006, so the half-life is a summary and not a law.
+
+**With other rules.** The mean of the three pairs of countries, right answers of 100:
+
+| Rule | Pairs | 1979 to 1986 | 1987 to 1994 | 1995 to 2004 | 2005 to 2014 | 2015 to now |
+|---|---:|---:|---:|---:|---:|---:|
+| As above | 18 | 79 (74 to 84) | 61 (56 to 67) | 65 (58 to 70) | 60 (56 to 65) | 53 (48 to 59) |
+| Bands of similar fame | 14 | 75 (70 to 80) | 63 (57 to 69) | 68 (61 to 75) | 60 (54 to 66) | 53 (48 to 59) |
+| At most a year and a half apart | 14 | 75 (69 to 80) | 61 (55 to 66) | 63 (57 to 69) | 57 (52 to 61) | 52 (47 to 58) |
+| Fewer pairs in a draw | 12 | 74 (69 to 79) | 60 (55 to 64) | 60 (55 to 65) | 60 (55 to 65) | 51 (46 to 56) |
+| Heavy metal alone | 14 | 80 (75 to 85) | 66 (60 to 73) | 65 (56 to 72) | 62 (55 to 69) | 49 (41 to 57) |
+| Countries shuffled | 18 | 51 (48 to 54) | 50 (47 to 53) | 50 (47 to 53) | 51 (48 to 53) | 51 (48 to 54) |
+
+Of similar fame means that the listeners of the two bands on ListenBrainz differ by a factor of about three at most
+(four in the table of the parts below). Thrash, power and doom metal have too few bands for all three countries in
+every span, and where a pair of countries can be asked the ranges are too wide to say much.
+
+**Parts of the band.** Separated instruments, from up to three songs an album; the whole recording of the same songs stands above them for comparison.
+
+| What is heard | Pairs | 1979 to 1986 | 1987 to 1994 | 1995 to 2004 | 2005 to 2014 | 2015 to now |
+|---|---:|---:|---:|---:|---:|---:|
+| The whole recording of the songs whose parts were separated | 14 | 69 (64 to 75) | 60 (55 to 65) | 56 (50 to 62) | 56 (51 to 61) | 50 (45 to 56) |
+| Voice, guitars, bass and drums, each heard alone and put together | 14 | 70 (65 to 75) | 59 (54 to 64) | 60 (54 to 67) | 65 (60 to 70) | 63 (58 to 68) |
+| Guitars, bass and drums | 14 | 69 (64 to 75) | 60 (55 to 65) | 58 (52 to 64) | 64 (59 to 69) | 61 (55 to 66) |
+| The same, bands of similar fame | 14 | 71 (64 to 77) | 57 (52 to 62) | 66 (59 to 72) | 62 (57 to 67) | 64 (58 to 70) |
+| The same, countries shuffled | 14 | 50 (47 to 53) | 51 (48 to 54) | 49 (46 to 53) | 48 (45 to 52) | 49 (45 to 52) |
+| The voice | 14 | 62 (57 to 68) | 52 (48 to 56) | 55 (49 to 61) | 55 (50 to 60) | 56 (51 to 62) |
+| The guitars | 14 | 62 (57 to 67) | 59 (54 to 63) | 53 (48 to 59) | 61 (56 to 66) | 56 (51 to 62) |
+| The bass | 14 | 58 (52 to 63) | 54 (50 to 59) | 57 (52 to 62) | 58 (54 to 62) | 59 (53 to 65) |
+| The drums | 14 | 68 (62 to 73) | 59 (54 to 63) | 55 (48 to 61) | 57 (52 to 62) | 57 (52 to 63) |
+
+Since 2015 the instruments still put 61 (55 to 66) of 100 pairs right, where the whole recording of the same songs
+gets 50 (45 to 56). The ranges touch, and this is the one place where I looked at many rows and found the exception,
+so read it as a trace and not as a proof.
+
+**The same bands, early and late.** Models taught on albums of 1979 to 1986 by other bands are asked about bands that have albums in those years and again since
+1995, and about bands founded since 1990. The last column is judged by models taught on other bands' albums since 1995.
+
+| Countries | Bands | Their early albums | Their albums since 1995 | Change | Bands founded since 1990 | Their later albums, later models |
+|---|---:|---:|---:|---:|---:|---:|
+| All three | 143 | 77 (71 to 82) | 59 (51 to 66) | −18 (−26 to −9) | 51 (44 to 59) | 61 (54 to 68) |
+| US and UK | 70 and 52 | 74 (65 to 82) | 57 (48 to 69) | −17 (−28 to −5) | 50 (40 to 60) | 54 (47 to 61) |
+| US and Germany | 70 and 21 | 76 (65 to 84) | 63 (51 to 74) | −12 (−24 to 0) | 60 (52 to 69) | 68 (60 to 77) |
+| UK and Germany | 52 and 21 | 82 (74 to 90) | 58 (44 to 71) | −25 (−39 to −9) | 44 (28 to 60) | 60 (47 to 72) |
+
+**What the accent was.** 36 named measures of the separated instruments, as ranks. For every measure the two countries
+are compared inside each style. With so many measures the best one is large by luck alone, so the countries are
+shuffled inside the styles 400 times, and only what is larger than the best of all measures in 95 of 100 shufflings is
+listed. The last column says of 100 pairs of one style and time how often the country named before it has more.
+
+| Years | Countries | Measure | More of it | Of 100 pairs |
+|---|---|---|---|---:|
+| 1979 to 1986 | US and UK | high singing | US | 72 (63 to 82) |
+| 1979 to 1986 | US and UK | height of the voice | US | 65 (55 to 76) |
+| 1979 to 1986 | US and Germany | how uneven the drums' beat is | US | 72 (60 to 82) |
+| 1979 to 1986 | US and Germany | how clear the drums' beat is | Germany | 69 (58 to 78) |
+| 1979 to 1986 | UK and Germany | how uneven the drums' beat is | UK | 70 (58 to 81) |
+| 1979 to 1986 | UK and Germany | low middle of the guitars | UK | 71 (60 to 82) |
+| 1979 to 1986 | UK and Germany | clean singing | UK | 71 (59 to 82) |
+| 1987 to 1996 | US and UK | high singing | US | 69 (60 to 78) |
+| 1987 to 1996 | US and UK | range of the voice | US | 67 (58 to 76) |
+| 1987 to 1996 | US and Germany | how clear the drums' beat is | Germany | 71 (60 to 80) |
+| 1987 to 1996 | US and Germany | bass notes a second | US | 68 (58 to 76) |
+| 1997 to 2008 | US and Germany | how clear the drums' beat is | Germany | 78 (68 to 86) |
+| 1997 to 2008 | US and Germany | how uneven the drums' beat is | US | 72 (62 to 80) |
+| 1997 to 2008 | US and Germany | bass notes a second | US | 65 (55 to 75) |
+| 2009 to now | US and UK | how uneven the drums' beat is | US | 62 (53 to 71) |
+| 2009 to now | US and UK | range of the voice | US | 58 (49 to 67) |
+| 2009 to now | US and Germany | how clear the drums' beat is | Germany | 74 (65 to 82) |
+| 2009 to now | US and Germany | how uneven the drums' beat is | US | 68 (59 to 77) |
+| 2009 to now | US and Germany | bass notes a second | US | 64 (54 to 73) |
+| 2009 to now | US and Germany | lead notes a second | US | 63 (53 to 73) |
+| 2009 to now | US and Germany | how much is sung | Germany | 66 (56 to 76) |
+| 2009 to now | UK and Germany | low end of the drums | Germany | 69 (58 to 80) |
+| 2009 to now | UK and Germany | how clear the drums' beat is | Germany | 68 (56 to 79) |
+
+High singing between the US and the UK misses the line after 1996: 65 (53 to 75) of 100 pairs from 1997 to 2008 and 61
+(52 to 71) since 2009.
+
+**One country against bands of all others.** Ten pairs in a draw, and the other countries equally likely. A dash stands for too few bands. In brackets the range, and
+after it the bands of the country.
+
+| Country | 1979 to 1990 | 1991 to 2004 | 2005 to now |
+|---|---:|---:|---:|
+| Brazil | – | – | 58 (42 to 72), 14 |
+| Canada | 52 (39 to 64), 17 | 51 (40 to 61), 17 | 60 (49 to 70), 24 |
+| Finland | – | 62 (49 to 74), 21 | 62 (54 to 70), 31 |
+| France | 58 (46 to 69), 20 | 45 (33 to 58), 14 | 52 (37 to 69), 14 |
+| Germany | 60 (52 to 69), 66 | 57 (48 to 65), 77 | 56 (49 to 63), 78 |
+| Italy | 59 (42 to 75), 11 | 56 (46 to 65), 18 | 51 (43 to 60), 26 |
+| Japan | 79 (65 to 90), 12 | – | – |
+| Netherlands | 49 (29 to 70), 10 | 41 (29 to 53), 18 | 66 (52 to 82), 18 |
+| Norway | – | 63 (40 to 82), 13 | 80 (66 to 91), 13 |
+| Spain | – | – | 46 (34 to 60), 10 |
+| Sweden | 61 (51 to 70), 20 | 62 (52 to 72), 41 | 60 (51 to 68), 60 |
+| United Kingdom | 58 (51 to 66), 91 | 60 (52 to 69), 61 | 51 (42 to 59), 92 |
+| United States | 61 (54 to 68), 150 | 61 (53 to 68), 140 | 55 (47 to 62), 183 |
+
+That is 31 numbers. One or two of them can be over 50 by luck.
+
+**The map.** Every album from 1980 on is placed between the three countries by models of the years around it, taught
+on two countries at a time and never on its own band or a band it shares a musician with. Bands that share musicians
+with half of their country get draws of their own. The three scores are turned into shares that make 100 by one factor
+a year, chosen so that the shares are as good a bet as they can be. 4,681 albums of 956 bands have a place.
+
+Are the shares honest? Every album of the three countries and every country, sorted by the share it gets:
+
+| Share, of 100 | Cases | Model, on average | Came from it |
+|---|---:|---:|---:|
+| 0 to 20 | 1,024 | 13.6 | 13.9 |
+| 20 to 30 | 2,045 | 25.7 | 25.0 |
+| 30 to 40 | 3,132 | 34.4 | 34.2 |
+| 40 to 50 | 1,062 | 44.5 | 45.6 |
+| 50 to 65 | 571 | 56.1 | 57.6 |
+| 65 to 100 | 182 | 74.8 | 72.7 |
+
+How often the country with the largest share is the right one of the three, of 100 albums (every country and every band with the same say; luck gives 33):
+
+| Years | Albums | Right |
+|---|---:|---:|
+| 1980 to 1984 | 214 | 65 (57 to 73) |
+| 1985 to 1989 | 441 | 54 (47 to 59) |
+| 1990 to 1994 | 310 | 49 (42 to 56) |
+| 1995 to 1999 | 285 | 46 (40 to 53) |
+| 2000 to 2004 | 253 | 52 (45 to 58) |
+| 2005 to 2009 | 290 | 47 (41 to 54) |
+| 2010 to 2014 | 341 | 45 (39 to 51) |
+| 2015 to now | 538 | 37 (32 to 42) |
+
+Placed twice, from every second song, an album gets nearly the same scores: the two halves agree at 0.88. Bands from
+elsewhere mostly stand in the middle. Until 1994 the Dutch bands lean a little towards Germany, with 41 of 100 on
+average, and the Spanish and the Italian ones towards the United States, with 44 each.
+
+**What to keep in mind.**
+
+- An accent need not be a way of playing. A studio, a producer or a label that many bands of a country share sounds
+  the same to a model.
+- The early years rest on few bands, and on those that I collected. The ranges do not cover the choice of the
+  collection.
+- The models do not know which language is sung, but they can hear it.
+- The ranges hold the models still and draw only the judged bands again. They are a little too narrow.
+- With 18 pairs to learn from, the model is a weak listener. A larger one could find an accent where this one finds a
+  coin. What the test shows is the change over the years, at the same strength of ear.
+- A single album is easily misplaced. The map is made for the crowd, and for the way a band moves over many albums.
 
 
 ## Private part
